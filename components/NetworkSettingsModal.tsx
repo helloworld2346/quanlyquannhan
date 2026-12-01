@@ -1,5 +1,5 @@
 // components/NetworkSettingsModal.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Server,
   Wifi,
@@ -15,8 +15,8 @@ import {
   Globe,
   Activity,
   Info,
-} from 'lucide-react';
-import { NetworkConfig, TestConnectionResult } from '../types';
+} from "lucide-react";
+import { NetworkConfig, TestConnectionResult } from "../types";
 
 interface NetworkSettingsModalProps {
   isOpen?: boolean;
@@ -31,20 +31,22 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 }) => {
   const isElectron = Boolean(window.electronAPI);
 
-  const [mode, setMode] = useState<'HOST' | 'CLIENT'>('HOST');
+  const [mode, setMode] = useState<"HOST" | "CLIENT">("HOST");
   const [hostPort, setHostPort] = useState<number>(8080);
-  const [serverUrl, setServerUrl] = useState<string>('http://127.0.0.1:8080');
+  const [serverUrl, setServerUrl] = useState<string>("http://127.0.0.1:8080");
 
   const [ipAddresses, setIpAddresses] = useState<string[]>([]);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const [isTesting, setIsTesting] = useState(false);
-  const [testResult, setTestResult] = useState<TestConnectionResult | null>(null);
+  const [testResult, setTestResult] = useState<TestConnectionResult | null>(
+    null,
+  );
 
   const [isSaving, setIsSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
-    type: 'success' | 'error' | 'info';
+    type: "success" | "error" | "info";
     text: string;
   } | null>(null);
 
@@ -58,34 +60,34 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
   const loadCurrentConfig = async () => {
     if (!window.electronAPI) {
       // Fallback khi chạy trên browser dev
-      const savedConfig = localStorage.getItem('qltt_lan_network_config');
+      const savedConfig = localStorage.getItem("qltt_lan_network_config");
       if (savedConfig) {
         try {
           const parsed = JSON.parse(savedConfig);
-          setMode(parsed.mode || 'HOST');
+          setMode(parsed.mode || "HOST");
           setHostPort(parsed.hostPort || 8080);
-          setServerUrl(parsed.serverUrl || 'http://127.0.0.1:8080');
+          setServerUrl(parsed.serverUrl || "http://127.0.0.1:8080");
         } catch (e) {
           console.error(e);
         }
       }
-      setIpAddresses(['192.168.1.15', '10.0.0.5']);
+      setIpAddresses(["192.168.1.15", "10.0.0.5"]);
       return;
     }
 
     try {
       const config = await window.electronAPI.getNetworkConfig();
       if (config) {
-        setMode(config.mode || 'HOST');
+        setMode(config.mode || "HOST");
         setHostPort(config.hostPort || 8080);
-        setServerUrl(config.serverUrl || 'http://127.0.0.1:8080');
+        setServerUrl(config.serverUrl || "http://127.0.0.1:8080");
         setIsRunning(Boolean(config.isRunning));
         if (Array.isArray(config.ipAddresses)) {
           setIpAddresses(config.ipAddresses);
         }
       }
     } catch (err) {
-      console.error('Lỗi tải cấu hình mạng:', err);
+      console.error("Lỗi tải cấu hình mạng:", err);
     }
   };
 
@@ -94,7 +96,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
     if (!serverUrl.trim()) {
       setTestResult({
         success: false,
-        message: 'Vui lòng nhập địa chỉ URL hoặc IP máy chủ!',
+        message: "Vui lòng nhập địa chỉ URL hoặc IP máy chủ!",
       });
       return;
     }
@@ -110,14 +112,14 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
           success: true,
           latencyMs: 12,
           serverInfo: {
-            status: 'ok',
-            serverName: 'QLQN-LAN-Host',
-            version: '1.0.0',
+            status: "ok",
+            serverName: "QLQN-LAN-Host",
+            version: "1.0.0",
             hasAdmin: true,
             accountsCount: 1,
             port: 8080,
           },
-          message: 'Kết nối thành công! Độ trễ: 12ms',
+          message: "Kết nối thành công! Độ trễ: 12ms",
         });
       }, 600);
       return;
@@ -129,7 +131,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
     } catch (err: any) {
       setTestResult({
         success: false,
-        message: `Lỗi kiểm tra kết nối: ${err.message || 'Không xác định'}`,
+        message: `Lỗi kiểm tra kết nối: ${err.message || "Không xác định"}`,
       });
     } finally {
       setIsTesting(false);
@@ -148,11 +150,11 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
     };
 
     if (!window.electronAPI) {
-      localStorage.setItem('qltt_lan_network_config', JSON.stringify(payload));
+      localStorage.setItem("qltt_lan_network_config", JSON.stringify(payload));
       setIsSaving(false);
       setStatusMessage({
-        type: 'success',
-        text: 'Đã lưu cấu hình mạng vào trình duyệt (Dev Mode).',
+        type: "success",
+        text: "Đã lưu cấu hình mạng vào trình duyệt (Dev Mode).",
       });
       if (onConfigChanged) onConfigChanged(payload);
       return;
@@ -162,22 +164,22 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
       const res = await window.electronAPI.setNetworkConfig(payload);
       if (res && res.success) {
         setStatusMessage({
-          type: 'success',
+          type: "success",
           text: `Cấu hình thành công! Ứng dụng đang hoạt động ở chế độ: ${
-            mode === 'HOST' ? 'MÁY CHỦ (HOST)' : 'MÁY TRẠM (CLIENT)'
+            mode === "HOST" ? "MÁY CHỦ (HOST)" : "MÁY TRẠM (CLIENT)"
           }.`,
         });
         await loadCurrentConfig();
         if (onConfigChanged) onConfigChanged(payload);
       } else {
         setStatusMessage({
-          type: 'error',
-          text: res?.message || 'Có lỗi khi lưu cấu hình mạng.',
+          type: "error",
+          text: res?.message || "Có lỗi khi lưu cấu hình mạng.",
         });
       }
     } catch (err: any) {
       setStatusMessage({
-        type: 'error',
+        type: "error",
         text: `Lỗi hệ thống: ${err.message}`,
       });
     } finally {
@@ -196,7 +198,6 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className="bg-[#181a1f] border border-yellow-500/40 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-[0_0_50px_rgba(234,179,8,0.2)] text-white overflow-hidden">
-        
         {/* HEADER */}
         <div className="px-6 py-4 border-b border-white/10 bg-white/5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -222,26 +223,26 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
         {/* BODY */}
         <div className="p-6 overflow-y-auto space-y-6 custom-scrollbar text-sm">
-          
           {/* LỰA CHỌN CHẾ ĐỘ HOẠT ĐỘNG */}
           <div>
             <label className="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2.5">
               1. Chọn Chế độ hoạt động của máy này:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
               {/* CHẾ ĐỘ MÁY CHỦ (HOST) */}
               <div
-                onClick={() => setMode('HOST')}
+                onClick={() => setMode("HOST")}
                 className={`cursor-pointer rounded-xl p-4 border transition-all flex flex-col gap-2 relative ${
-                  mode === 'HOST'
-                    ? 'bg-yellow-400/10 border-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-1 ring-yellow-400'
-                    : 'bg-black/30 border-white/10 hover:border-white/20 hover:bg-white/5 opacity-70 hover:opacity-100'
+                  mode === "HOST"
+                    ? "bg-yellow-400/10 border-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-1 ring-yellow-400"
+                    : "bg-black/30 border-white/10 hover:border-white/20 hover:bg-white/5 opacity-70 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className={`p-2 rounded-lg ${mode === 'HOST' ? 'bg-yellow-400 text-black' : 'bg-white/10 text-gray-300'}`}>
+                    <div
+                      className={`p-2 rounded-lg ${mode === "HOST" ? "bg-yellow-400 text-black" : "bg-white/10 text-gray-300"}`}
+                    >
                       <Server size={18} />
                     </div>
                     <span className="font-bold text-sm uppercase text-yellow-400">
@@ -251,15 +252,16 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   <input
                     type="radio"
                     name="lanMode"
-                    checked={mode === 'HOST'}
-                    onChange={() => setMode('HOST')}
+                    checked={mode === "HOST"}
+                    onChange={() => setMode("HOST")}
                     className="w-4 h-4 accent-yellow-400 cursor-pointer"
                   />
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Lưu trữ CSDL SQLite gốc. Tự động khởi chạy Express Server để chia sẻ dữ liệu cho các máy con trong cùng mạng LAN.
+                  Lưu trữ CSDL SQLite gốc. Tự động khởi chạy Express Server để
+                  chia sẻ dữ liệu cho các máy con trong cùng mạng LAN.
                 </p>
-                {mode === 'HOST' && isRunning && (
+                {mode === "HOST" && isRunning && (
                   <div className="mt-1 flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md w-fit">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     Máy chủ đang phát sóng trên cổng {hostPort}
@@ -269,16 +271,18 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
               {/* CHẾ ĐỘ MÁY TRẠM (CLIENT) */}
               <div
-                onClick={() => setMode('CLIENT')}
+                onClick={() => setMode("CLIENT")}
                 className={`cursor-pointer rounded-xl p-4 border transition-all flex flex-col gap-2 relative ${
-                  mode === 'CLIENT'
-                    ? 'bg-yellow-400/10 border-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-1 ring-yellow-400'
-                    : 'bg-black/30 border-white/10 hover:border-white/20 hover:bg-white/5 opacity-70 hover:opacity-100'
+                  mode === "CLIENT"
+                    ? "bg-yellow-400/10 border-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-1 ring-yellow-400"
+                    : "bg-black/30 border-white/10 hover:border-white/20 hover:bg-white/5 opacity-70 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className={`p-2 rounded-lg ${mode === 'CLIENT' ? 'bg-yellow-400 text-black' : 'bg-white/10 text-gray-300'}`}>
+                    <div
+                      className={`p-2 rounded-lg ${mode === "CLIENT" ? "bg-yellow-400 text-black" : "bg-white/10 text-gray-300"}`}
+                    >
                       <Laptop size={18} />
                     </div>
                     <span className="font-bold text-sm uppercase text-yellow-400">
@@ -288,15 +292,16 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   <input
                     type="radio"
                     name="lanMode"
-                    checked={mode === 'CLIENT'}
-                    onChange={() => setMode('CLIENT')}
+                    checked={mode === "CLIENT"}
+                    onChange={() => setMode("CLIENT")}
                     className="w-4 h-4 accent-yellow-400 cursor-pointer"
                   />
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Không lưu CSDL tại máy. Tự động kết nối, đồng bộ và gửi mọi yêu cầu đọc/ghi qua mạng LAN tới Máy chủ HOST.
+                  Không lưu CSDL tại máy. Tự động kết nối, đồng bộ và gửi mọi
+                  yêu cầu đọc/ghi qua mạng LAN tới Máy chủ HOST.
                 </p>
-                {mode === 'CLIENT' && (
+                {mode === "CLIENT" && (
                   <div className="mt-1 flex items-center gap-1.5 text-[11px] font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-md w-fit">
                     <Wifi size={12} />
                     Tự động đồng bộ ngầm chu kỳ 10s
@@ -307,10 +312,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
           </div>
 
           {/* CHI TIẾT CẤU HÌNH THEO CHẾ ĐỘ */}
-          <div className="bg-black/40 border border-white/10 rounded-xl p-4 space-y-4">
-            
+          <div className="bg-white/10 border border-white/10 rounded-xl p-4 space-y-4">
             {/* CẤU HÌNH CHO MÁY CHỦ (HOST) */}
-            {mode === 'HOST' ? (
+            {mode === "HOST" ? (
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
@@ -367,8 +371,8 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                               onClick={() => handleCopyUrl(fullHostUrl, idx)}
                               className={`flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-sans font-bold transition-all ${
                                 isCopied
-                                  ? 'bg-emerald-500 text-white'
-                                  : 'bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-300 border border-yellow-400/40'
+                                  ? "bg-emerald-500 text-white"
+                                  : "bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-300 border border-yellow-400/40"
                               }`}
                             >
                               {isCopied ? (
@@ -388,12 +392,19 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   ) : (
                     <div className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-lg flex items-center gap-2">
                       <AlertCircle size={16} className="shrink-0" />
-                      <span>Không phát hiện thấy card mạng LAN nào hoạt động ngoài Loopback 127.0.0.1. Vui lòng cắm dây mạng hoặc kết nối Wi-Fi nội bộ.</span>
+                      <span>
+                        Không phát hiện thấy card mạng LAN nào hoạt động ngoài
+                        Loopback 127.0.0.1. Vui lòng cắm dây mạng hoặc kết nối
+                        Wi-Fi nội bộ.
+                      </span>
                     </div>
                   )}
 
                   <p className="text-[11px] text-gray-400 italic mt-2.5 leading-normal">
-                    * Hướng dẫn: Đồng chí chỉ cần sao chép một trong các địa chỉ trên và nhập vào phần cấu hình mạng của các Máy trạm (CLIENT) trong cùng mạng LAN. Đảm bảo tường lửa Windows (Windows Firewall) không chặn cổng {hostPort}.
+                    * Hướng dẫn: Đồng chí chỉ cần sao chép một trong các địa chỉ
+                    trên và nhập vào phần cấu hình mạng của các Máy trạm
+                    (CLIENT) trong cùng mạng LAN. Đảm bảo tường lửa Windows
+                    (Windows Firewall) không chặn cổng {hostPort}.
                   </p>
                 </div>
               </div>
@@ -401,11 +412,15 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
               /* CẤU HÌNH CHO MÁY TRẠM (CLIENT) */
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-yellow-400 uppercase tracking-wide mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-bold text-yellow-400 uppercase tracking-wide mb-1 flex items-center gap-1.5">
                     <Globe size={14} /> Địa chỉ URL Máy chủ (HOST Server):
                   </label>
                   <p className="text-xs text-gray-400 mb-2">
-                    Nhập địa chỉ IP và Port do Máy chủ cung cấp (Ví dụ: <code className="text-yellow-300">http://192.168.1.15:8080</code>)
+                    Nhập địa chỉ IP và Port do Máy chủ cung cấp (Ví dụ:{" "}
+                    <code className="text-yellow-300">
+                      http://192.168.1.15:8080
+                    </code>
+                    )
                   </p>
 
                   <div className="flex gap-2">
@@ -442,15 +457,20 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   <div
                     className={`p-3.5 rounded-xl border text-xs leading-relaxed animate-in fade-in duration-150 ${
                       testResult.success
-                        ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
-                        : 'bg-red-500/10 border-red-500/40 text-red-200'
+                        ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-200"
+                        : "bg-red-500/10 border-red-500/40 text-red-200"
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-sm mb-1">
                       {testResult.success ? (
                         <>
-                          <CheckCircle2 size={18} className="text-emerald-400" />
-                          <span>Máy chủ khả dụng (Độ trễ: {testResult.latencyMs} ms)</span>
+                          <CheckCircle2
+                            size={18}
+                            className="text-emerald-400"
+                          />
+                          <span>
+                            Máy chủ khả dụng (Độ trễ: {testResult.latencyMs} ms)
+                          </span>
                         </>
                       ) : (
                         <>
@@ -464,22 +484,38 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                     {testResult.serverInfo && (
                       <div className="mt-2.5 pt-2 border-t border-white/10 grid grid-cols-2 gap-2 text-[11px] font-mono">
                         <div>
-                          <span className="text-gray-400">Tên dịch vụ:</span>{' '}
-                          <span className="text-yellow-300 font-bold">{testResult.serverInfo.serverName || 'Host'}</span>
-                        </div>
-                        <div>
-                          <span className="text-gray-400">Phiên bản:</span>{' '}
-                          <span className="text-yellow-300">{testResult.serverInfo.version || '1.0.0'}</span>
-                        </div>
-                        <div>
-                          <span className="text-gray-400">Tài khoản Admin:</span>{' '}
-                          <span className={testResult.serverInfo.hasAdmin ? 'text-emerald-400' : 'text-amber-400'}>
-                            {testResult.serverInfo.hasAdmin ? 'Đã khởi tạo' : 'Chưa có'}
+                          <span className="text-gray-400">Tên dịch vụ:</span>{" "}
+                          <span className="text-yellow-300 font-bold">
+                            {testResult.serverInfo.serverName || "Host"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-gray-400">Số tài khoản:</span>{' '}
-                          <span className="text-yellow-300">{testResult.serverInfo.accountsCount || 0}</span>
+                          <span className="text-gray-400">Phiên bản:</span>{" "}
+                          <span className="text-yellow-300">
+                            {testResult.serverInfo.version || "1.0.0"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-gray-400">
+                            Tài khoản Admin:
+                          </span>{" "}
+                          <span
+                            className={
+                              testResult.serverInfo.hasAdmin
+                                ? "text-emerald-400"
+                                : "text-amber-400"
+                            }
+                          >
+                            {testResult.serverInfo.hasAdmin
+                              ? "Đã khởi tạo"
+                              : "Chưa có"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-gray-400">Số tài khoản:</span>{" "}
+                          <span className="text-yellow-300">
+                            {testResult.serverInfo.accountsCount || 0}
+                          </span>
                         </div>
                       </div>
                     )}
@@ -493,12 +529,16 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
           {statusMessage && (
             <div
               className={`p-3 rounded-lg border text-xs flex items-center gap-2 ${
-                statusMessage.type === 'success'
-                  ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-                  : 'bg-red-500/10 border-red-500/40 text-red-300'
+                statusMessage.type === "success"
+                  ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-300"
+                  : "bg-red-500/10 border-red-500/40 text-red-300"
               }`}
             >
-              {statusMessage.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
+              {statusMessage.type === "success" ? (
+                <CheckCircle2 size={16} />
+              ) : (
+                <AlertCircle size={16} />
+              )}
               <span>{statusMessage.text}</span>
             </div>
           )}
@@ -508,7 +548,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
         <div className="px-6 py-4 border-t border-white/10 bg-white/5 flex items-center justify-between shrink-0">
           <div className="text-[11px] text-gray-400 flex items-center gap-1.5">
             <Info size={14} className="text-yellow-400 shrink-0" />
-            <span>Chế độ kép hoạt động trong cùng một bộ cài phần mềm duy nhất.</span>
+            <span>
+              Chế độ kép hoạt động trong cùng một bộ cài phần mềm duy nhất.
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -539,7 +581,6 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
