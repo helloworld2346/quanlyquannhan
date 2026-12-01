@@ -8,9 +8,14 @@ export default {
     "./components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        muted: "rgba(255, 255, 255, 0.7)", // text phụ
+        faint: "rgba(255, 255, 255, 0.5)", // placeholder, empty state
+      },
+    },
   },
   plugins: [],
   // Đảm bảo chế độ offline hoạt động tốt
-  darkMode: 'class',
-}
+  darkMode: "class",
+};

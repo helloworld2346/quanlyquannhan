@@ -347,65 +347,64 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
         </div>
 
         {/* Cụm Tìm kiếm, Lọc và Nút chức năng */}
-        <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
-          {/* Tìm kiếm và Lọc */}
-          <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
-            <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all min-w-[140px] max-w-[360px]">
-              <Search className="text-white mr-2 shrink-0" size={18} />
-              <input
-                type="text"
-                placeholder="Tìm tên, số hiệu..."
-                className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-gray-500 min-w-0"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-            <div className="flex gap-2 shrink-0 items-center">
-              <select
-                value={filterUnit}
-                onChange={(e) => setFilterUnit(e.target.value)}
-                className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate max-w-[200px]"
-              >
-                <option value="ALL">Đơn vị: Tất cả</option>
-                {unitFilterOptions.map((opt: any) => (
-                  <option
-                    key={opt.value + (opt.isParent ? "_parent" : "")}
-                    value={opt.value}
-                    className={
-                      opt.isParent
-                        ? "font-black text-yellow-400 bg-zinc-900"
-                        : "bg-gray-900 text-white"
-                    }
-                  >
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={filterCategory}
-                onChange={(e) => setFilterCategory(e.target.value)}
-                className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate max-w-[160px]"
-              >
-                <option value="ALL">Đối tượng: Tất cả</option>
-                {Object.values(SoldierCategory).map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
+        <div className="flex flex-1 flex-wrap items-center gap-2 min-w-0">
+          {/* Tìm kiếm — full width trên mobile, flex-1 trên lg */}
+          <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all w-full lg:w-auto lg:flex-1 lg:min-w-[160px] order-1">
+            <Search className="text-white/70 mr-2 shrink-0" size={18} />
+            <input
+              type="text"
+              placeholder="Tìm tên, số hiệu..."
+              className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
 
-          {/* Nút chức năng */}
-          <div className="flex flex-wrap gap-2 shrink-0 items-center">
-            {/* NÚT XÓA HÀNG LOẠT SẼ CHỈ HIỆN LÊN KHI CÓ NGƯỜI ĐƯỢC CHỌN */}
+          {/* Lọc — 2 select chia đều 1 hàng trên mobile */}
+          <select
+            value={filterUnit}
+            onChange={(e) => setFilterUnit(e.target.value)}
+            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[150px] order-2"
+          >
+            <option value="ALL">Đơn vị: Tất cả</option>
+            {unitFilterOptions.map((opt: any) => (
+              <option
+                key={opt.value + (opt.isParent ? "_parent" : "")}
+                value={opt.value}
+                className={
+                  opt.isParent
+                    ? "font-black text-yellow-400 bg-zinc-900"
+                    : "bg-zinc-900 text-white"
+                }
+              >
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <select
+            value={filterCategory}
+            onChange={(e) => setFilterCategory(e.target.value)}
+            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[140px] order-3"
+          >
+            <option value="ALL">Đối tượng: Tất cả</option>
+            {Object.values(SoldierCategory).map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          {/* Nút chức năng — mobile: hàng riêng full width, nút có chữ chia đều; lg: icon-only cùng hàng */}
+          <div className="flex gap-2 items-center order-4 w-full lg:w-auto">
             {selectedIds.length > 0 && canEdit && (
               <button
                 onClick={handleBulkDelete}
-                className="bg-red-500/20 hover:bg-red-500/40 text-red-400 border border-red-500/50 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(239,68,68,0.3)] animate-in slide-in-from-right-4"
+                className="bg-red-500/20 hover:bg-red-500/40 text-red-400 border border-red-500/50 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(239,68,68,0.3)] animate-in slide-in-from-right-4 flex-1 lg:flex-none"
                 title="Xóa các hồ sơ đã chọn"
               >
-                <Trash2 size={16} /> <span>Xóa {selectedIds.length} mục</span>
+                <Trash2 size={16} />{" "}
+                <span className="lg:hidden">Xóa {selectedIds.length} mục</span>
+                <span className="hidden lg:inline">{selectedIds.length}</span>
               </button>
             )}
 
@@ -420,27 +419,31 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
             {canEdit && (
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
-                title="Tải lên file Excel template"
+                className="bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] flex-1 lg:flex-none"
+                title="Nhập Excel — tải lên file template"
               >
-                <Upload size={16} /> <span>Nhập Excel</span>
+                <Upload size={16} />{" "}
+                <span className="lg:hidden">Nhập Excel</span>
               </button>
             )}
 
             <button
               onClick={handleExportExcel}
-              className="bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
-              title="Xuất file mẫu template"
+              className="bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)] flex-1 lg:flex-none"
+              title="Xuất Excel — tải file mẫu template"
             >
-              <FileSpreadsheet size={16} /> <span>Xuất Excel</span>
+              <FileSpreadsheet size={16} />{" "}
+              <span className="lg:hidden">Xuất Excel</span>
             </button>
 
             {viewMode === "active" && canEdit && (
               <button
                 onClick={handleAddNew}
-                className="bg-white/5 hover:bg-red-500/10 border border-white/10 hover:border-red-400/50 text-red-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+                className="bg-red-500/20 hover:bg-red-500/40 border border-red-400/50 text-red-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(239,68,68,0.3)] flex-1 lg:flex-none"
+                title="Thêm mới quân nhân"
               >
-                <Plus size={16} /> <span>Thêm mới</span>
+                <Plus size={16} />{" "}
+                <span className="lg:hidden xl:inline">Thêm mới</span>
               </button>
             )}
           </div>

@@ -204,7 +204,7 @@ export const Layout = ({
       className="flex h-screen w-screen overflow-hidden bg-cover bg-center bg-no-repeat transition-colors duration-300 font-sans relative"
       style={{ backgroundImage: "url('bg-blue.png')" }}
     >
-      <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none transition-colors duration-300"></div>
+      <div className="absolute inset-0 bg-black/30 z-0 pointer-events-none transition-colors duration-300"></div>
 
       {/* SIDEBAR */}
       <div className="w-72 bg-blue/40 backdrop-blur-md border-r border-white/20 text-white flex flex-col shrink-0 relative z-[50]">

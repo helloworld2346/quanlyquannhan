@@ -2,13 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* CSS TÙY CHỈNH GIỮ NGUYÊN CỦA BẠN */
-body { background-color: #fffdf0; transition: background-color 0.3s ease; }
-.dark body { background-color: #121212 !important; color: #ffffff; }
-.custom-scrollbar::-webkit-scrollbar { width: 6px; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: #991b1b; border-radius: 10px; }
-.dark input, .dark select, .dark textarea { 
-    background-color: #2a2a2a !important; 
-    border-color: #444 !important; 
-    color: #fff !important; 
+body {
+  background-color: #0a0f1e;
+  transition: background-color 0.3s ease;
+  color: #ffffff;
+}
+.dark body {
+  background-color: #121212;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #991b1b;
+  border-radius: 10px;
 }
