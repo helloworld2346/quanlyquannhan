@@ -261,14 +261,14 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
               <h3 className="text-lg font-black text-yellow-400 uppercase tracking-tight">
                 LIÊN KẾT & SAO LƯU DỮ LIỆU NGOÀI Ổ CỨNG
               </h3>
-              <p className="text-xs font-bold text-gray-300 uppercase tracking-wider mt-0.5">
+              <p className="text-xs font-bold text-white uppercase tracking-wider mt-0.5">
                 Bảo vệ CSDL an toàn, giải phóng dung lượng máy tính
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-gray-400 hover:text-white rounded-full transition-all"
+            className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:text-white rounded-full transition-all"
           >
             <X size={20} />
           </button>
@@ -283,7 +283,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                <p className="text-[10px] text-gray-400 font-bold uppercase">
+                <p className="text-[10px] text-white font-bold uppercase">
                   Hồ sơ quân nhân
                 </p>
                 <p className="text-lg font-black text-white mt-1">
@@ -291,7 +291,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
                 </p>
               </div>
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                <p className="text-[10px] text-gray-400 font-bold uppercase">
+                <p className="text-[10px] text-white font-bold uppercase">
                   Bản đánh giá
                 </p>
                 <p className="text-lg font-black text-white mt-1">
@@ -299,7 +299,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
                 </p>
               </div>
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                <p className="text-[10px] text-gray-400 font-bold uppercase">
+                <p className="text-[10px] text-white font-bold uppercase">
                   Tài khoản
                 </p>
                 <p className="text-lg font-black text-white mt-1">
@@ -307,7 +307,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
                 </p>
               </div>
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                <p className="text-[10px] text-gray-400 font-bold uppercase">
+                <p className="text-[10px] text-white font-bold uppercase">
                   Dung lượng ước tính
                 </p>
                 <p className="text-lg font-black text-yellow-400 mt-1">
@@ -354,7 +354,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
                 <h5 className="text-sm font-black text-white uppercase tracking-wider group-hover:text-yellow-400 transition-colors">
                   1. Đưa dữ liệu ra ổ cứng (Sao lưu)
                 </h5>
-                <p className="text-xs text-gray-400 font-bold mt-2 leading-relaxed">
+                <p className="text-xs text-white font-bold mt-2 leading-relaxed">
                   Trích xuất toàn bộ hồ sơ, đánh giá, khen thưởng, kỷ luật và
                   tài khoản ra một tệp JSON an toàn lưu tại ổ đĩa máy tính (ổ D,
                   E hoặc USB) để bảo quản lâu năm mà không lo đầy máy.
@@ -378,7 +378,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
                 <h5 className="text-sm font-black text-white uppercase tracking-wider group-hover:text-blue-400 transition-colors">
                   2. Liên kết / Nạp dữ liệu từ ổ cứng
                 </h5>
-                <p className="text-xs text-gray-400 font-bold mt-2 leading-relaxed">
+                <p className="text-xs text-white font-bold mt-2 leading-relaxed">
                   Chọn tệp CSDL đã lưu trước đó từ ổ cứng máy tính để nạp vào
                   phần mềm làm việc, hoặc chuyển đổi giữa dữ liệu các năm (2024,
                   2025, 2026...) một cách tiện lợi.
@@ -410,7 +410,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({
               <p className="uppercase font-black text-yellow-400 mb-1">
                 Kinh nghiệm vận hành nhiều năm:
               </p>
-              <p className="text-gray-300">
+              <p className="text-white">
                 Khi sử dụng phần mềm qua nhiều năm, định kỳ cuối mỗi quý hoặc
                 cuối năm, cán bộ nên dùng chức năng{" "}
                 <strong className="text-yellow-400">

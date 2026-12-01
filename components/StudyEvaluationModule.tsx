@@ -863,7 +863,7 @@ export const StudyEvaluationModule = ({
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-white">
             <div className="space-y-2">
-              <label className="block text-gray-400 font-bold uppercase tracking-wider">
+              <label className="block text-white font-bold uppercase tracking-wider">
                 Hoàn thành xuất sắc nhiệm vụ (HTXSNV) &ge;
               </label>
               <input
@@ -877,12 +877,12 @@ export const StudyEvaluationModule = ({
                 }
                 className="w-full border border-white/20 bg-white/10 text-white rounded-lg px-4 py-2 outline-none focus:border-yellow-400 text-center font-bold"
               />
-              <p className="text-[10px] text-gray-500 italic">
+              <p className="text-[10px] text-white italic">
                 Mặc định: 8.0 điểm trở lên
               </p>
             </div>
             <div className="space-y-2">
-              <label className="block text-gray-400 font-bold uppercase tracking-wider">
+              <label className="block text-white font-bold uppercase tracking-wider">
                 Hoàn thành tốt nhiệm vụ (HTTNV) &ge;
               </label>
               <input
@@ -896,12 +896,12 @@ export const StudyEvaluationModule = ({
                 }
                 className="w-full border border-white/20 bg-white/10 text-white rounded-lg px-4 py-2 outline-none focus:border-yellow-400 text-center font-bold"
               />
-              <p className="text-[10px] text-gray-500 italic">
+              <p className="text-[10px] text-white italic">
                 Mặc định: 6.5 điểm trở lên
               </p>
             </div>
             <div className="space-y-2">
-              <label className="block text-gray-400 font-bold uppercase tracking-wider">
+              <label className="block text-white font-bold uppercase tracking-wider">
                 Hoàn thành nhiệm vụ (HTNV) &ge;
               </label>
               <input
@@ -915,7 +915,7 @@ export const StudyEvaluationModule = ({
                 }
                 className="w-full border border-white/20 bg-white/10 text-white rounded-lg px-4 py-2 outline-none focus:border-yellow-400 text-center font-bold"
               />
-              <p className="text-[10px] text-gray-500 italic">
+              <p className="text-[10px] text-white italic">
                 Mặc định: 5.0 điểm trở lên (Dưới 5.0 là không hoàn thành)
               </p>
             </div>
@@ -935,7 +935,7 @@ export const StudyEvaluationModule = ({
       >
         <div className="overflow-x-auto min-h-[400px] custom-scrollbar">
           <table className="w-full text-left font-sans min-w-[1000px]">
-            <thead className="bg-white/5 text-[10px] font-black text-gray-400 uppercase border-b border-white/10 tracking-widest">
+            <thead className="bg-white/5 text-[10px] font-black text-white uppercase border-b border-white/10 tracking-widest">
               <tr>
                 <th
                   className="px-6 py-4 border-r border-white/10 text-center"
@@ -1000,7 +1000,7 @@ export const StudyEvaluationModule = ({
           className="p-6 border-t border-white/10 bg-black/20 flex justify-between items-center relative z-20"
           style={{ WebkitAppRegion: "no-drag" } as any}
         >
-          <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+          <p className="text-xs text-white font-bold uppercase tracking-wider">
             Tổng số:{" "}
             <span className="text-yellow-400">{soldiersList.length}</span> đồng
             chí

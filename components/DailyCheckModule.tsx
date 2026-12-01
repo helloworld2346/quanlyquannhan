@@ -249,16 +249,16 @@ export const DailyCheckModule = ({
         <table className="w-full text-left">
           <thead className="bg-white/5 border-b border-white/10">
             <tr>
-              <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">
+              <th className="px-6 py-4 text-xs font-black text-white uppercase tracking-widest">
                 Quân nhân
               </th>
-              <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest text-center w-40">
+              <th className="px-6 py-4 text-xs font-black text-white uppercase tracking-widest text-center w-40">
                 Điểm danh
               </th>
-              <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest text-center w-40">
+              <th className="px-6 py-4 text-xs font-black text-white uppercase tracking-widest text-center w-40">
                 Sức khỏe
               </th>
-              <th className="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">
+              <th className="px-6 py-4 text-xs font-black text-white uppercase tracking-widest">
                 Ghi chú (Lý do vắng/ốm)
               </th>
             </tr>
@@ -341,7 +341,7 @@ export const DailyCheckModule = ({
                         autoFocus
                       />
                     ) : (
-                      <span className="text-xs text-gray-500 italic">
+                      <span className="text-xs text-white italic">
                         Không có ghi chú
                       </span>
                     )}

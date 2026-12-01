@@ -100,10 +100,10 @@ const EvaluationRow = React.memo(
                     ? "text-amber-400 bg-amber-500/10 border-amber-500/30"
                     : classification === Classification.YEU
                       ? "text-red-400 bg-red-500/10 border-red-500/30"
-                      : "text-gray-400 bg-white/5 border-white/20"
+                      : "text-white bg-white/5 border-white/20"
             }`}
           >
-            <option value="" className="bg-gray-900 text-gray-500">
+            <option value="" className="bg-gray-900 text-white">
               Chưa đánh giá
             </option>
             {Object.values(Classification).map((c) => (
@@ -119,7 +119,7 @@ const EvaluationRow = React.memo(
             className={`p-3 rounded-xl border transition-all active:scale-95 flex items-center justify-center mx-auto ${
               isWeak || hasFlags
                 ? "bg-red-500/20 text-red-400 border-red-500/50 font-bold shadow-[0_0_15px_rgba(239,68,68,0.4)]"
-                : "bg-white/10 text-gray-400 border-white/20 hover:border-red-400/50 hover:text-red-400"
+                : "bg-white/10 text-white border-white/20 hover:border-red-400/50 hover:text-red-400"
             }`}
           >
             <ListChecks size={20} />
@@ -297,7 +297,7 @@ const CompareSubTab = ({
           <h4 className="text-sm font-black text-yellow-400 uppercase tracking-wider">
             Chọn Chu kỳ đối chiếu (B)
           </h4>
-          <p className="text-[10px] text-gray-400 font-bold mt-1">
+          <p className="text-[10px] text-white font-bold mt-1">
             Đang đối chiếu:{" "}
             <span className="text-white font-black">{titleA}</span> (Chu kỳ A)
             so với <span className="text-yellow-400 font-black">{titleB}</span>{" "}
@@ -393,7 +393,7 @@ const CompareSubTab = ({
         </h4>
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-white/10 text-[10px] text-gray-400 uppercase tracking-widest">
+            <tr className="border-b border-white/10 text-[10px] text-white uppercase tracking-widest">
               <th className="py-3 px-4">PHÂN LOẠI</th>
               <th className="py-3 px-4 text-center">{titleA} (A)</th>
               <th className="py-3 px-4 text-center">{titleB} (B)</th>
@@ -448,7 +448,7 @@ const CompareSubTab = ({
                     {row.valB} đ/c ({pctB.toFixed(1)}%)
                   </td>
                   <td
-                    className={`py-4 px-4 text-center font-black ${diffCount > 0 ? "text-green-400" : diffCount < 0 ? "text-red-400" : "text-gray-400"}`}
+                    className={`py-4 px-4 text-center font-black ${diffCount > 0 ? "text-green-400" : diffCount < 0 ? "text-red-400" : "text-white"}`}
                   >
                     {diffCount > 0
                       ? `+${diffCount}`
@@ -457,7 +457,7 @@ const CompareSubTab = ({
                         : diffCount}
                   </td>
                   <td
-                    className={`py-4 px-4 text-center font-black ${diffPct > 0 ? "text-green-400" : diffPct < 0 ? "text-red-400" : "text-gray-400"}`}
+                    className={`py-4 px-4 text-center font-black ${diffPct > 0 ? "text-green-400" : diffPct < 0 ? "text-red-400" : "text-white"}`}
                   >
                     {diffPct > 0
                       ? `+${diffPct.toFixed(1)}%`
@@ -480,7 +480,7 @@ const CompareSubTab = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-white/10 text-[10px] text-gray-400 uppercase tracking-widest">
+              <tr className="border-b border-white/10 text-[10px] text-white uppercase tracking-widest">
                 <th className="py-3 px-4">QUÂN NHÂN</th>
                 <th className="py-3 px-4 text-center">PHÂN LOẠI CŨ (B)</th>
                 <th className="py-3 px-4 text-center">PHÂN LOẠI MỚI (A)</th>
@@ -555,7 +555,7 @@ const CompareSubTab = ({
                       title={item.evalA?.reason_detail || ""}
                     >
                       {item.evalA?.reason_detail || (
-                        <span className="text-gray-500 italic">
+                        <span className="text-white italic">
                           Chưa cập nhật lý do
                         </span>
                       )}
@@ -567,7 +567,7 @@ const CompareSubTab = ({
                 <tr>
                   <td
                     colSpan={5}
-                    className="py-8 px-4 text-center text-gray-500 italic"
+                    className="py-8 px-4 text-center text-white italic"
                   >
                     Không có biến động phân loại tư tưởng giữa hai chu kỳ này.
                   </td>
@@ -1490,25 +1490,25 @@ export const EvaluationModule = ({
         <div className="flex bg-white/5 p-1 rounded-xl w-full xl:w-auto border border-white/10 shrink-0">
           <button
             onClick={() => setActiveSubTab("all")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "all" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "all" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <Users size={16} /> Chung
           </button>
           <button
             onClick={() => setActiveSubTab("weak")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "weak" ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "weak" ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]" : "text-white hover:text-white"}`}
           >
             <ShieldAlert size={16} /> Cá biệt
           </button>
           <button
             onClick={() => setActiveSubTab("compare")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "compare" ? "bg-blue-500/20 text-blue-400 border border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "compare" ? "bg-blue-500/20 text-blue-400 border border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)]" : "text-white hover:text-white"}`}
           >
             <Calendar size={16} /> So sánh
           </button>
           <button
             onClick={() => setActiveSubTab("dashboard")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "dashboard" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeSubTab === "dashboard" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <LayoutDashboard size={16} /> Thống kê phân loại
           </button>
@@ -1670,7 +1670,7 @@ export const EvaluationModule = ({
 
       {activeSubTab !== "compare" && (
         <div className="flex flex-col md:flex-row justify-between items-center bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 shadow-lg relative z-30 gap-4">
-          <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+          <p className="text-xs text-white font-bold uppercase tracking-wider">
             Tổng số:{" "}
             <span className="text-yellow-400">{soldiersList.length}</span> đồng
             chí
@@ -1734,7 +1734,7 @@ export const EvaluationModule = ({
         <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] overflow-hidden relative z-0">
           <div className="overflow-x-auto min-h-[400px] custom-scrollbar">
             <table className="w-full text-left font-sans min-w-[800px]">
-              <thead className="bg-white/5 text-[10px] font-black text-gray-400 uppercase border-b border-white/10 tracking-widest">
+              <thead className="bg-white/5 text-[10px] font-black text-white uppercase border-b border-white/10 tracking-widest">
                 <tr>
                   <th className="px-8 py-6">Quân nhân</th>
                   <th className="px-6 py-6 w-48">
@@ -1766,7 +1766,7 @@ export const EvaluationModule = ({
                   <tr>
                     <td
                       colSpan={4}
-                      className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                      className="px-8 py-10 text-center text-white italic text-sm"
                     >
                       Không có dữ liệu phù hợp.
                     </td>
@@ -1821,7 +1821,7 @@ export const EvaluationModule = ({
                           <Check size={12} strokeWidth={4} />
                         </div>
                         <span
-                          className={`font-bold text-xs md:text-sm leading-relaxed ${isChecked ? "text-red-300" : "text-gray-300"}`}
+                          className={`font-bold text-xs md:text-sm leading-relaxed ${isChecked ? "text-red-300" : "text-white"}`}
                         >
                           {label}
                         </span>
@@ -1855,7 +1855,7 @@ export const EvaluationModule = ({
                           <Check size={12} strokeWidth={4} />
                         </div>
                         <span
-                          className={`font-bold text-xs ${isChecked ? "text-amber-300" : "text-gray-300"}`}
+                          className={`font-bold text-xs ${isChecked ? "text-amber-300" : "text-white"}`}
                         >
                           {label as string}
                         </span>

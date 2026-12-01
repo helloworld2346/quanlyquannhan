@@ -152,7 +152,7 @@ export const Dashboard = ({ soldiers, evaluations }: any) => {
             <h3 className="font-black text-yellow-400 uppercase text-3xl tracking-tighter leading-none drop-shadow-md">
               Bảng thống kê phân loại
             </h3>
-            <p className="text-gray-300 font-bold text-xs mt-2 uppercase tracking-widest">
+            <p className="text-white font-bold text-xs mt-2 uppercase tracking-widest">
               Quân số hiển thị:{" "}
               <span className="text-yellow-400">
                 {stats.filteredSoldiers.length}
@@ -331,7 +331,7 @@ export const Dashboard = ({ soldiers, evaluations }: any) => {
             </h4>
             <button
               onClick={() => setSelectedCategory(null)}
-              className="text-gray-300 hover:text-yellow-400 font-bold text-xs uppercase tracking-widest transition-colors bg-white/5 px-4 py-2 rounded-lg border border-white/10 hover:border-yellow-400/50"
+              className="text-white hover:text-yellow-400 font-bold text-xs uppercase tracking-widest transition-colors bg-white/5 px-4 py-2 rounded-lg border border-white/10 hover:border-yellow-400/50"
             >
               Đóng danh sách
             </button>
@@ -357,7 +357,7 @@ export const Dashboard = ({ soldiers, evaluations }: any) => {
                 </div>
               ))
             ) : (
-              <div className="col-span-full text-center text-gray-400 italic text-sm py-4">
+              <div className="col-span-full text-center text-white italic text-sm py-4">
                 Không có dữ liệu phù hợp.
               </div>
             )}
@@ -381,7 +381,7 @@ const StatCard = ({ label, value, active, onClick }: any) => (
     <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-50 pointer-events-none"></div>
 
     <p
-      className={`text-[10px] font-black uppercase tracking-[0.2em] mb-3 transition-colors drop-shadow-md z-10 ${active ? "text-yellow-300" : "text-gray-400"}`}
+      className={`text-[10px] font-black uppercase tracking-[0.2em] mb-3 transition-colors drop-shadow-md z-10 ${active ? "text-yellow-300" : "text-white"}`}
     >
       {label}
     </p>

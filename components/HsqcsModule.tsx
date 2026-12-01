@@ -52,7 +52,7 @@ const HsqcsEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
         <div className="text-[10px] text-yellow-500/80 font-black tracking-widest">
           {sol.che_do} - {sol.rank || "Chưa rõ"} - {sol.unit || "---"}
         </div>
-        <div className="text-[10px] text-gray-400 font-bold mt-0.5">
+        <div className="text-[10px] text-white font-bold mt-0.5">
           Sinh hoạt: {sol.youth_union_place || "Chưa cập nhật Chi đoàn"}
         </div>
       </td>
@@ -97,7 +97,7 @@ const OrgEvaluationRow = ({ orgName, currentEval, onUpdate }: any) => {
         <div className="font-black text-yellow-400 uppercase text-sm drop-shadow-sm flex items-center gap-2">
           <Star size={14} /> {orgName}
         </div>
-        <div className="text-[10px] text-gray-400 font-bold mt-1 tracking-widest uppercase">
+        <div className="text-[10px] text-white font-bold mt-1 tracking-widest uppercase">
           Đánh giá Tổ chức cơ sở Đoàn
         </div>
       </td>
@@ -724,13 +724,13 @@ export const HsqcsModule = ({
               setActiveTab("stats");
               setSelectedCategory(null);
             }}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <PieChart size={16} /> Thống kê
           </button>
           <button
             onClick={() => setActiveTab("eval")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "eval" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "eval" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <ShieldAlert size={16} /> Đánh giá
           </button>
@@ -1067,7 +1067,7 @@ export const HsqcsModule = ({
                       DANH SÁCH:{" "}
                       <span className="text-white">{selectedCategory}</span>
                     </h4>
-                    <p className="text-xs font-bold text-gray-300 mt-1 uppercase tracking-wider">
+                    <p className="text-xs font-bold text-white mt-1 uppercase tracking-wider">
                       Tổng số: {listToDisplay.length} quân nhân
                     </p>
                   </div>
@@ -1098,7 +1098,7 @@ export const HsqcsModule = ({
                               <p className="text-[9px] text-yellow-500 font-black uppercase mt-1 tracking-wider truncate">
                                 {s.che_do} - {s.rank}
                               </p>
-                              <p className="text-[10px] text-gray-300 font-bold uppercase truncate">
+                              <p className="text-[10px] text-white font-bold uppercase truncate">
                                 {s.unit}{" "}
                                 {s.youth_union_place
                                   ? `(${s.youth_union_place})`
@@ -1116,7 +1116,7 @@ export const HsqcsModule = ({
                         </div>
                       ))
                     ) : (
-                      <div className="col-span-full text-center text-gray-400 italic text-sm py-12 font-bold bg-white/5 rounded-2xl border border-white/10">
+                      <div className="col-span-full text-center text-white italic text-sm py-12 font-bold bg-white/5 rounded-2xl border border-white/10">
                         Không có dữ liệu phù hợp.
                       </div>
                     )}
@@ -1132,13 +1132,13 @@ export const HsqcsModule = ({
           <div className="flex bg-white/10 p-1 rounded-xl border border-white/20 w-max shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] z-20 relative">
             <button
               onClick={() => setEvalMode("individual")}
-              className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "individual" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-gray-400 hover:text-white"}`}
+              className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "individual" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-white hover:text-white"}`}
             >
               Đoàn viên (Cá nhân)
             </button>
             <button
               onClick={() => setEvalMode("organization")}
-              className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "organization" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-gray-400 hover:text-white"}`}
+              className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "organization" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-white hover:text-white"}`}
             >
               Tổ chức Đoàn (Tập thể)
             </button>
@@ -1147,7 +1147,7 @@ export const HsqcsModule = ({
           <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] overflow-hidden relative z-0">
             <div className="overflow-x-auto min-h-[400px] custom-scrollbar">
               <table className="w-full text-left font-sans min-w-[800px]">
-                <thead className="bg-white/5 text-[10px] font-black text-gray-400 uppercase border-b border-white/10 tracking-widest">
+                <thead className="bg-white/5 text-[10px] font-black text-white uppercase border-b border-white/10 tracking-widest">
                   <tr>
                     <th className="px-8 py-6">
                       {evalMode === "individual"
@@ -1188,7 +1188,7 @@ export const HsqcsModule = ({
                         <tr>
                           <td
                             colSpan={3}
-                            className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                            className="px-8 py-10 text-center text-white italic text-sm"
                           >
                             Không có dữ liệu Cá nhân phù hợp với bộ lọc.
                           </td>
@@ -1210,7 +1210,7 @@ export const HsqcsModule = ({
                         <tr>
                           <td
                             colSpan={3}
-                            className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                            className="px-8 py-10 text-center text-white italic text-sm"
                           >
                             Không có dữ liệu Tổ chức Đoàn phù hợp với bộ lọc.
                           </td>
@@ -1223,7 +1223,7 @@ export const HsqcsModule = ({
             </div>
 
             <div className="p-6 border-t border-white/10 bg-black/20 flex justify-between items-center">
-              <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+              <p className="text-xs text-white font-bold uppercase tracking-wider">
                 Số lượng hiển thị:{" "}
                 <span className="text-yellow-400">
                   {evalMode === "individual"
@@ -1294,7 +1294,7 @@ const StatBox = ({ label, value, highlight, active, onClick, small }: any) => (
       <div className="absolute inset-0 bg-gradient-to-tr from-yellow-400/10 to-transparent pointer-events-none"></div>
     )}
     <p
-      className={`text-[10px] font-bold uppercase tracking-wider mb-2 z-10 transition-colors ${active || highlight ? "text-yellow-400" : "text-gray-400 group-hover:text-gray-300"}`}
+      className={`text-[10px] font-bold uppercase tracking-wider mb-2 z-10 transition-colors ${active || highlight ? "text-yellow-400" : "text-white group-hover:text-white"}`}
     >
       {label}
     </p>

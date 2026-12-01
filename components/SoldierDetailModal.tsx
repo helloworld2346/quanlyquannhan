@@ -47,7 +47,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
               <h3 className="text-2xl font-black uppercase tracking-widest leading-none text-yellow-400 drop-shadow-md">
                 {soldier.fullname_birth}
               </h3>
-              <p className="text-sm text-gray-300 font-bold uppercase mt-1 opacity-90">
+              <p className="text-sm text-white font-bold uppercase mt-1 opacity-90">
                 {soldier.rank} -{" "}
                 <span className="text-yellow-500/80">{soldier.unit}</span>
               </p>
@@ -83,7 +83,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                     alt="Avatar"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-gray-500">
+                  <div className="w-full h-full flex flex-col items-center justify-center text-white">
                     <User size={64} />
                     <span className="text-xs font-bold uppercase mt-2">
                       Chưa có ảnh
@@ -262,7 +262,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                   </h5>
                   <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
                     <table className="w-full text-left text-xs min-w-[500px]">
-                      <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase">
+                      <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                         <tr>
                           <th className="px-4 py-2 w-20">Năm</th>
                           <th className="px-4 py-2">
@@ -313,7 +313,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                                     </span>
                                   </button>
                                 ) : (
-                                  <span className="text-gray-600 text-[10px]">
+                                  <span className="text-white text-[10px]">
                                     ---
                                   </span>
                                 )}
@@ -324,7 +324,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                           <tr>
                             <td
                               colSpan={5}
-                              className="px-4 py-4 text-center text-gray-500 italic"
+                              className="px-4 py-4 text-center text-white italic"
                             >
                               Chưa có thông tin sinh hoạt thường niên.
                             </td>
@@ -364,7 +364,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                     </h5>
                     <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
                       <table className="w-full text-left text-xs min-w-[500px]">
-                        <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase">
+                        <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                           <tr>
                             <th className="px-4 py-2">Năm</th>
                             <th className="px-4 py-2">Số quyết định</th>
@@ -427,7 +427,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                                       </span>
                                     </button>
                                   ) : (
-                                    <span className="text-gray-600 text-[10px]">
+                                    <span className="text-white text-[10px]">
                                       ---
                                     </span>
                                   )}
@@ -438,7 +438,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                             <tr>
                               <td
                                 colSpan={8}
-                                className="px-4 py-4 text-center text-gray-500 italic"
+                                className="px-4 py-4 text-center text-white italic"
                               >
                                 Chưa có thông tin khen thưởng thường niên.
                               </td>
@@ -455,7 +455,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                     </h5>
                     <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
                       <table className="w-full text-left text-xs min-w-[700px]">
-                        <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase">
+                        <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                           <tr>
                             <th className="px-4 py-2">Năm</th>
                             <th className="px-4 py-2">Số quyết định</th>
@@ -522,7 +522,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                                       </span>
                                     </button>
                                   ) : (
-                                    <span className="text-gray-600 text-[10px]">
+                                    <span className="text-white text-[10px]">
                                       ---
                                     </span>
                                   )}
@@ -533,7 +533,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                             <tr>
                               <td
                                 colSpan={9}
-                                className="px-4 py-4 text-center text-gray-500 italic"
+                                className="px-4 py-4 text-center text-white italic"
                               >
                                 Chưa có thông tin kỷ luật thường niên.
                               </td>
@@ -552,7 +552,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
               >
                 <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
                   <table className="w-full text-left text-xs min-w-[500px]">
-                    <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase">
+                    <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                       <tr>
                         <th className="px-4 py-2">Tên trường</th>
                         <th className="px-4 py-2">Cấp học</th>
@@ -597,7 +597,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                                   </span>
                                 </button>
                               ) : (
-                                <span className="text-gray-600 text-[10px]">
+                                <span className="text-white text-[10px]">
                                   ---
                                 </span>
                               )}
@@ -608,7 +608,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                         <tr>
                           <td
                             colSpan={5}
-                            className="px-4 py-4 text-center text-gray-500 italic"
+                            className="px-4 py-4 text-center text-white italic"
                           >
                             Chưa có thông tin đào tạo thường niên.
                           </td>
@@ -654,7 +654,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                 <h4 className="font-black text-yellow-400 uppercase text-sm tracking-widest mb-4 flex items-center gap-2 drop-shadow-md">
                   <MoreHorizontal size={18} /> IX. GHI CHÚ KHÁC
                 </h4>
-                <p className="text-sm font-medium text-gray-300 whitespace-pre-line leading-relaxed">
+                <p className="text-sm font-medium text-white whitespace-pre-line leading-relaxed">
                   {soldier.note || "Không có ghi chú."}
                 </p>
               </div>
@@ -725,7 +725,7 @@ const InfoRow = ({
   highlight?: boolean;
 }) => (
   <div className="border-b border-white/10 last:border-0 pb-2">
-    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">
+    <p className="text-[10px] text-white font-bold uppercase tracking-wider mb-1">
       {label}
     </p>
     <p

@@ -51,7 +51,7 @@ const PartyEvaluationRow = React.memo(({ sol, currentEval, onUpdate }: any) => {
         <div className="text-[10px] text-yellow-500/80 font-black tracking-widest">
           {sol.unit || "---"} - {sol.service_id || "Chưa có SH"}
         </div>
-        <div className="text-[10px] text-gray-400 font-bold mt-0.5">
+        <div className="text-[10px] text-white font-bold mt-0.5">
           Chi bộ: {sol.party_activity_place || "Chưa cập nhật"}
         </div>
       </td>
@@ -119,7 +119,7 @@ const PartyOrgEvaluationRow = React.memo(
           <div className="font-black text-yellow-400 uppercase text-sm drop-shadow-sm flex items-center gap-2">
             <Star size={14} /> {orgName}
           </div>
-          <div className="text-[10px] text-gray-400 font-bold mt-1 tracking-widest uppercase">
+          <div className="text-[10px] text-white font-bold mt-1 tracking-widest uppercase">
             Đánh giá Tổ chức cơ sở Đảng
           </div>
         </td>
@@ -611,13 +611,13 @@ export const PartyEvaluationModule = ({
       <div className="flex bg-white/10 p-1 rounded-xl border border-white/20 w-max shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] z-20 relative">
         <button
           onClick={() => setEvalMode("individual")}
-          className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "individual" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-gray-400 hover:text-white"}`}
+          className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "individual" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-white hover:text-white"}`}
         >
           Đảng viên (Cá nhân)
         </button>
         <button
           onClick={() => setEvalMode("organization")}
-          className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "organization" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-gray-400 hover:text-white"}`}
+          className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${evalMode === "organization" ? "bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]" : "text-white hover:text-white"}`}
         >
           Chi bộ / Đảng bộ (Tập thể)
         </button>
@@ -781,7 +781,7 @@ export const PartyEvaluationModule = ({
       <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] overflow-hidden relative z-0">
         <div className="overflow-x-auto min-h-[400px] custom-scrollbar">
           <table className="w-full text-left font-sans min-w-[800px]">
-            <thead className="bg-white/5 text-[10px] font-black text-gray-400 uppercase border-b border-white/10 tracking-widest">
+            <thead className="bg-white/5 text-[10px] font-black text-white uppercase border-b border-white/10 tracking-widest">
               <tr>
                 <th className="px-8 py-6">
                   {evalMode === "individual"
@@ -821,7 +821,7 @@ export const PartyEvaluationModule = ({
                     <tr>
                       <td
                         colSpan={3}
-                        className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                        className="px-8 py-10 text-center text-white italic text-sm"
                       >
                         Không có dữ liệu Đảng viên.
                       </td>
@@ -842,7 +842,7 @@ export const PartyEvaluationModule = ({
                     <tr>
                       <td
                         colSpan={3}
-                        className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                        className="px-8 py-10 text-center text-white italic text-sm"
                       >
                         Không có dữ liệu Chi bộ / Đảng bộ.
                       </td>
@@ -855,7 +855,7 @@ export const PartyEvaluationModule = ({
         </div>
 
         <div className="p-6 border-t border-white/10 bg-black/20 flex justify-between items-center">
-          <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+          <p className="text-xs text-white font-bold uppercase tracking-wider">
             Số lượng hiển thị:{" "}
             <span className="text-yellow-400">
               {evalMode === "individual"

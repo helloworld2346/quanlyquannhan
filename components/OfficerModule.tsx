@@ -51,7 +51,7 @@ const OfficerEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
         <div className="text-[10px] text-yellow-500/80 font-black tracking-widest">
           {sol.unit || "---"} - {sol.rank || "Chưa rõ"}
         </div>
-        <div className="text-[10px] text-gray-400 font-bold mt-0.5">
+        <div className="text-[10px] text-white font-bold mt-0.5">
           {sol.position || "Chưa rõ chức vụ"}
         </div>
       </td>
@@ -665,13 +665,13 @@ export const OfficerModule = ({
               setActiveTab("stats");
               setSelectedCategory(null);
             }}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <PieChart size={16} /> Thống kê
           </button>
           <button
             onClick={() => setActiveTab("eval")}
-            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "eval" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex-1 xl:flex-none flex justify-center items-center gap-2 px-6 py-3 rounded-lg font-black text-xs uppercase transition-all ${activeTab === "eval" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <ShieldAlert size={16} /> Đánh giá
           </button>
@@ -1055,7 +1055,7 @@ export const OfficerModule = ({
         <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] overflow-hidden relative z-0">
           <div className="overflow-x-auto min-h-[400px] custom-scrollbar">
             <table className="w-full text-left font-sans min-w-[800px]">
-              <thead className="bg-white/5 text-[10px] font-black text-gray-400 uppercase border-b border-white/10 tracking-widest">
+              <thead className="bg-white/5 text-[10px] font-black text-white uppercase border-b border-white/10 tracking-widest">
                 <tr>
                   <th className="px-8 py-6">Cán bộ</th>
                   <th className="px-6 py-6 w-64">
@@ -1085,7 +1085,7 @@ export const OfficerModule = ({
                   <tr>
                     <td
                       colSpan={3}
-                      className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                      className="px-8 py-10 text-center text-white italic text-sm"
                     >
                       Không có dữ liệu Sĩ quan.
                     </td>
@@ -1096,7 +1096,7 @@ export const OfficerModule = ({
           </div>
 
           <div className="p-6 border-t border-white/10 bg-black/20 flex justify-between items-center">
-            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+            <p className="text-xs text-white font-bold uppercase tracking-wider">
               Tổng số Sĩ quan:{" "}
               <span className="text-yellow-400">
                 {officersListForEval.length}
@@ -1149,7 +1149,7 @@ export const OfficerModule = ({
                   DANH SÁCH:{" "}
                   <span className="text-white">{selectedCategory}</span>
                 </h4>
-                <p className="text-xs font-bold text-gray-300 mt-1 uppercase tracking-wider">
+                <p className="text-xs font-bold text-white mt-1 uppercase tracking-wider">
                   Tổng số: {listToDisplay.length} quân nhân
                 </p>
               </div>
@@ -1178,7 +1178,7 @@ export const OfficerModule = ({
                           <p className="font-black text-white uppercase text-sm truncate drop-shadow-md">
                             {s.fullname_birth}
                           </p>
-                          <p className="text-[10px] text-gray-300 font-bold uppercase mt-1 truncate">
+                          <p className="text-[10px] text-white font-bold uppercase mt-1 truncate">
                             {s.rank} - {s.unit}
                           </p>
                         </div>
@@ -1193,7 +1193,7 @@ export const OfficerModule = ({
                     </div>
                   ))
                 ) : (
-                  <div className="col-span-full text-center text-gray-400 italic text-sm py-12 font-bold bg-white/5 rounded-2xl border border-white/10">
+                  <div className="col-span-full text-center text-white italic text-sm py-12 font-bold bg-white/5 rounded-2xl border border-white/10">
                     Không có dữ liệu phù hợp.
                   </div>
                 )}
@@ -1229,7 +1229,7 @@ const StatBox = ({ label, value, highlight, active, onClick, small }: any) => (
       <div className="absolute inset-0 bg-gradient-to-tr from-yellow-400/10 to-transparent pointer-events-none"></div>
     )}
     <p
-      className={`text-[10px] font-bold uppercase tracking-wider mb-2 z-10 transition-colors ${active || highlight ? "text-yellow-400" : "text-gray-400 group-hover:text-gray-300"}`}
+      className={`text-[10px] font-bold uppercase tracking-wider mb-2 z-10 transition-colors ${active || highlight ? "text-yellow-400" : "text-white group-hover:text-white"}`}
     >
       {label}
     </p>

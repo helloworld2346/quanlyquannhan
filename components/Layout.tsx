@@ -204,7 +204,7 @@ export const Layout = ({
       className="flex h-screen w-screen overflow-hidden bg-cover bg-center bg-no-repeat transition-colors duration-300 font-sans relative"
       style={{ backgroundImage: "url('bg-blue.png')" }}
     >
-      {/* <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none transition-colors duration-300"></div> */}
+      <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none transition-colors duration-300"></div>
 
       {/* SIDEBAR */}
       <div className="w-72 bg-blue/40 backdrop-blur-md border-r border-white/20 text-white flex flex-col shrink-0 relative z-[50]">
@@ -238,7 +238,7 @@ export const Layout = ({
               />
             </div>
           </div>
-          <p className="text-[10px] font-black text-yellow-500/90 uppercase tracking-tight leading-snug mt-1 text-center">
+          <p className="text-[10px] font-black text-yellow-400 uppercase tracking-tight leading-snug mt-1 text-center">
             QUẢN LÝ QUÂN NHÂN VÀ
             <br />
             TỔNG HỢP CHẤT LƯỢNG CHÍNH TRỊ
@@ -253,7 +253,7 @@ export const Layout = ({
               className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl font-bold uppercase text-[10px] tracking-widest transition-all duration-300 border ${
                 currentTab === item.id
                   ? "bg-yellow-400/20 border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)] backdrop-blur-md"
-                  : "border-transparent text-gray-300 hover:bg-white/10 hover:border-white/20 hover:text-white"
+                  : "border-transparent text-white hover:bg-white/10 hover:border-white/20 hover:text-white"
               }`}
             >
               {item.icon} <span className="truncate">{item.label}</span>
@@ -328,7 +328,7 @@ export const Layout = ({
               <p className="text-xs font-black text-yellow-400 uppercase leading-none drop-shadow-md">
                 {user?.fullName || user?.username}
               </p>
-              <p className="text-[10px] text-gray-300 font-bold uppercase mt-1 tracking-wider">
+              <p className="text-[10px] text-white font-bold uppercase mt-1 tracking-wider">
                 {user?.role === "admin"
                   ? "Quản trị viên"
                   : user?.unit || "Cấp cơ sở"}

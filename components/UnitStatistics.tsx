@@ -101,7 +101,7 @@ export const UnitStatistics = ({ soldiers }: { soldiers: Soldier[] }) => {
             <h2 className="text-xl font-black text-yellow-400 uppercase tracking-tight drop-shadow-md">
               THỐNG KÊ TÌNH HÌNH ĐƠN VỊ
             </h2>
-            <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-white uppercase tracking-widest mt-0.5">
               Dữ liệu tổng hợp thời gian thực
             </p>
           </div>
@@ -193,7 +193,7 @@ export const UnitStatistics = ({ soldiers }: { soldiers: Soldier[] }) => {
                   className={`p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 ${count > 0 ? "bg-red-500/20 border-red-500/50 shadow-inner" : "border-white/10 bg-black/20 opacity-60"}`}
                 >
                   <span
-                    className={`text-xs font-bold uppercase tracking-widest ${count > 0 ? "text-red-300" : "text-gray-500"}`}
+                    className={`text-xs font-bold uppercase tracking-widest ${count > 0 ? "text-red-300" : "text-white"}`}
                   >
                     {type}
                   </span>
@@ -240,7 +240,7 @@ const StatBigCard = ({ title, value, icon, color, bg, sub }: any) => (
       >
         {value}
       </p>
-      <p className="text-[10px] font-bold mt-2 text-gray-300 uppercase tracking-wider">
+      <p className="text-[10px] font-bold mt-2 text-white uppercase tracking-wider">
         {sub}
       </p>
     </div>
@@ -275,9 +275,7 @@ const StatRow = ({ label, count, color }: any) => {
   };
   return (
     <div className="flex justify-between items-center p-3 border border-white/10 bg-black/30 hover:bg-black/50 transition-colors rounded-xl shadow-inner">
-      <span className="font-bold text-sm text-gray-300 capitalize">
-        {label}
-      </span>
+      <span className="font-bold text-sm text-white capitalize">{label}</span>
       <span
         className={`font-black ${colors[color]} px-3 py-1 rounded-lg text-xs border`}
       >

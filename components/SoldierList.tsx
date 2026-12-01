@@ -334,13 +334,13 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
         <div className="flex p-1 bg-white/5 border border-white/10 rounded-xl shrink-0">
           <button
             onClick={() => setViewMode("active")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${viewMode === "active" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${viewMode === "active" ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <UserCheck size={16} /> Tại ngũ
           </button>
           <button
             onClick={() => setViewMode("demobilized")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${viewMode === "demobilized" ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]" : "text-gray-400 hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${viewMode === "demobilized" ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]" : "text-white hover:text-white"}`}
           >
             <UserX size={16} /> Đã xuất ngũ
           </button>
@@ -351,7 +351,7 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
           {/* Tìm kiếm và Lọc */}
           <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
             <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all min-w-[140px] max-w-[360px]">
-              <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+              <Search className="text-white mr-2 shrink-0" size={18} />
               <input
                 type="text"
                 placeholder="Tìm tên, số hiệu..."
@@ -516,14 +516,14 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
                         Số hiệu: {soldier.service_id || "---"}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-xs font-bold text-gray-300">
+                    <td className="px-6 py-4 text-xs font-bold text-white">
                       {soldier.unit}
                     </td>
-                    <td className="px-6 py-4 text-xs font-bold text-gray-400">
+                    <td className="px-6 py-4 text-xs font-bold text-white">
                       {soldier.che_do}
                     </td>
                     {viewMode === "demobilized" && (
-                      <td className="px-6 py-4 text-xs font-bold text-gray-500">
+                      <td className="px-6 py-4 text-xs font-bold text-white">
                         {soldier.discharge_date || "---"}
                       </td>
                     )}
@@ -548,7 +548,7 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
                             </button>
                             <button
                               onClick={() => toggleDemobilize(soldier)}
-                              className={`p-2 rounded-lg transition border ${viewMode === "active" ? "text-gray-300 bg-gray-400/10 border-gray-400/20 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" : "text-green-400 bg-green-400/10 border-green-400/20 hover:bg-green-400/30"}`}
+                              className={`p-2 rounded-lg transition border ${viewMode === "active" ? "text-white bg-gray-400/10 border-gray-400/20 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" : "text-green-400 bg-green-400/10 border-green-400/20 hover:bg-green-400/30"}`}
                               title={
                                 viewMode === "active"
                                   ? "Cho xuất ngũ"
@@ -578,7 +578,7 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-8 py-10 text-center text-gray-400 italic text-xs font-bold"
+                    className="px-8 py-10 text-center text-white italic text-xs font-bold"
                   >
                     {viewMode === "active"
                       ? "Không có quân nhân nào trong danh sách tại ngũ."
