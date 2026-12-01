@@ -1,0 +1,8 @@
+
+{
+  "name": "Hệ thống Quản lý Tư tưởng Quân nhân (MIL-IDEOLOGY)",
+  "description": "Hệ thống quản lý hồ sơ và đánh giá tư tưởng quân nhân hàng tháng với giao diện dashboard hiện đại, hỗ trợ thống kê và báo cáo.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "phan-mem-quan-ly-tu-tuong",
+  "private": true,
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "author": "QuanTriVien",
+  "description": "Quản lý quân nhân và tổng hợp chất lượng chính trị",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.6",
+    "docx": "^9.5.1",
+    "express": "^5.3.0",
+    "file-saver": "^2.0.5",
+    "idb-keyval": "^6.2.2",
+    "lucide-react": "^0.344.0",
+    "mammoth": "^1.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.64",
+    "@types/react-dom": "^18.2.21",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.18",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.4"
+  },
+  "build": {
+    "appId": "com.quanlytutuong.app",
+    "productName": "QUẢN LÝ QUÂN NHÂN VÀ TỔNG HỢP CHẤT LƯỢNG CHÍNH TRỊ",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist-exe"
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "electron/**/*",
+      "public/**/*"
+    ],
+    "win": {
+      "icon": "public/logo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QUẢN LÝ QUÂN NHÂN VÀ TỔNG HỢP CHẤT LƯỢNG CHÍNH TRỊ",
+      "artifactName": "QuanLyQuanNhan_ChatLuongChinhTri_Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "QuanLyQuanNhan_ChatLuongChinhTri_Portable.${ext}"
+    }
+  }
+}
