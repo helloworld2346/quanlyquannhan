@@ -6,17 +6,140 @@ import {
   Award,
   Users,
   Edit3,
-  ClipboardList,
+  Building2,
+  Network,
+  Layers,
+  TrendingUp,
+  BarChart3,
 } from "lucide-react";
+
+import {
+  PieChart as RePieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
 
 interface PartyStatisticsModuleProps {
   soldiers: Soldier[];
 }
 
+// ===== Shared chart styles =====
+const TOOLTIP_STYLE = {
+  backgroundColor: "#18181b",
+  border: "1px solid rgba(255,255,255,0.2)",
+  borderRadius: 12,
+  fontSize: 12,
+};
+const GRID = (
+  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+);
+
+// Card chỉ số tổ chức
+const OrgStatCard = ({
+  label,
+  sub,
+  value,
+  icon,
+  isEditing,
+  onChange,
+}: {
+  label: string;
+  sub: string;
+  value: number;
+  icon: React.ReactNode;
+  isEditing: boolean;
+  onChange: (v: number) => void;
+}) => (
+  <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-lg">
+    <div className="flex items-center justify-between mb-2">
+      <p className="text-[10px] font-black text-white/70 uppercase tracking-widest">
+        {label}
+      </p>
+      <span className="text-white/40">{icon}</span>
+    </div>
+    {isEditing ? (
+      <input
+        type="number"
+        value={value}
+        onChange={(e) => onChange(Math.max(0, parseInt(e.target.value) || 0))}
+        className="text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 w-full outline-none focus:border-yellow-400"
+      />
+    ) : (
+      <p className="text-4xl font-black text-yellow-400 drop-shadow-sm">
+        {value}
+      </p>
+    )}
+    <p className="text-[10px] text-white/50 font-bold mt-2">{sub}</p>
+  </div>
+);
+
+// Card cơ cấu đảng viên
+const MemberStatCard = ({
+  label,
+  value,
+  ratio,
+  icon,
+  highlight = false,
+}: {
+  label: string;
+  value: number;
+  ratio?: string;
+  icon?: React.ReactNode;
+  highlight?: boolean;
+}) => (
+  <div
+    className={`backdrop-blur-md p-6 rounded-3xl shadow-lg text-center flex flex-col justify-center items-center ${
+      highlight
+        ? "border border-red-500/30 bg-red-500/5"
+        : "bg-white/10 border border-white/10"
+    }`}
+  >
+    {icon}
+    <p className="text-[10px] font-black text-white/70 uppercase tracking-widest mb-1">
+      {label}
+    </p>
+    <p
+      className={`font-black ${
+        highlight ? "text-4xl text-white" : "text-3xl text-yellow-400"
+      }`}
+    >
+      {value}
+    </p>
+    {ratio && (
+      <p className="text-[9px] text-white/50 font-bold mt-1">Tỷ lệ: {ratio}</p>
+    )}
+  </div>
+);
+
+// Khung card bọc chart
+const ChartCard = ({
+  title,
+  icon,
+  children,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2rem] border border-white/20 shadow-lg">
+    <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-4 flex items-center gap-2">
+      {icon} {title}
+    </h4>
+    <div className="h-72">{children}</div>
+  </div>
+);
+
 export const PartyStatisticsModule = ({
   soldiers,
 }: PartyStatisticsModuleProps) => {
-  // Lấy các chỉ số tổ chức đảng từ localStorage
   const [dbCoSo, setDbCoSo] = useState(() =>
     parseInt(localStorage.getItem("party_db_co_so") || "1"),
   );
@@ -32,25 +155,21 @@ export const PartyStatisticsModule = ({
   useEffect(() => {
     localStorage.setItem("party_db_co_so", dbCoSo.toString());
   }, [dbCoSo]);
-
   useEffect(() => {
     localStorage.setItem("party_db_bo_phan", dbBoPhan.toString());
   }, [dbBoPhan]);
-
   useEffect(() => {
     localStorage.setItem("party_cb_truc_thuoc", cbTrucThuoc.toString());
   }, [cbTrucThuoc]);
 
   const currentYear = new Date().getFullYear();
 
-  // Danh sách Đảng viên
   const partyMembers = useMemo(() => {
     return soldiers.filter(
       (s) => s.party_date && s.party_date.trim() !== "" && !s.isDemobilized,
     );
   }, [soldiers]);
 
-  // Thống kê số lượng
   const stats = useMemo(() => {
     let total = partyMembers.length;
     let sq = 0;
@@ -65,7 +184,6 @@ export const PartyStatisticsModule = ({
       else other++;
     });
 
-    // Đến hạn 30 năm, 35 năm tuổi đảng (tính đến 31/12 năm hiện tại)
     const list30Years: Soldier[] = [];
     const list35Years: Soldier[] = [];
 
@@ -75,11 +193,8 @@ export const PartyStatisticsModule = ({
         const partyYear = parseInt(parts.pop() || "0");
         if (partyYear > 0) {
           const partyAge = currentYear - partyYear;
-          if (partyAge === 30) {
-            list30Years.push(s);
-          } else if (partyAge === 35) {
-            list35Years.push(s);
-          }
+          if (partyAge === 30) list30Years.push(s);
+          else if (partyAge === 35) list35Years.push(s);
         }
       }
     });
@@ -95,6 +210,92 @@ export const PartyStatisticsModule = ({
     };
   }, [partyMembers, currentYear]);
 
+  // Pie: cơ cấu đối tượng
+  const pieData = useMemo(() => {
+    const data = [
+      { name: "Sỹ quan", value: stats.sq, color: "#facc15" },
+      { name: "QNCN", value: stats.qncn, color: "#3b82f6" },
+      { name: "HSQ-BS", value: stats.hsqcs, color: "#22c55e" },
+      { name: "Khác", value: stats.other, color: "#a1a1aa" },
+    ];
+    return data.filter((d) => d.value > 0);
+  }, [stats]);
+
+  // Stacked bar: đảng viên theo đơn vị, chia theo đối tượng
+  const unitStackData = useMemo(() => {
+    const map: Record<string, any> = {};
+    partyMembers.forEach((s) => {
+      const unit = s.unit || "Chưa rõ";
+      if (!map[unit])
+        map[unit] = { unit, sq: 0, qncn: 0, hsqcs: 0, other: 0, total: 0 };
+      if (s.che_do === SoldierCategory.SY_QUAN) map[unit].sq++;
+      else if (s.che_do === SoldierCategory.QNCN) map[unit].qncn++;
+      else if (s.che_do === SoldierCategory.HSQ_CS) map[unit].hsqcs++;
+      else map[unit].other++;
+      map[unit].total++;
+    });
+    return Object.values(map).sort((a: any, b: any) => b.total - a.total);
+  }, [partyMembers]);
+
+  // Bar: số đảng viên kết nạp theo năm
+  const joinByYear = useMemo(() => {
+    const map: Record<string, number> = {};
+    partyMembers.forEach((s) => {
+      const year = s.party_date?.split("/").pop();
+      if (year && !isNaN(Number(year))) map[year] = (map[year] || 0) + 1;
+    });
+    return Object.entries(map)
+      .map(([year, count]) => ({ year, count }))
+      .sort((a, b) => Number(a.year) - Number(b.year));
+  }, [partyMembers]);
+
+  // Bar: phân bố tuổi đảng theo khoảng
+  const ageDistribution = useMemo(() => {
+    const buckets = [
+      { range: "< 5 năm", min: 0, max: 4, count: 0 },
+      { range: "5-10 năm", min: 5, max: 10, count: 0 },
+      { range: "10-20 năm", min: 11, max: 20, count: 0 },
+      { range: "20-30 năm", min: 21, max: 30, count: 0 },
+      { range: "> 30 năm", min: 31, max: 999, count: 0 },
+    ];
+    partyMembers.forEach((s) => {
+      const year = parseInt(s.party_date?.split("/").pop() || "0");
+      if (year > 0) {
+        const age = currentYear - year;
+        const b = buckets.find((x) => age >= x.min && age <= x.max);
+        if (b) b.count++;
+      }
+    });
+    return buckets;
+  }, [partyMembers, currentYear]);
+
+  const pct = (n: number) =>
+    stats.total ? ((n / stats.total) * 100).toFixed(1) : "0";
+
+  const renderTenureItem = (s: Soldier) => (
+    <div
+      key={s.id}
+      className="bg-white/5 border border-white/10 p-4 rounded-2xl flex justify-between items-center hover:bg-white/10 transition-colors"
+    >
+      <div>
+        <p className="text-sm font-black text-white uppercase">
+          {s.fullname_birth}
+        </p>
+        <p className="text-[10px] text-white/60 font-bold mt-0.5">
+          Đơn vị: {s.unit} | Cấp bậc: {s.rank}
+        </p>
+      </div>
+      <div className="text-right">
+        <p className="text-xs text-yellow-400 font-black">
+          Ngày vào Đảng: {s.party_date}
+        </p>
+        <p className="text-[9px] text-white/50 font-bold mt-0.5">
+          Số thẻ: {s.party_card_number || "Chưa cấp"}
+        </p>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10 font-sans">
       {/* HEADER BANNER */}
@@ -107,7 +308,7 @@ export const PartyStatisticsModule = ({
             <h2 className="text-xl font-black text-yellow-400 uppercase drop-shadow-md">
               THỐNG KÊ ĐẢNG VIÊN & TỔ CHỨC ĐẢNG
             </h2>
-            <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-white/70 uppercase tracking-widest mt-0.5">
               Báo cáo dữ liệu số lượng & tuổi Đảng
             </p>
           </div>
@@ -121,218 +322,246 @@ export const PartyStatisticsModule = ({
         </button>
       </div>
 
-      {/* 1. KHỐI CHỈ SỐ TỔ CHỨC ĐẢNG (CƠ SỞ, BỘ PHẬN, CHI BỘ) */}
+      {/* 1. CHỈ SỐ TỔ CHỨC ĐẢNG */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-lg relative overflow-hidden">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
-            Tổng số đảng bộ cơ sở
-          </p>
-          {isEditingOrg ? (
-            <input
-              type="number"
-              value={dbCoSo}
-              onChange={(e) =>
-                setDbCoSo(Math.max(0, parseInt(e.target.value) || 0))
-              }
-              className="text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 w-full outline-none focus:border-yellow-400"
-            />
-          ) : (
-            <p className="text-4xl font-black text-yellow-400 drop-shadow-sm">
-              {dbCoSo}
-            </p>
-          )}
-          <p className="text-[10px] text-gray-500 font-bold mt-2">
-            Đảng bộ trực thuộc cấp trên
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-lg relative overflow-hidden">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
-            Tổng số đảng bộ bộ phận
-          </p>
-          {isEditingOrg ? (
-            <input
-              type="number"
-              value={dbBoPhan}
-              onChange={(e) =>
-                setDbBoPhan(Math.max(0, parseInt(e.target.value) || 0))
-              }
-              className="text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 w-full outline-none focus:border-yellow-400"
-            />
-          ) : (
-            <p className="text-4xl font-black text-yellow-400 drop-shadow-sm">
-              {dbBoPhan}
-            </p>
-          )}
-          <p className="text-[10px] text-gray-500 font-bold mt-2">
-            Các bộ phận thành phần
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-lg relative overflow-hidden">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
-            Tổng số chi bộ trực thuộc đảng bộ cơ sở
-          </p>
-          {isEditingOrg ? (
-            <input
-              type="number"
-              value={cbTrucThuoc}
-              onChange={(e) =>
-                setCbTrucThuoc(Math.max(0, parseInt(e.target.value) || 0))
-              }
-              className="text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 w-full outline-none focus:border-yellow-400"
-            />
-          ) : (
-            <p className="text-4xl font-black text-yellow-400 drop-shadow-sm">
-              {cbTrucThuoc}
-            </p>
-          )}
-          <p className="text-[10px] text-gray-500 font-bold mt-2">
-            Các chi bộ cơ sở trực thuộc
-          </p>
-        </div>
+        <OrgStatCard
+          label="Tổng số đảng bộ cơ sở"
+          sub="Đảng bộ trực thuộc cấp trên"
+          value={dbCoSo}
+          icon={<Building2 size={18} />}
+          isEditing={isEditingOrg}
+          onChange={setDbCoSo}
+        />
+        <OrgStatCard
+          label="Tổng số đảng bộ bộ phận"
+          sub="Các bộ phận thành phần"
+          value={dbBoPhan}
+          icon={<Network size={18} />}
+          isEditing={isEditingOrg}
+          onChange={setDbBoPhan}
+        />
+        <OrgStatCard
+          label="Tổng số chi bộ trực thuộc đảng bộ cơ sở"
+          sub="Các chi bộ cơ sở trực thuộc"
+          value={cbTrucThuoc}
+          icon={<Layers size={18} />}
+          isEditing={isEditingOrg}
+          onChange={setCbTrucThuoc}
+        />
       </div>
 
-      {/* 2. CƠ CẤU ĐẢNG VIÊN THEO ĐỐI TƯỢNG */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="backdrop-blur-md p-6 rounded-3xl border border-red-500/30 bg-red-500/5 shadow-lg text-center flex flex-col justify-center items-center">
-          <Shield className="text-red-400 mb-2" size={32} />
-          <p className="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-1">
-            Tổng số Đảng viên
-          </p>
-          <p className="text-4xl font-black text-white">{stats.total}</p>
-          <p className="text-[9px] text-gray-500 font-bold mt-1">
-            Đảng viên đang sinh hoạt
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10 shadow-lg text-center flex flex-col justify-center items-center">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
-            Đảng viên là Sỹ quan
-          </p>
-          <p className="text-3xl font-black text-yellow-400">{stats.sq}</p>
-          <p className="text-[9px] text-gray-500 font-bold mt-1">
-            Tỷ lệ:{" "}
-            {stats.total ? ((stats.sq / stats.total) * 100).toFixed(1) : 0}%
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10 shadow-lg text-center flex flex-col justify-center items-center">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
-            Đảng viên là QNCN
-          </p>
-          <p className="text-3xl font-black text-yellow-400">{stats.qncn}</p>
-          <p className="text-[9px] text-gray-500 font-bold mt-1">
-            Tỷ lệ:{" "}
-            {stats.total ? ((stats.qncn / stats.total) * 100).toFixed(1) : 0}%
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10 shadow-lg text-center flex flex-col justify-center items-center">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
-            ĐV là HSQ-BS
-          </p>
-          <p className="text-3xl font-black text-yellow-400">{stats.hsqcs}</p>
-          <p className="text-[9px] text-gray-500 font-bold mt-1">
-            Tỷ lệ:{" "}
-            {stats.total ? ((stats.hsqcs / stats.total) * 100).toFixed(1) : 0}%
-          </p>
-        </div>
+      {/* 2. CƠ CẤU ĐẢNG VIÊN — gộp thành 1 hàng KPI nhỏ gọn */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <MemberStatCard
+          label="Tổng số Đảng viên"
+          value={stats.total}
+          icon={<Shield className="text-red-400 mb-2" size={32} />}
+          highlight
+        />
+        <MemberStatCard
+          label="Đảng viên là Sỹ quan"
+          value={stats.sq}
+          ratio={`${pct(stats.sq)}%`}
+        />
+        <MemberStatCard
+          label="Đảng viên là QNCN"
+          value={stats.qncn}
+          ratio={`${pct(stats.qncn)}%`}
+        />
+        <MemberStatCard
+          label="ĐV là HSQ-BS"
+          value={stats.hsqcs}
+          ratio={`${pct(stats.hsqcs)}%`}
+        />
       </div>
 
-      {/* 3. THỐNG KÊ ĐẾN HẠN HUY HIỆU TUỔI ĐẢNG (30 NĂM / 35 NĂM) */}
+      {/* 3. BIỂU ĐỒ: Pie cơ cấu + Kết nạp theo năm */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* ĐẾN HẠN 30 NĂM TUỔI ĐẢNG */}
-        <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-lg flex flex-col justify-between">
-          <div>
-            <div className="flex justify-between items-center mb-6">
-              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm flex items-center gap-2">
-                <Award size={18} /> ĐẾN HẠN 30 NĂM TUỔI ĐẢNG (
-                {stats.list30.length} đồng chí)
-              </h4>
-              <span className="text-[10px] text-gray-500 font-black uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
-                Tính đến 31/12/{currentYear}
-              </span>
-            </div>
+        <ChartCard
+          title="Cơ cấu Đảng viên theo đối tượng"
+          icon={<PieChart size={18} />}
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <RePieChart>
+              <Pie
+                data={pieData}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                outerRadius={100}
+                innerRadius={55}
+                paddingAngle={5}
+                cornerRadius={8}
+              >
+                {pieData.map((entry) => (
+                  <Cell key={entry.name} fill={entry.color} stroke="none" />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={{ color: "#facc15" }}
+                itemStyle={{ color: "#fff" }}
+                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+              />
+              <Legend
+                formatter={(v) => (
+                  <span style={{ color: "#fff", fontSize: 12 }}>{v}</span>
+                )}
+              />
+            </RePieChart>
+          </ResponsiveContainer>
+        </ChartCard>
 
-            <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
-              {stats.list30.length > 0 ? (
-                stats.list30.map((s) => (
-                  <div
-                    key={s.id}
-                    className="bg-white/5 border border-white/10 p-4 rounded-2xl flex justify-between items-center hover:bg-white/10 transition-colors"
-                  >
-                    <div>
-                      <p className="text-sm font-black text-white uppercase">
-                        {s.fullname_birth}
-                      </p>
-                      <p className="text-[10px] text-gray-400 font-bold mt-0.5">
-                        Đơn vị: {s.unit} | Cấp bậc: {s.rank}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-yellow-400 font-black">
-                        Ngày vào Đảng: {s.party_date}
-                      </p>
-                      <p className="text-[9px] text-gray-500 font-bold mt-0.5">
-                        Số thẻ: {s.party_card_number || "Chưa cấp"}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center text-gray-500 italic py-10">
-                  Không có Đảng viên nào đến hạn 30 năm tuổi Đảng trong năm nay.
-                </div>
-              )}
-            </div>
+        <ChartCard
+          title="Số Đảng viên kết nạp theo năm"
+          icon={<TrendingUp size={18} />}
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={joinByYear} margin={{ left: -10, right: 10 }}>
+              {GRID}
+              <XAxis dataKey="year" tick={{ fill: "#fff", fontSize: 11 }} />
+              <YAxis
+                tick={{ fill: "#fff", fontSize: 11 }}
+                allowDecimals={false}
+              />
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={{ color: "#facc15" }}
+                itemStyle={{ color: "#fff" }}
+                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+              />
+              <Bar
+                dataKey="count"
+                name="Số kết nạp"
+                fill="#facc15"
+                radius={[6, 6, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+      </div>
+
+      {/* 4. BIỂU ĐỒ: Stacked bar đơn vị + Phân bố tuổi đảng */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <ChartCard
+          title="Đảng viên theo đơn vị & đối tượng"
+          icon={<Users size={18} />}
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={unitStackData}
+              layout="vertical"
+              margin={{ left: 20, right: 20 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="rgba(255,255,255,0.1)"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                tick={{ fill: "#fff", fontSize: 11 }}
+                allowDecimals={false}
+              />
+              <YAxis
+                type="category"
+                dataKey="unit"
+                width={110}
+                tick={{ fill: "#fff", fontSize: 10 }}
+              />
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={{ color: "#facc15" }}
+                itemStyle={{ color: "#fff" }}
+                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+              />
+              <Legend
+                formatter={(v) => (
+                  <span style={{ color: "#fff", fontSize: 12 }}>{v}</span>
+                )}
+              />
+              <Bar dataKey="sq" name="Sỹ quan" stackId="a" fill="#facc15" />
+              <Bar dataKey="qncn" name="QNCN" stackId="a" fill="#3b82f6" />
+              <Bar dataKey="hsqcs" name="HSQ-BS" stackId="a" fill="#22c55e" />
+              <Bar
+                dataKey="other"
+                name="Khác"
+                stackId="a"
+                fill="#a1a1aa"
+                radius={[0, 6, 6, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        <ChartCard title="Phân bố tuổi Đảng" icon={<BarChart3 size={18} />}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={ageDistribution} margin={{ left: -10, right: 10 }}>
+              {GRID}
+              <XAxis dataKey="range" tick={{ fill: "#fff", fontSize: 11 }} />
+              <YAxis
+                tick={{ fill: "#fff", fontSize: 11 }}
+                allowDecimals={false}
+              />
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={{ color: "#facc15" }}
+                itemStyle={{ color: "#fff" }}
+                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+              />
+              <Bar
+                dataKey="count"
+                name="Số đảng viên"
+                fill="#ef4444"
+                radius={[6, 6, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+      </div>
+
+      {/* 5. ĐẾN HẠN HUY HIỆU TUỔI ĐẢNG */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-lg">
+          <div className="flex justify-between items-center mb-6">
+            <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm flex items-center gap-2">
+              <Award size={18} /> ĐẾN HẠN 30 NĂM TUỔI ĐẢNG <br />(
+              {stats.list30.length} đồng chí)
+            </h4>
+            <span className="text-[10px] text-white/70 font-black uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
+              Tính đến 31/12/{currentYear}
+            </span>
+          </div>
+          <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
+            {stats.list30.length > 0 ? (
+              stats.list30.map(renderTenureItem)
+            ) : (
+              <div className="text-center text-white/50 italic py-10">
+                Không có Đảng viên nào đến hạn 30 năm tuổi Đảng trong năm nay.
+              </div>
+            )}
           </div>
         </div>
 
-        {/* ĐẾN HẠN 35 NĂM TUỔI ĐẢNG */}
-        <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-lg flex flex-col justify-between">
-          <div>
-            <div className="flex justify-between items-center mb-6">
-              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm flex items-center gap-2">
-                <Award size={18} /> ĐẾN HẠN 35 NĂM TUỔI ĐẢNG (
-                {stats.list35.length} đồng chí)
-              </h4>
-              <span className="text-[10px] text-gray-500 font-black uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
-                Tính đến 31/12/{currentYear}
-              </span>
-            </div>
-
-            <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
-              {stats.list35.length > 0 ? (
-                stats.list35.map((s) => (
-                  <div
-                    key={s.id}
-                    className="bg-white/5 border border-white/10 p-4 rounded-2xl flex justify-between items-center hover:bg-white/10 transition-colors"
-                  >
-                    <div>
-                      <p className="text-sm font-black text-white uppercase">
-                        {s.fullname_birth}
-                      </p>
-                      <p className="text-[10px] text-gray-400 font-bold mt-0.5">
-                        Đơn vị: {s.unit} | Cấp bậc: {s.rank}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-yellow-400 font-black">
-                        Ngày vào Đảng: {s.party_date}
-                      </p>
-                      <p className="text-[9px] text-gray-500 font-bold mt-0.5">
-                        Số thẻ: {s.party_card_number || "Chưa cấp"}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center text-gray-500 italic py-10">
-                  Không có Đảng viên nào đến hạn 35 năm tuổi Đảng trong năm nay.
-                </div>
-              )}
-            </div>
+        <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-lg">
+          <div className="flex justify-between items-center mb-6">
+            <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm flex items-center gap-2">
+              <Award size={18} /> ĐẾN HẠN 35 NĂM TUỔI ĐẢNG <br />(
+              {stats.list35.length} đồng chí)
+            </h4>
+            <span className="text-[10px] text-white/70 font-black uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
+              Tính đến 31/12/{currentYear}
+            </span>
+          </div>
+          <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
+            {stats.list35.length > 0 ? (
+              stats.list35.map(renderTenureItem)
+            ) : (
+              <div className="text-center text-white/50 italic py-10">
+                Không có Đảng viên nào đến hạn 35 năm tuổi Đảng trong năm nay.
+              </div>
+            )}
           </div>
         </div>
       </div>

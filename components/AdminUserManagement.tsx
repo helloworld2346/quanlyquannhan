@@ -366,7 +366,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
             <h2 className="text-xl font-black text-yellow-400 uppercase drop-shadow-md">
               QUẢN LÝ TÀI KHOẢN & PHÂN QUYỀN HỆ THỐNG
             </h2>
-            <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-white uppercase tracking-widest mt-0.5">
               Dành riêng cho Quản trị viên (Admin)
             </p>
           </div>
@@ -377,7 +377,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
           <button
             onClick={fetchUsers}
             disabled={isRefreshing}
-            className="px-4 py-3 bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white border border-white/20 rounded-2xl text-xs font-black uppercase tracking-wider flex items-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-sm"
+            className="px-4 py-3 bg-white/5 hover:bg-white/10 text-white hover:text-white border border-white/20 rounded-2xl text-xs font-black uppercase tracking-wider flex items-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-sm"
             title="Đồng bộ nạp lại danh sách tài khoản mới nhất từ Máy chủ / CSDL SQLite"
           >
             <RefreshCw
@@ -436,7 +436,10 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
         {/* Bộ tìm kiếm và lọc */}
         <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
           <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all min-w-[220px] flex-1 max-w-md">
-            <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+            <Search
+              className="text-white60 hover:text-white mr-2 shrink-0"
+              size={18}
+            />
             <input
               type="text"
               placeholder="Tìm tài khoản theo tên, username, chức vụ, đơn vị..."
@@ -468,7 +471,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
         {/* Thống kê đếm tài khoản */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-center">
-            <span className="text-[10px] text-gray-400 font-bold uppercase mr-1">
+            <span className="text-[10px] text-white hover:text-white font-bold uppercase mr-1">
               Tổng số:
             </span>
             <span className="text-xs font-black text-white">
@@ -480,7 +483,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
             className={`px-3 py-2 rounded-xl text-center border ${
               userStats.pending > 0
                 ? "bg-amber-500/20 border-amber-500/50 text-amber-400 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.3)]"
-                : "bg-white/5 border-white/10 text-gray-400"
+                : "bg-white/5 border-white/10 text-white hover:text-white"
             }`}
           >
             <span className="text-[10px] font-bold uppercase mr-1">
@@ -526,7 +529,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-6 py-12 text-center text-gray-400 text-xs italic"
+                    className="px-6 py-12 text-center text-white hover:text-white text-xs italic"
                   >
                     Không tìm thấy tài khoản nào phù hợp với điều kiện tìm kiếm.
                   </td>
@@ -561,7 +564,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                         <div className="text-[10px] text-yellow-500 font-bold mt-1">
                           {u.position || "Chưa rõ"} - {u.unit || "Chưa rõ"}{" "}
                           (User:{" "}
-                          <span className="font-mono text-gray-300">
+                          <span className="font-mono text-white">
                             {u.username}
                           </span>
                           )
@@ -622,7 +625,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                             </span>
                             <button
                               onClick={() => setEditingUnitUser(u)}
-                              className="px-2.5 py-1 text-[10px] font-bold text-gray-400 hover:text-yellow-400 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition"
+                              className="px-2.5 py-1 text-[10px] font-bold text-white hover:text-yellow-400 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition"
                             >
                               Chỉnh sửa
                             </button>
@@ -641,14 +644,14 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                                   .map((unitName: string) => (
                                     <span
                                       key={unitName}
-                                      className="px-2 py-0.5 bg-zinc-800 text-gray-300 border border-white/10 rounded text-[10px] font-bold truncate max-w-[120px]"
+                                      className="px-2 py-0.5 bg-zinc-800 text-white border border-white/10 rounded text-[10px] font-bold truncate max-w-[120px]"
                                     >
                                       {unitName}
                                     </span>
                                   ))}
 
                                 {currentAccess.length > 2 && (
-                                  <span className="text-[10px] text-gray-400 font-bold">
+                                  <span className="text-[10px] text-white hover:text-white font-bold">
                                     +{currentAccess.length - 2} khác
                                   </span>
                                 )}
@@ -675,7 +678,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                       {/* Cột 4: Phân quyền chi tiết */}
                       <td className="px-4 py-4 text-center align-middle">
                         {u.role === "admin" ? (
-                          <span className="text-xs font-bold text-gray-500 italic">
+                          <span className="text-xs font-bold text-white italic">
                             Full quyền Admin
                           </span>
                         ) : (
@@ -732,7 +735,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                   <h3 className="text-base font-black text-yellow-400 uppercase tracking-tight">
                     GÁN ĐƠN VỊ QUẢN LÝ CHO TÀI KHOẢN
                   </h3>
-                  <p className="text-xs font-bold text-gray-300 mt-0.5">
+                  <p className="text-xs font-bold text-white mt-0.5">
                     {editingUnitUser.fullName || editingUnitUser.username} (
                     {editingUnitUser.username}) -{" "}
                     {editingUnitUser.unit || "Chưa rõ đơn vị"}
@@ -741,7 +744,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
               </div>
               <button
                 onClick={() => setEditingUnitUser(null)}
-                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-gray-400 hover:text-white rounded-full transition-all"
+                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:text-white rounded-full transition-all"
               >
                 <X size={18} />
               </button>
@@ -750,7 +753,10 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
             {/* Modal Search & Quick Actions */}
             <div className="p-4 bg-black/30 border-b border-white/10 flex flex-wrap gap-3 items-center justify-between">
               <div className="flex items-center bg-zinc-800/90 border border-white/20 rounded-xl px-3 py-2 flex-1 min-w-[200px]">
-                <Search size={16} className="text-gray-400 mr-2" />
+                <Search
+                  size={16}
+                  className="text-white hover:text-white mr-2"
+                />
                 <input
                   type="text"
                   placeholder="Tìm nhanh đơn vị..."
@@ -773,7 +779,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                   onClick={() =>
                     handleToggleAllUnitsForUser(editingUnitUser.username, false)
                   }
-                  className="px-3 py-2 bg-zinc-800 hover:bg-zinc-700 text-gray-300 border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-wider transition"
+                  className="px-3 py-2 bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-wider transition"
                 >
                   Bỏ Chọn Hết
                 </button>
@@ -810,7 +816,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                         <span className="text-sm font-black text-yellow-400 uppercase tracking-wider flex items-center gap-2">
                           ⭐ QUYỀN TRUY CẬP TOÀN ĐƠN VỊ (ALL)
                         </span>
-                        <p className="text-[10px] text-gray-300 mt-1 font-bold">
+                        <p className="text-[10px] text-white mt-1 font-bold">
                           Cho phép tài khoản này xem và quản lý quân nhân thuộc
                           tất cả các đơn vị trong hệ thống
                         </p>
@@ -829,7 +835,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                     </div>
 
                     <div className="border-t border-white/10 pt-4">
-                      <p className="text-xs font-black text-gray-400 uppercase tracking-wider mb-3">
+                      <p className="text-xs font-black text-white hover:text-white uppercase tracking-wider mb-3">
                         Hoặc chọn các đơn vị cụ thể ({modalFilteredUnits.length}{" "}
                         đơn vị hiển thị):
                       </p>
@@ -850,7 +856,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                               className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                                 isSelected
                                   ? "bg-blue-500/20 border-blue-500/60 text-blue-300 shadow-[0_0_10px_rgba(59,130,246,0.2)]"
-                                  : "bg-white/5 border-white/10 hover:border-white/20 text-gray-300 hover:text-white"
+                                  : "bg-white/5 border-white/10 hover:border-white/20 text-white hover:text-white"
                               }`}
                             >
                               <span className="text-xs font-extrabold truncate mr-2">
@@ -900,14 +906,14 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 <h3 className="text-lg font-black text-yellow-400 uppercase tracking-tight">
                   CẤP QUYỀN TRUY CẬP CHI TIẾT
                 </h3>
-                <p className="text-xs font-bold text-gray-400 mt-1 uppercase">
+                <p className="text-xs font-bold text-white hover:text-white mt-1 uppercase">
                   Tài khoản: {selectedUser.fullName || selectedUser.username} (
                   {selectedUser.username})
                 </p>
               </div>
               <button
                 onClick={() => setSelectedUser(null)}
-                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-gray-400 hover:text-white rounded-full transition-all"
+                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:text-white rounded-full transition-all"
               >
                 <X size={18} />
               </button>
@@ -927,7 +933,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 onClick={() =>
                   handleSetAllPermissions(selectedUser.username, "view", false)
                 }
-                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-gray-400 border border-white/10 rounded-lg text-[10px] font-black uppercase tracking-wider transition"
+                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-white hover:text-white border border-white/10 rounded-lg text-[10px] font-black uppercase tracking-wider transition"
               >
                 Ẩn Tất Cả
               </button>
@@ -944,7 +950,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 onClick={() =>
                   handleSetAllPermissions(selectedUser.username, "edit", false)
                 }
-                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-gray-400 border border-white/10 rounded-lg text-[10px] font-black uppercase tracking-wider transition"
+                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-white hover:text-white border border-white/10 rounded-lg text-[10px] font-black uppercase tracking-wider transition"
               >
                 Cấm Sửa Tất Cả
               </button>
@@ -952,9 +958,9 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
 
             {/* Modal Table Content */}
             <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
-              <table className="w-full text-left text-xs font-bold text-gray-300">
+              <table className="w-full text-left text-xs font-bold text-white">
                 <thead className="bg-white/5 border-b border-white/10">
-                  <tr className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                  <tr className="text-[10px] font-black text-white hover:text-white uppercase tracking-widest">
                     <th className="px-4 py-3">Hạng mục / Chức năng</th>
                     <th className="px-4 py-3 text-center w-24">Quyền Xem</th>
                     <th className="px-4 py-3 text-center w-24">Quyền Sửa</th>
@@ -992,7 +998,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                             {perm.view !== false ? (
                               <CheckSquare size={20} />
                             ) : (
-                              <Square className="text-gray-600" size={20} />
+                              <Square className="text-white" size={20} />
                             )}
                           </button>
                         </td>
@@ -1012,7 +1018,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                             {perm.edit === true ? (
                               <CheckSquare size={20} />
                             ) : (
-                              <Square className="text-gray-600" size={20} />
+                              <Square className="text-white" size={20} />
                             )}
                           </button>
                         </td>
@@ -1050,7 +1056,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                   <h3 className="text-base font-black text-yellow-400 uppercase tracking-tight">
                     THÊM TÀI KHOẢN CẤP DƯỚI (TÀI KHOẢN CON)
                   </h3>
-                  <p className="text-xs font-bold text-gray-300 mt-0.5">
+                  <p className="text-xs font-bold text-white mt-0.5">
                     Tài khoản do Admin trực tiếp khởi tạo sẽ tự động được phê
                     duyệt ngay
                   </p>
@@ -1058,7 +1064,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
               </div>
               <button
                 onClick={() => setShowAddUserModal(false)}
-                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-gray-400 hover:text-white rounded-full transition-all"
+                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:text-white rounded-full transition-all"
               >
                 <X size={18} />
               </button>
@@ -1077,7 +1083,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
 
               <div className="grid grid-cols-2 gap-3.5">
                 <div className="col-span-2">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Họ và tên quân nhân / Cán bộ *
                   </label>
                   <input
@@ -1090,7 +1096,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </div>
 
                 <div className="col-span-1">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Cấp bậc *
                   </label>
                   <input
@@ -1103,7 +1109,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </div>
 
                 <div className="col-span-1">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Chức vụ *
                   </label>
                   <input
@@ -1116,7 +1122,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </div>
 
                 <div className="col-span-2">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Đơn vị công tác *
                   </label>
                   <input
@@ -1129,7 +1135,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </div>
 
                 <div className="col-span-2 border-t border-white/10 pt-3">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Tên đăng nhập hệ thống (Username) *
                   </label>
                   <input
@@ -1142,7 +1148,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </div>
 
                 <div className="col-span-2">
-                  <label className="block text-gray-300 font-bold mb-1.5 uppercase tracking-wider text-[11px]">
+                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
                     Mật khẩu đăng nhập *
                   </label>
                   <input
@@ -1157,7 +1163,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
 
               {/* Phân quyền đơn vị quản lý ban đầu */}
               <div className="border-t border-white/10 pt-4">
-                <label className="block text-gray-300 font-bold mb-2 uppercase tracking-wider text-[11px]">
+                <label className="block text-white font-bold mb-2 uppercase tracking-wider text-[11px]">
                   Quyền xem đơn vị trong hồ sơ quân nhân:
                 </label>
                 <div className="flex items-center gap-4">
@@ -1171,7 +1177,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                     />
                     Toàn đơn vị (Xem tất cả)
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-gray-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-white">
                     <input
                       type="radio"
                       name="newUnitAccessMode"
@@ -1191,7 +1197,7 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 <button
                   type="button"
                   onClick={() => setShowAddUserModal(false)}
-                  className="px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-gray-300 font-black uppercase tracking-wider rounded-xl transition"
+                  className="px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white font-black uppercase tracking-wider rounded-xl transition"
                 >
                   Hủy bỏ
                 </button>

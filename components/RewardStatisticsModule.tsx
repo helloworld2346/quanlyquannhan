@@ -288,7 +288,7 @@ export const RewardStatisticsModule = ({
             className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${
               activeSection === "statistics"
                 ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                : "text-gray-300 hover:text-white"
+                : "text-white/80 hover:text-white"
             }`}
           >
             <BarChart2 size={16} /> Thống Kê
@@ -298,7 +298,7 @@ export const RewardStatisticsModule = ({
             className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${
               activeSection === "tenure"
                 ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                : "text-gray-300 hover:text-white"
+                : "text-white/80 hover:text-white"
             }`}
           >
             <Medal size={16} /> Khen Thưởng Niên Hạn
@@ -329,7 +329,7 @@ export const RewardStatisticsModule = ({
                 <h2 className="text-xl font-black text-yellow-400 uppercase drop-shadow-md">
                   THỐNG KÊ KHEN THƯỞNG
                 </h2>
-                <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+                <p className="text-xs font-bold text-white/90 uppercase tracking-widest mt-0.5">
                   Tổng hợp khen thưởng toàn quân nhân
                 </p>
               </div>
@@ -338,11 +338,11 @@ export const RewardStatisticsModule = ({
             <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
               <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
                 <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[140px]">
-                  <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+                  <Search className="text-white/80 mr-2 shrink-0" size={18} />
                   <input
                     type="text"
                     placeholder="Tìm tên quân nhân, nội dung..."
-                    className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-gray-500 min-w-0"
+                    className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -408,14 +408,14 @@ export const RewardStatisticsModule = ({
                     filteredRewards.map((r: any, idx: number) => (
                       <tr
                         key={r.id + "-" + idx}
-                        className="hover:bg-white/5 transition-colors text-xs font-bold text-gray-300"
+                        className="hover:bg-white/5 transition-colors text-xs font-bold text-white/80"
                       >
-                        <td className="px-6 py-4 text-center text-gray-500 font-black">
+                        <td className="px-6 py-4 text-center text-white/90 font-black">
                           {idx + 1}
                         </td>
                         <td className="px-6 py-4 text-white uppercase font-black text-sm">
                           {r.fullname}
-                          <div className="text-[10px] text-gray-500 font-bold mt-0.5 normal-case">
+                          <div className="text-[10px] text-white/90 font-bold mt-0.5 normal-case">
                             Số hiệu: {r.service_id}
                           </div>
                         </td>
@@ -433,17 +433,17 @@ export const RewardStatisticsModule = ({
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-white">{r.type_cq}</div>
-                          <div className="text-[10px] text-gray-500">
+                          <div className="text-[10px] text-white/90">
                             Cấp: {r.level_cq}
                           </div>
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-white">{r.type_party}</div>
-                          <div className="text-[10px] text-gray-500">
+                          <div className="text-[10px] text-white/90">
                             Cấp: {r.level_party}
                           </div>
                         </td>
-                        <td className="px-6 py-4 max-w-xs break-words font-medium text-gray-400 italic">
+                        <td className="px-6 py-4 max-w-xs break-words font-medium text-white/90 italic">
                           "{r.content}"
                         </td>
                         <td className="px-4 py-4 text-center">
@@ -471,7 +471,7 @@ export const RewardStatisticsModule = ({
                               <span>Xem</span>
                             </button>
                           ) : (
-                            <span className="text-gray-600 text-[11px] italic">
+                            <span className="text-white/40 text-[11px] italic">
                               Không có
                             </span>
                           )}
@@ -482,7 +482,7 @@ export const RewardStatisticsModule = ({
                     <tr>
                       <td
                         colSpan={9}
-                        className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                        className="px-8 py-10 text-center text-white italic text-sm"
                       >
                         Không tìm thấy thông tin khen thưởng nào.
                       </td>
@@ -510,7 +510,7 @@ export const RewardStatisticsModule = ({
                 <span className="text-2xl font-black text-white">
                   {tenureStats.countBa}
                 </span>
-                <span className="text-[11px] text-gray-400 font-bold">
+                <span className="text-[11px] text-white/80 font-bold">
                   Niên hạn 10 năm
                 </span>
               </div>
@@ -524,7 +524,7 @@ export const RewardStatisticsModule = ({
                 <span className="text-2xl font-black text-white">
                   {tenureStats.countNhi}
                 </span>
-                <span className="text-[11px] text-gray-400 font-bold">
+                <span className="text-[11px] text-white/80 font-bold">
                   Niên hạn 15 năm
                 </span>
               </div>
@@ -538,7 +538,7 @@ export const RewardStatisticsModule = ({
                 <span className="text-2xl font-black text-white">
                   {tenureStats.countNhat}
                 </span>
-                <span className="text-[11px] text-gray-400 font-bold">
+                <span className="text-[11px] text-white/80 font-bold">
                   Niên hạn 20 năm
                 </span>
               </div>
@@ -552,7 +552,7 @@ export const RewardStatisticsModule = ({
                 <span className="text-2xl font-black text-white">
                   {tenureStats.countQkqt}
                 </span>
-                <span className="text-[11px] text-gray-400 font-bold">
+                <span className="text-[11px] text-white/80 font-bold">
                   Niên hạn 25 năm
                 </span>
               </div>
@@ -563,11 +563,11 @@ export const RewardStatisticsModule = ({
           <div className="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] relative z-20 justify-between">
             <div className="flex flex-wrap flex-1 gap-2 min-w-[300px] items-center">
               <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[150px]">
-                <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+                <Search className="text-white/80 mr-2 shrink-0" size={18} />
                 <input
                   type="text"
                   placeholder="Tìm tên, số hiệu..."
-                  className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-gray-500 min-w-0"
+                  className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/30 min-w-0"
                   value={tenureSearch}
                   onChange={(e) => setTenureSearch(e.target.value)}
                 />
@@ -634,7 +634,7 @@ export const RewardStatisticsModule = ({
                     <option
                       key={y}
                       value={y}
-                      className="bg-gray-900 text-white"
+                      className="bg-zinc-900 text-white"
                     >
                       {y}
                     </option>
@@ -707,9 +707,9 @@ export const RewardStatisticsModule = ({
                     filteredTenureSoldiers.map((s, idx) => (
                       <tr
                         key={s.id}
-                        className="hover:bg-white/5 transition-colors text-xs font-bold text-gray-300"
+                        className="hover:bg-white/5 transition-colors text-xs font-bold text-white/80"
                       >
-                        <td className="px-4 py-4 text-center text-gray-500 font-black">
+                        <td className="px-4 py-4 text-center text-white/90 font-black">
                           {idx + 1}
                         </td>
                         <td className="px-6 py-4">
@@ -720,13 +720,13 @@ export const RewardStatisticsModule = ({
                             {s.unit || "---"} | {s.rank || "---"}{" "}
                             {s.position ? `- ${s.position}` : ""}
                           </div>
-                          <div className="text-[10px] text-gray-500">
+                          <div className="text-[10px] text-white/90">
                             Số hiệu: {s.service_id || "---"}
                           </div>
                         </td>
                         <td className="px-4 py-4 text-center text-white font-mono font-bold">
                           {s.enlist_date || (
-                            <span className="text-gray-500 italic">
+                            <span className="text-white/80 italic">
                               Chưa nhập
                             </span>
                           )}
@@ -742,7 +742,7 @@ export const RewardStatisticsModule = ({
                               <CheckCircle2 size={12} /> Đủ ĐK
                             </span>
                           ) : (
-                            <span className="text-[10px] text-gray-600 font-medium italic">
+                            <span className="text-[10px] text-white/80 font-medium italic">
                               Chưa đủ
                             </span>
                           )}
@@ -755,7 +755,7 @@ export const RewardStatisticsModule = ({
                               <CheckCircle2 size={12} /> Đủ ĐK
                             </span>
                           ) : (
-                            <span className="text-[10px] text-gray-600 font-medium italic">
+                            <span className="text-[10px] text-white/80 font-medium italic">
                               Chưa đủ
                             </span>
                           )}
@@ -768,7 +768,7 @@ export const RewardStatisticsModule = ({
                               <CheckCircle2 size={12} /> Đủ ĐK
                             </span>
                           ) : (
-                            <span className="text-[10px] text-gray-600 font-medium italic">
+                            <span className="text-[10px] text-white/80 font-medium italic">
                               Chưa đủ
                             </span>
                           )}
@@ -781,7 +781,7 @@ export const RewardStatisticsModule = ({
                               ⭐ Đủ ĐK
                             </span>
                           ) : (
-                            <span className="text-[10px] text-gray-600 font-medium italic">
+                            <span className="text-[10px] text-white/80 font-medium italic">
                               Chưa đủ
                             </span>
                           )}
@@ -799,7 +799,7 @@ export const RewardStatisticsModule = ({
                                     ? "text-blue-400 bg-blue-500/10 border-blue-500/30"
                                     : s.eligibleBa
                                       ? "text-amber-400 bg-amber-500/10 border-amber-500/30"
-                                      : "text-gray-500 bg-white/5 border-white/10"
+                                      : "text-white/50 bg-white/5 border-white/10"
                             }`}
                           >
                             {s.highestMedal}
@@ -811,7 +811,7 @@ export const RewardStatisticsModule = ({
                     <tr>
                       <td
                         colSpan={9}
-                        className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                        className="px-8 py-10 text-center text-white/90 italic text-sm"
                       >
                         Không tìm thấy quân nhân nào phù hợp tiêu chí lọc.
                       </td>
@@ -821,7 +821,7 @@ export const RewardStatisticsModule = ({
               </table>
             </div>
 
-            <div className="p-4 border-t border-white/10 bg-black/20 flex justify-between items-center text-xs text-gray-400 font-bold uppercase tracking-wider">
+            <div className="p-4 border-t border-white/10 bg-black/20 flex justify-between items-center text-xs text-white/90 font-bold uppercase tracking-wider">
               <span>
                 Đang hiển thị:{" "}
                 <strong className="text-yellow-400">
@@ -829,7 +829,7 @@ export const RewardStatisticsModule = ({
                 </strong>{" "}
                 / {tenureSoldiers.length} đồng chí
               </span>
-              <span className="italic text-[11px] normal-case text-gray-500">
+              <span className="italic text-[11px] normal-case text-white/90">
                 * Căn cứ niên hạn tính từ Ngày nhập ngũ đến năm xét {tenureYear}
                 .
               </span>
@@ -841,7 +841,7 @@ export const RewardStatisticsModule = ({
       {/* MODAL XEM TRƯỚC MINH CHỨNG (HÌNH ẢNH / PDF) */}
       {previewAttachment && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl bg-gray-950 border border-yellow-400/30 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+          <div className="relative w-full max-w-4xl bg-zinc-950 border border-yellow-400/30 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
             {/* Header modal */}
             <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/10">
               <div className="flex items-center gap-2 text-yellow-400 font-bold text-sm truncate pr-4">
@@ -872,7 +872,7 @@ export const RewardStatisticsModule = ({
                 <button
                   type="button"
                   onClick={() => setPreviewAttachment(null)}
-                  className="p-2 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all"
+                  className="p-2 bg-white/5 hover:bg-red-500/20 text-white/80 hover:text-red-400 rounded-lg transition-all"
                 >
                   <X size={18} />
                 </button>

@@ -121,7 +121,7 @@ export const WorkProcessStatisticsModule = ({
             <h2 className="text-xl font-black text-yellow-400 uppercase drop-shadow-md">
               QUÁ TRÌNH CÔNG TÁC THƯỜNG NIÊN
             </h2>
-            <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-white uppercase tracking-widest mt-0.5">
               Tổng hợp quá trình sinh hoạt & công tác của quân nhân
             </p>
           </div>
@@ -130,7 +130,7 @@ export const WorkProcessStatisticsModule = ({
         <div className="flex flex-col md:flex-row gap-3 w-full xl:w-auto flex-1 justify-end items-center">
           <div className="flex flex-1 gap-2 w-full md:w-auto">
             <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-3 shadow-inner focus-within:border-yellow-400/50 transition-colors">
-              <Search className="text-gray-400 mr-2" size={18} />
+              <Search className="text-white hover:text-white mr-2" size={18} />
               <input
                 type="text"
                 placeholder="Tìm tên quân nhân, đơn vị công tác, chức vụ..."
@@ -209,14 +209,14 @@ export const WorkProcessStatisticsModule = ({
                 filteredProcess.map((p: any, idx: number) => (
                   <tr
                     key={p.id + "-" + idx}
-                    className="hover:bg-white/5 transition-colors text-xs font-bold text-gray-300"
+                    className="hover:bg-white/5 transition-colors text-xs font-bold text-white"
                   >
-                    <td className="px-6 py-4 text-center text-gray-500 font-black">
+                    <td className="px-6 py-4 text-center text-white font-black">
                       {idx + 1}
                     </td>
                     <td className="px-6 py-4 text-white uppercase font-black text-sm">
                       {p.fullname}
-                      <div className="text-[10px] text-gray-500 font-bold mt-0.5 normal-case">
+                      <div className="text-[10px] text-white font-bold mt-0.5 normal-case">
                         Số hiệu: {p.service_id}
                       </div>
                     </td>
@@ -235,7 +235,7 @@ export const WorkProcessStatisticsModule = ({
                     <td className="px-6 py-4 text-white">
                       {p.position_history}
                     </td>
-                    <td className="px-6 py-4 max-w-xs break-words font-medium text-gray-400 italic">
+                    <td className="px-6 py-4 max-w-xs break-words font-medium text-white hover:text-white italic">
                       {p.note || "---"}
                     </td>
                     <td className="px-6 py-4 text-center">
@@ -263,7 +263,7 @@ export const WorkProcessStatisticsModule = ({
                           <span>Xem</span>
                         </button>
                       ) : (
-                        <span className="text-gray-600 text-[11px] italic">
+                        <span className="text-white text-[11px] italic">
                           Không có
                         </span>
                       )}
@@ -274,7 +274,7 @@ export const WorkProcessStatisticsModule = ({
                 <tr>
                   <td
                     colSpan={8}
-                    className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                    className="px-8 py-10 text-center text-white italic text-sm"
                   >
                     Không tìm thấy thông tin quá trình công tác nào.
                   </td>
@@ -305,7 +305,7 @@ export const WorkProcessStatisticsModule = ({
                   <h4 className="text-sm font-black text-white uppercase tracking-wider">
                     TÀI LIỆU MINH CHỨNG
                   </h4>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[11px] text-white hover:text-white">
                     {previewAttachment.file_name || "Tài liệu đính kèm"}
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export const WorkProcessStatisticsModule = ({
                 )}
                 <button
                   onClick={() => setPreviewAttachment(null)}
-                  className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
+                  className="p-2 text-white hover:text-white hover:bg-white/10 rounded-xl transition-colors"
                 >
                   <X size={20} />
                 </button>

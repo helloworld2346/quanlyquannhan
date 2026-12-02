@@ -484,7 +484,7 @@ export const SoldierModal = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <Camera className="w-12 h-12 text-gray-500" />
+                  <Camera className="w-12 h-12 text-white" />
                 )}
                 <label className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer transition-all">
                   <Camera className="w-8 h-8 text-yellow-400 mb-2" />
@@ -682,7 +682,7 @@ export const SoldierModal = ({
                         }}
                         className="hidden"
                       />
-                      <span className="text-[10px] font-black text-gray-400 group-hover:text-yellow-400 uppercase tracking-widest transition-colors leading-tight">
+                      <span className="text-[10px] font-black text-white hover:text-white group-hover:text-yellow-400 uppercase tracking-widest transition-colors leading-tight">
                         Đã có số CM SQ/QNCN/CNVCQP/HSQBS
                       </span>
                     </label>
@@ -1049,7 +1049,7 @@ export const SoldierModal = ({
                         }
                         className="hidden"
                       />
-                      <span className="text-[10px] font-black text-gray-400 group-hover:text-yellow-400 uppercase tracking-widest transition-colors">
+                      <span className="text-[10px] font-black text-white hover:text-white group-hover:text-yellow-400 uppercase tracking-widest transition-colors">
                         Chưa cấp thẻ Đảng
                       </span>
                     </label>
@@ -1113,7 +1113,7 @@ export const SoldierModal = ({
                   </div>
                   <div className="overflow-x-auto bg-white/10 border border-white/10 rounded-2xl">
                     <table className="w-full text-left text-xs min-w-[600px]">
-                      <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase tracking-wider">
+                      <thead className="bg-white/5 border-b border-white/10 text-white hover:text-white font-bold uppercase tracking-wider">
                         <tr>
                           <th className="px-4 py-3 w-24">Năm</th>
                           <th className="px-4 py-3">
@@ -1167,7 +1167,7 @@ export const SoldierModal = ({
                                     </span>
                                   </button>
                                 ) : (
-                                  <span className="text-gray-600 text-[10px]">
+                                  <span className="text-white text-[10px]">
                                     ---
                                   </span>
                                 )}
@@ -1187,7 +1187,7 @@ export const SoldierModal = ({
                           <tr>
                             <td
                               colSpan={6}
-                              className="px-4 py-8 text-center text-gray-500 italic"
+                              className="px-4 py-8 text-center text-white italic"
                             >
                               Chưa có lịch sử sinh hoạt Đảng thường niên. Click
                               "+ Thêm quá trình sinh hoạt" để nhập.
@@ -1288,7 +1288,7 @@ export const SoldierModal = ({
                     </div>
                     <div className="overflow-x-auto bg-white/10 border border-white/10 rounded-2xl">
                       <table className="w-full text-left text-xs min-w-[780px]">
-                        <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase tracking-wider">
+                        <thead className="bg-white/5 border-b border-white/10 text-white hover:text-white font-bold uppercase tracking-wider">
                           <tr>
                             <th className="px-4 py-3">Năm</th>
                             <th className="px-4 py-3">Số quyết định</th>
@@ -1352,7 +1352,7 @@ export const SoldierModal = ({
                                       </span>
                                     </button>
                                   ) : (
-                                    <span className="text-gray-600 text-[10px]">
+                                    <span className="text-white text-[10px]">
                                       ---
                                     </span>
                                   )}
@@ -1372,7 +1372,7 @@ export const SoldierModal = ({
                             <tr>
                               <td
                                 colSpan={9}
-                                className="px-4 py-6 text-center text-gray-500 italic"
+                                className="px-4 py-6 text-center text-white italic"
                               >
                                 Chưa có thông tin khen thưởng.
                               </td>
@@ -1399,7 +1399,7 @@ export const SoldierModal = ({
                     </div>
                     <div className="overflow-x-auto bg-white/10 border border-white/10 rounded-2xl">
                       <table className="w-full text-left text-xs min-w-[820px]">
-                        <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase tracking-wider">
+                        <thead className="bg-white/5 border-b border-white/10 text-white hover:text-white font-bold uppercase tracking-wider">
                           <tr>
                             <th className="px-4 py-3">Năm</th>
                             <th className="px-4 py-3">Số quyết định</th>
@@ -1467,7 +1467,7 @@ export const SoldierModal = ({
                                       </span>
                                     </button>
                                   ) : (
-                                    <span className="text-gray-600 text-[10px]">
+                                    <span className="text-white text-[10px]">
                                       ---
                                     </span>
                                   )}
@@ -1487,7 +1487,7 @@ export const SoldierModal = ({
                             <tr>
                               <td
                                 colSpan={10}
-                                className="px-4 py-6 text-center text-gray-500 italic"
+                                className="px-4 py-6 text-center text-white italic"
                               >
                                 Chưa có thông tin kỷ luật.
                               </td>
@@ -1519,7 +1519,7 @@ export const SoldierModal = ({
                   </div>
                   <div className="overflow-x-auto bg-white/10 border border-white/10 rounded-2xl">
                     <table className="w-full text-left text-xs min-w-[500px]">
-                      <thead className="bg-white/5 border-b border-white/10 text-gray-400 font-bold uppercase tracking-wider">
+                      <thead className="bg-white/5 border-b border-white/10 text-white hover:text-white font-bold uppercase tracking-wider">
                         <tr>
                           <th className="px-4 py-3">Tên trường</th>
                           <th className="px-4 py-3">Cấp học</th>
@@ -1569,7 +1569,7 @@ export const SoldierModal = ({
                                     </span>
                                   </button>
                                 ) : (
-                                  <span className="text-gray-600 text-[10px]">
+                                  <span className="text-white text-[10px]">
                                     ---
                                   </span>
                                 )}
@@ -1589,7 +1589,7 @@ export const SoldierModal = ({
                           <tr>
                             <td
                               colSpan={6}
-                              className="px-4 py-6 text-center text-gray-500 italic"
+                              className="px-4 py-6 text-center text-white italic"
                             >
                               Chưa có quá trình đào tạo.
                             </td>
@@ -1690,7 +1690,7 @@ export const SoldierModal = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-10 py-4 border border-white/20 text-gray-300 rounded-2xl font-black uppercase text-xs hover:bg-white/10 hover:text-white hover:border-white/40 transition-all tracking-widest backdrop-blur-sm"
+              className="px-10 py-4 border border-white/20 text-white rounded-2xl font-black uppercase text-xs hover:bg-white/10 hover:text-white hover:border-white/40 transition-all tracking-widest backdrop-blur-sm"
             >
               Hủy bỏ
             </button>
@@ -1714,7 +1714,7 @@ export const SoldierModal = ({
                 <button
                   type="button"
                   onClick={() => setShowAddReward(false)}
-                  className="text-gray-400 hover:text-white text-lg font-black"
+                  className="text-white hover:text-white text-lg font-black"
                 >
                   &times;
                 </button>
@@ -1892,7 +1892,7 @@ export const SoldierModal = ({
                   <button
                     type="button"
                     onClick={() => setShowAddReward(false)}
-                    className="px-4 py-2 border border-white/20 text-gray-300 rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
+                    className="px-4 py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
                   >
                     Hủy
                   </button>
@@ -1998,7 +1998,7 @@ export const SoldierModal = ({
                   <button
                     type="button"
                     onClick={() => setShowAddInfo(false)}
-                    className="px-4 py-2 border border-white/20 text-gray-300 rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
+                    className="px-4 py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
                   >
                     Hủy
                   </button>
@@ -2024,7 +2024,7 @@ export const SoldierModal = ({
                 <button
                   type="button"
                   onClick={() => setShowAddDiscipline(false)}
-                  className="text-gray-400 hover:text-white text-lg font-black"
+                  className="text-white hover:text-white text-lg font-black"
                 >
                   &times;
                 </button>
@@ -2235,7 +2235,7 @@ export const SoldierModal = ({
                   <button
                     type="button"
                     onClick={() => setShowAddDiscipline(false)}
-                    className="px-4 py-2 border border-white/20 text-gray-300 rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
+                    className="px-4 py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
                   >
                     Hủy
                   </button>
@@ -2261,7 +2261,7 @@ export const SoldierModal = ({
                 <button
                   type="button"
                   onClick={() => setShowAddTraining(false)}
-                  className="text-gray-400 hover:text-white text-lg font-black"
+                  className="text-white hover:text-white text-lg font-black"
                 >
                   &times;
                 </button>
@@ -2399,7 +2399,7 @@ export const SoldierModal = ({
                   <button
                     type="button"
                     onClick={() => setShowAddTraining(false)}
-                    className="px-4 py-2 border border-white/20 text-gray-300 rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
+                    className="px-4 py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
                   >
                     Hủy
                   </button>
@@ -2425,7 +2425,7 @@ export const SoldierModal = ({
                 <button
                   type="button"
                   onClick={() => setShowAddPartyHistory(false)}
-                  className="text-gray-400 hover:text-white text-lg font-black"
+                  className="text-white hover:text-white text-lg font-black"
                 >
                   &times;
                 </button>
@@ -2567,7 +2567,7 @@ export const SoldierModal = ({
                   <button
                     type="button"
                     onClick={() => setShowAddPartyHistory(false)}
-                    className="px-4 py-2 border border-white/20 text-gray-300 rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
+                    className="px-4 py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 text-[10px] tracking-wider uppercase font-bold"
                   >
                     Hủy
                   </button>
@@ -2694,7 +2694,7 @@ const InputBox = ({
             type="button"
             tabIndex={-1}
             onClick={() => setIsOpen(!isOpen)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-yellow-400 transition-colors p-1"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-white hover:text-yellow-400 transition-colors p-1"
             title="Xổ danh sách để chọn"
           >
             <ChevronDown
@@ -2713,7 +2713,7 @@ const InputBox = ({
                     onChange(s);
                     setIsOpen(false);
                   }}
-                  className="px-5 py-3 text-sm font-extrabold text-gray-200 hover:bg-yellow-400/20 hover:text-yellow-400 cursor-pointer transition-colors flex items-center justify-between"
+                  className="px-5 py-3 text-sm font-extrabold text-white hover:bg-yellow-400/20 hover:text-yellow-400 cursor-pointer transition-colors flex items-center justify-between"
                 >
                   <span>{s}</span>
                   {value === s && (
@@ -2758,7 +2758,7 @@ const ManualDateInput = ({ label, value, onChange, required = false }: any) => {
           placeholder="dd/mm/yyyy"
           className="w-full border border-white/30 bg-zinc-800/90 text-white rounded-2xl px-5 py-4 text-sm font-extrabold outline-none focus:border-yellow-400 shadow-inner transition-all placeholder-zinc-400"
         />
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none transition-colors group-focus-within:text-yellow-400">
+        <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-white pointer-events-none transition-colors group-focus-within:text-yellow-400">
           <Calendar size={18} />
         </div>
       </div>

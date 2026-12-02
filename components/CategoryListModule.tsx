@@ -292,13 +292,13 @@ export const CategoryListModule = ({
         <div className="flex bg-white/5 p-1 rounded-xl shrink-0 border border-white/10">
           <button
             onClick={() => setActiveTab("list")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-300 hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <Users size={16} /> Danh sách
           </button>
           <button
             onClick={() => setActiveTab("stats")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-300 hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <PieChart size={16} /> Thống kê chi tiết
           </button>
@@ -307,11 +307,14 @@ export const CategoryListModule = ({
         <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
           <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
             <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[140px]">
-              <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+              <Search
+                className="text-white hover:text-white mr-2 shrink-0"
+                size={18}
+              />
               <input
                 type="text"
                 placeholder="Tìm tên, chức vụ, số hiệu..."
-                className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-gray-500 min-w-0"
+                className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/30 min-w-0"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -401,18 +404,18 @@ export const CategoryListModule = ({
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-xs font-bold text-gray-300">
+                        <div className="text-xs font-bold text-white">
                           {s.unit || "---"}
                         </div>
-                        <div className="text-[10px] text-gray-500 font-bold mt-0.5 uppercase tracking-wider">
+                        <div className="text-[10px] text-white font-bold mt-0.5 uppercase tracking-wider">
                           {s.rank || "---"}
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-xs font-bold text-gray-300">
+                        <div className="text-xs font-bold text-white">
                           {s.position || "---"}
                         </div>
-                        <div className="text-[10px] text-gray-500 font-bold mt-0.5 truncate max-w-xs">
+                        <div className="text-[10px] text-white font-bold mt-0.5 truncate max-w-xs">
                           {s.cnqs || "---"}
                         </div>
                       </td>
@@ -468,7 +471,7 @@ export const CategoryListModule = ({
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                      className="px-8 py-10 text-center text-white italic text-sm"
                     >
                       Không tìm thấy quân nhân phù hợp.
                     </td>
@@ -495,7 +498,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
                     Quân nhân Nữ
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -503,7 +506,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
                     Đảng viên
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -511,7 +514,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
                     Đoàn viên
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -531,14 +534,14 @@ export const CategoryListModule = ({
                     key={rankName}
                     className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center"
                   >
-                    <p className="text-[10px] text-gray-400 font-bold uppercase truncate mb-1">
+                    <p className="text-[10px] text-white hover:text-white font-bold uppercase truncate mb-1">
                       {rankName}
                     </p>
                     <p className="text-2xl font-black text-white">{val}</p>
                   </div>
                 ))}
                 {Object.keys(stats.rankStats).length === 0 && (
-                  <div className="col-span-4 text-center text-gray-500 italic py-6">
+                  <div className="col-span-4 text-center text-white italic py-6">
                     Chưa có dữ liệu cấp bậc.
                   </div>
                 )}
@@ -558,7 +561,7 @@ export const CategoryListModule = ({
                     className={`p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 ${count > 0 ? "bg-green-500/20 border-green-500/50 shadow-inner" : "border-white/10 bg-black/20 opacity-60"}`}
                   >
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-widest ${count > 0 ? "text-green-300" : "text-gray-500"}`}
+                      className={`text-[10px] font-bold uppercase tracking-widest ${count > 0 ? "text-green-300" : "text-white"}`}
                     >
                       {type}
                     </span>
