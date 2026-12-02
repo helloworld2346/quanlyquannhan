@@ -670,7 +670,42 @@ export const SoldierModal = ({
                       ))}
                     </select>
                   </div>
-
+                  <ManualDateInput
+                    label="Tháng năm vào quân đội *"
+                    value={formData.enlist_date}
+                    onChange={(v: any) =>
+                      setFormData({ ...formData, enlist_date: v })
+                    }
+                    required
+                  />
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1 min-h-[1.75rem] flex items-end">
+                      Diện quản lý *
+                    </label>
+                    <select
+                      value={formData.dien_quan_ly}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          dien_quan_ly: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/30 bg-zinc-800/90 text-white font-extrabold rounded-2xl px-5 py-4 text-sm outline-none shadow-inner cursor-pointer appearance-none hover:border-yellow-400 transition-all"
+                    >
+                      <option
+                        value="Quân lực quản lý"
+                        className="bg-gray-900 text-white"
+                      >
+                        Quân lực quản lý
+                      </option>
+                      <option
+                        value="Cán bộ quản lý"
+                        className="bg-gray-900 text-white"
+                      >
+                        Cán bộ quản lý
+                      </option>
+                    </select>
+                  </div>
                   {/* Số CM quân nhân — toggle + input trong cùng 1 ô */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between ml-1">

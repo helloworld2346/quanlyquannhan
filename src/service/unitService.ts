@@ -22,20 +22,22 @@ const localStore = {
   },
 };
 
-const hasElectronUnits = () =>
-  typeof window !== "undefined" && !!window.electronAPI?.units;
+const getElectronUnits = () =>
+  typeof window !== "undefined" ? window.electronAPI?.units : undefined;
 
 export const unitService = {
   async getAll(): Promise<Unit[]> {
-    if (hasElectronUnits()) {
-      return window.electronAPI.units.read();
+    const api = getElectronUnits();
+    if (api) {
+      return api.read();
     }
     return localStore.read();
   },
 
   async save(units: Unit[]): Promise<boolean> {
-    if (hasElectronUnits()) {
-      const result = await window.electronAPI.units.write(units);
+    const api = getElectronUnits();
+    if (api) {
+      const result = await api.write(units);
       return result.success;
     }
     return localStore.write(units);

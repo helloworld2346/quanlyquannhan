@@ -103,6 +103,7 @@ export const PartyMemberModule = ({
   partyProfileAdditions,
   setPartyProfileAdditions,
   canEdit,
+  unitTree,
 }: any) => {
   const [activeTab, setActiveTab] = useState<"list" | "stats" | "addition">(
     "list",
@@ -904,6 +905,7 @@ export const PartyMemberModule = ({
           onClose={() => setIsModalOpen(false)}
           onSave={handleSave}
           availableUnits={allUnits}
+          unitTree={unitTree}
         />
       )}
       {detailSoldier && (

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
   Plus,
@@ -16,17 +16,48 @@ import {
   RefreshCw,
   CheckCircle2,
   Layers,
+  Upload,
+  Download,
 } from "lucide-react";
 
 import { initialUnits } from "../src/data/units";
-import { Unit, UnitFormData } from "../src/type/units";
+import type { Unit, UnitFormData } from "../src/type/units";
 import { unitService } from "../src/service/unitService";
 
 const STORAGE_KEY = "military_units";
 
-const UnitManagement: React.FC = () => {
+type UnitImportRecord = Pick<Unit, "id" | "code" | "name" | "parentId"> &
+  Partial<Pick<Unit, "description" | "isActive">>;
+
+const isUnitImportRecord = (value: unknown): value is UnitImportRecord => {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+
+  const unit = value as Record<string, unknown>;
+  return (
+    typeof unit.id === "string" &&
+    unit.id.trim() !== "" &&
+    typeof unit.code === "string" &&
+    unit.code.trim() !== "" &&
+    typeof unit.name === "string" &&
+    unit.name.trim() !== "" &&
+    "parentId" in unit &&
+    (unit.parentId === null || typeof unit.parentId === "string") &&
+    (unit.description === undefined ||
+      typeof unit.description === "string") &&
+    (unit.isActive === undefined || typeof unit.isActive === "boolean")
+  );
+};
+
+interface UnitManagementProps {
+  onUnitsChanged?: () => void | Promise<void>;
+}
+
+const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Đọc dữ liệu trực tiếp từ units.json
   useEffect(() => {
@@ -79,6 +110,27 @@ const UnitManagement: React.FC = () => {
   const getChildren = (parentId: string): Unit[] => {
     return units.filter((u) => u.parentId === parentId);
   };
+
+  const parentOptions = useMemo(() => {
+    const descendants = new Set<string>();
+
+    const collect = (id: string) => {
+      units
+        .filter((unit) => unit.parentId === id)
+        .forEach((child) => {
+          if (descendants.has(child.id)) return;
+          descendants.add(child.id);
+          collect(child.id);
+        });
+    };
+
+    if (editingUnit) {
+      descendants.add(editingUnit.id);
+      collect(editingUnit.id);
+    }
+
+    return units.filter((unit) => !descendants.has(unit.id));
+  }, [units, editingUnit]);
 
   // Kiểm tra đơn vị có khớp tìm kiếm hoặc có con khớp tìm kiếm
   const matchesSearch = (unit: Unit): boolean => {
@@ -187,7 +239,8 @@ const UnitManagement: React.FC = () => {
       : [...units, { ...form, id: crypto.randomUUID() }];
 
     try {
-      await unitService.save(nextUnits);
+      const saved = await unitService.save(nextUnits);
+      if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị!");
       setUnits(nextUnits);
       setSelectedId(editingUnit?.id || null);
       setModalOpen(false);
@@ -196,6 +249,7 @@ const UnitManagement: React.FC = () => {
           prev.includes(form.parentId!) ? prev : [...prev, form.parentId!],
         );
       }
+      await onUnitsChanged?.();
       alert("Lưu đơn vị thành công!");
     } catch (error) {
       console.error(error);
@@ -204,7 +258,7 @@ const UnitManagement: React.FC = () => {
   };
 
   // Xóa một đơn vị và toàn bộ đơn vị trực thuộc
-  const handleDelete = (unit: Unit) => {
+  const handleDelete = async (unit: Unit) => {
     const idsToDelete = new Set<string>();
 
     const collect = (id: string) => {
@@ -220,24 +274,145 @@ const UnitManagement: React.FC = () => {
 
     if (!confirmed) return;
 
-    setUnits((prev) => prev.filter((u) => !idsToDelete.has(u.id)));
-
-    setExpanded((prev) => prev.filter((id) => !idsToDelete.has(id)));
-
-    if (selectedId && idsToDelete.has(selectedId)) {
-      setSelectedId(null);
+    const nextUnits = units.filter((u) => !idsToDelete.has(u.id));
+    try {
+      const saved = await unitService.save(nextUnits);
+      if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị!");
+      setUnits(nextUnits);
+      setExpanded((prev) => prev.filter((id) => !idsToDelete.has(id)));
+      if (selectedId && idsToDelete.has(selectedId)) setSelectedId(null);
+      await onUnitsChanged?.();
+    } catch (error) {
+      console.error(error);
+      alert("Không thể xóa đơn vị!");
     }
   };
 
   // Reset về dữ liệu JSON ban đầu
-  const handleReset = () => {
+  const handleReset = async () => {
     if (!window.confirm("Khôi phục toàn bộ dữ liệu đơn vị ban đầu?")) {
       return;
     }
 
-    setUnits(initialUnits as Unit[]);
-    setExpanded([]);
-    setSelectedId(null);
+    const nextUnits = initialUnits as Unit[];
+    try {
+      const saved = await unitService.save(nextUnits);
+      if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị!");
+      setUnits(nextUnits);
+      setExpanded([]);
+      setSelectedId(null);
+      await onUnitsChanged?.();
+    } catch (error) {
+      console.error(error);
+      alert("Không thể khôi phục dữ liệu đơn vị!");
+    }
+  };
+
+  const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
+    if (!file) return;
+
+    const input = e.currentTarget;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed: unknown = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed)) {
+          throw new Error("File phải là mảng JSON");
+        }
+
+        if (!parsed.every(isUnitImportRecord)) {
+          throw new Error(
+            "Thiếu trường bắt buộc hoặc sai định dạng: id, code, name, parentId",
+          );
+        }
+
+        const importedUnits: Unit[] = (
+          parsed as UnitImportRecord[]
+        ).map((unit) => ({
+          id: unit.id.trim(),
+          code: unit.code.trim(),
+          name: unit.name.trim(),
+          parentId: unit.parentId?.trim() || null,
+          description: unit.description || "",
+          isActive: unit.isActive ?? true,
+        }));
+
+        const ids = new Set(importedUnits.map((unit) => unit.id));
+        if (ids.size !== importedUnits.length) {
+          throw new Error("File có mã ID đơn vị bị trùng");
+        }
+
+        const codes = importedUnits.map((unit) => unit.code.toLowerCase());
+        if (new Set(codes).size !== codes.length) {
+          throw new Error("File có mã đơn vị bị trùng");
+        }
+
+        const orphanedUnits = importedUnits.filter(
+          (unit) => unit.parentId && !ids.has(unit.parentId),
+        );
+        if (orphanedUnits.length > 0) {
+          throw new Error(
+            `${orphanedUnits.length} đơn vị có parentId không tồn tại: ${orphanedUnits
+              .map((unit) => unit.name)
+              .join(", ")}`,
+          );
+        }
+
+        const parentById = new Map(
+          importedUnits.map((unit) => [unit.id, unit.parentId]),
+        );
+        for (const unit of importedUnits) {
+          const visited = new Set([unit.id]);
+          let parentId = unit.parentId;
+          while (parentId) {
+            if (visited.has(parentId)) {
+              throw new Error(`Phát hiện vòng lặp trong cây tại "${unit.name}"`);
+            }
+            visited.add(parentId);
+            parentId = parentById.get(parentId) ?? null;
+          }
+        }
+
+        const saved = await unitService.save(importedUnits);
+        if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị");
+        setUnits(importedUnits);
+        setExpanded([]);
+        setSelectedId(null);
+        await onUnitsChanged?.();
+        alert(`Đã import ${importedUnits.length} đơn vị!`);
+      } catch (error) {
+        console.error("[UnitManagement] Import JSON thất bại:", error);
+        const message =
+          error instanceof Error ? error.message : "Lỗi không xác định";
+        alert(`Import thất bại: ${message}`);
+      } finally {
+        input.value = "";
+      }
+    };
+    reader.onerror = () => {
+      console.error(
+        "[UnitManagement] Không thể đọc file JSON:",
+        reader.error,
+      );
+      alert("Import thất bại: Không thể đọc file!");
+      input.value = "";
+    };
+    reader.readAsText(file);
+  };
+
+  const handleExportJSON = () => {
+    const blob = new Blob([JSON.stringify(units, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "units.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   // Render cây đơn vị
@@ -420,22 +595,52 @@ const UnitManagement: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleAddParent}
-            className="
-              flex items-center gap-2 px-5 py-3 rounded-xl
-              bg-gradient-to-r from-blue-600 to-cyan-500
-              text-white text-xs font-black uppercase tracking-wider
-              border border-cyan-300/30
-              shadow-[0_0_20px_rgba(37,99,235,0.2)]
-              hover:shadow-[0_0_25px_rgba(34,211,238,0.3)]
-              transition-all active:scale-95
-            "
-          >
-            <Plus size={17} />
-            Thêm đơn vị cha
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={handleImportJSON}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex items-center gap-2 px-4 py-2.5 bg-blue-500/20 hover:bg-blue-500/40 border border-blue-400/50 text-blue-300 rounded-xl font-black text-xs uppercase transition-all"
+            >
+              <Upload size={16} /> Import JSON
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJSON}
+              className="flex items-center gap-2 px-4 py-2.5 bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-cyan-300 rounded-xl font-black text-xs uppercase transition-all"
+            >
+              <Download size={16} /> Export JSON
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/15 text-white/80 rounded-xl font-black text-xs uppercase transition-all"
+            >
+              <RefreshCw size={16} /> Khôi phục
+            </button>
+            <button
+              type="button"
+              onClick={handleAddParent}
+              className="
+                flex items-center gap-2 px-5 py-3 rounded-xl
+                bg-gradient-to-r from-blue-600 to-cyan-500
+                text-white text-xs font-black uppercase tracking-wider
+                border border-cyan-300/30
+                shadow-[0_0_20px_rgba(37,99,235,0.2)]
+                hover:shadow-[0_0_25px_rgba(34,211,238,0.3)]
+                transition-all active:scale-95
+              "
+            >
+              <Plus size={17} />
+              Thêm đơn vị cha
+            </button>
+          </div>
         </div>
       </div>
 
@@ -750,28 +955,11 @@ const UnitManagement: React.FC = () => {
                   className="w-full px-4 py-3 rounded-xl bg-blue-950 border border-blue-300/20 text-white text-sm outline-none focus:border-cyan-400"
                 >
                   <option value="">Không có (Đơn vị cha)</option>
-                  {units
-                    .filter((u) => {
-                      if (!editingUnit) return true;
-
-                      const descendants = new Set<string>();
-
-                      const collect = (id: string) => {
-                        getChildren(id).forEach((child) => {
-                          descendants.add(child.id);
-                          collect(child.id);
-                        });
-                      };
-
-                      collect(editingUnit.id);
-
-                      return u.id !== editingUnit.id && !descendants.has(u.id);
-                    })
-                    .map((u) => (
-                      <option key={u.id} value={u.id}>
-                        {u.name} ({u.code})
-                      </option>
-                    ))}
+                  {parentOptions.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.name} ({u.code})
+                    </option>
+                  ))}
                 </select>
               </div>
 
