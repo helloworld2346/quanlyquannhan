@@ -79,29 +79,29 @@ const UnitTreeSelect = ({
 
   return (
     <div ref={ref} className="relative">
-      <label className="text-[10px] font-black text-yellow-400 uppercase tracking-widest mb-1 block">
-        Đơn vị *
-      </label>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-sm text-white flex justify-between items-center focus:border-yellow-400/50 outline-none"
+        className="w-full min-w-0 bg-zinc-800/90 border border-white/30 rounded-2xl px-5 py-4 text-sm font-extrabold text-white flex justify-between items-center gap-3 focus:border-yellow-400 outline-none shadow-inner transition-all"
       >
-        <span className={value ? "" : "text-white/40"}>
+        <span
+          className={`min-w-0 flex-1 truncate text-left ${value ? "" : "text-white/40"}`}
+        >
           {value || "-- Chọn đơn vị --"}
         </span>
         <ChevronDown
-          size={14}
+          size={18}
+          aria-hidden="true"
           className={`text-white/50 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1 w-full max-h-64 overflow-y-auto custom-scrollbar bg-zinc-900 border border-white/20 rounded-xl shadow-2xl">
+        <div className="absolute z-50 mt-2 w-full min-w-0 sm:min-w-[280px] md:w-[calc(200%+1rem)] lg:w-[calc(300%+2rem)] max-w-[calc(100vw-2rem)] max-h-64 overflow-y-auto custom-scrollbar bg-black/95 backdrop-blur-xl border border-yellow-400/50 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.8)] py-2">
           {visibleUnits.map((u) => (
             <div
               key={u.id}
-              className="flex items-center hover:bg-white/10 transition-colors"
+              className="flex items-center hover:bg-yellow-400/20 transition-colors"
               style={{ paddingLeft: `${8 + u.depth * 20}px` }}
             >
               {u.hasChildren ? (
@@ -109,6 +109,7 @@ const UnitTreeSelect = ({
                   type="button"
                   onClick={() => toggle(u.id)}
                   className="p-2 text-cyan-300 shrink-0"
+                  aria-label={`${expanded.has(u.id) ? "Thu gọn" : "Mở rộng"} ${u.name}`}
                 >
                   {expanded.has(u.id) ? (
                     <ChevronDown size={14} />
@@ -126,7 +127,8 @@ const UnitTreeSelect = ({
                   onChange(u.name);
                   setOpen(false);
                 }}
-                className={`flex-1 text-left py-2 pr-3 text-sm truncate ${
+                title={u.name}
+                className={`flex-1 min-w-0 text-left px-5 py-3 text-sm font-extrabold break-words transition-colors ${
                   u.hasChildren
                     ? "text-white/50 font-bold cursor-default"
                     : value === u.name
