@@ -18,10 +18,12 @@ import {
   UserPlus,
   Plus,
   Lock,
-  User, ChevronDown,
+  User,
+  ChevronDown,
 } from "lucide-react";
 import { clear } from "idb-keyval";
 import { DataBackupModal } from "./DataBackupModal";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const PERMISSION_TABS = [
   { id: "soldiers", label: "1. HỒ SƠ QUÂN NHÂN" },
@@ -42,7 +44,10 @@ const PERMISSION_TABS = [
   { id: "user_management", label: "16. QUẢN LÝ TÀI KHOẢN" },
 ];
 
-export const AdminUserManagement = ({ availableUnits }: any) => {
+export const AdminUserManagement = ({
+  availableUnits = [],
+  unitTree = [],
+}: any) => {
   const [users, setUsers] = useState<any[]>([]);
   const [selectedUser, setSelectedUser] = useState<any | null>(null);
   const [editingUnitUser, setEditingUnitUser] = useState<any | null>(null);
@@ -354,6 +359,47 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
     );
   }, [availableUnits, unitSearch]);
 
+  const flatUnits = useMemo(() => {
+    const units = (unitTree as any[]).filter((u) => u && u.isActive !== false);
+    const byParent = new Map<string | null, any[]>();
+    units.forEach((u) => {
+      const key = u.parentId ?? null;
+      if (!byParent.has(key)) byParent.set(key, []);
+      byParent.get(key)!.push(u);
+    });
+    const result: {
+      id: string;
+      name: string;
+      depth: number;
+      hasChildren: boolean;
+    }[] = [];
+    const visited = new Set<string>();
+    const walk = (parentId: string | null, depth: number) => {
+      (byParent.get(parentId) || []).forEach((u) => {
+        if (visited.has(u.id)) return;
+        visited.add(u.id);
+        result.push({
+          id: u.id,
+          name: u.name,
+          depth,
+          hasChildren: byParent.has(u.id),
+        });
+        walk(u.id, depth + 1);
+      });
+    };
+    walk(null, 0);
+    // Fallback: chưa cấu hình đơn vị → dùng tên từ availableUnits
+    if (result.length === 0) {
+      return (availableUnits as string[]).map((name, i) => ({
+        id: `flat-${i}`,
+        name,
+        depth: 0,
+        hasChildren: false,
+      }));
+    }
+    return result;
+  }, [unitTree, availableUnits]);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500 font-sans">
       {/* BANNER HEADER */}
@@ -381,21 +427,21 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-stretch sm:items-center gap-2.5 w-full 2xl:w-auto shrink-0">
             {/* Nút Thêm tài khoản con (ưu tiên nổi bật) */}
             <button
-                type="button"
-                onClick={() => {
-                  setNewFullName("");
-                  setNewRank("");
-                  setNewPosition("");
-                  setNewUnit("");
-                  setNewUsername("");
-                  setNewPassword("");
-                  setNewUnitAccess(["ALL"]);
-                  setNewCanEdit(true);
-                  setNewAddError("");
-                  setShowAddUserModal(true);
-                }}
-                className="px-4 py-2.5 sm:py-3 bg-yellow-400 hover:bg-yellow-300 text-black border border-yellow-400 font-black rounded-xl sm:rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                title="Tạo trực tiếp tài khoản cấp dưới (tài khoản con) và phê duyệt sử dụng ngay"
+              type="button"
+              onClick={() => {
+                setNewFullName("");
+                setNewRank("");
+                setNewPosition("");
+                setNewUnit("");
+                setNewUsername("");
+                setNewPassword("");
+                setNewUnitAccess(["ALL"]);
+                setNewCanEdit(true);
+                setNewAddError("");
+                setShowAddUserModal(true);
+              }}
+              className="px-4 py-2.5 sm:py-3 bg-yellow-400 hover:bg-yellow-300 text-black border border-yellow-400 font-black rounded-xl sm:rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+              title="Tạo trực tiếp tài khoản cấp dưới (tài khoản con) và phê duyệt sử dụng ngay"
             >
               <UserPlus size={16} className="shrink-0" />
               <span>+ Thêm tài khoản con</span>
@@ -403,25 +449,25 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
 
             {/* Nút Làm mới */}
             <button
-                type="button"
-                onClick={fetchUsers}
-                disabled={isRefreshing}
-                className="px-4 py-2.5 sm:py-3 bg-white/5 hover:bg-white/10 text-white border border-white/20 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-sm disabled:opacity-60"
-                title="Đồng bộ nạp lại danh sách tài khoản mới nhất từ Máy chủ / CSDL SQLite"
+              type="button"
+              onClick={fetchUsers}
+              disabled={isRefreshing}
+              className="px-4 py-2.5 sm:py-3 bg-white/5 hover:bg-white/10 text-white border border-white/20 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-sm disabled:opacity-60"
+              title="Đồng bộ nạp lại danh sách tài khoản mới nhất từ Máy chủ / CSDL SQLite"
             >
               <RefreshCw
-                  size={15}
-                  className={`shrink-0 text-yellow-400 ${isRefreshing ? "animate-spin" : ""}`}
+                size={15}
+                className={`shrink-0 text-yellow-400 ${isRefreshing ? "animate-spin" : ""}`}
               />
               <span>{isRefreshing ? "Đang đồng bộ..." : "Làm mới"}</span>
             </button>
 
             {/* Nút Liên kết & Sao lưu CSDL ổ cứng */}
             <button
-                type="button"
-                onClick={() => setShowBackupModal(true)}
-                className="px-4 py-2.5 sm:py-3 bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-400 border border-yellow-400/50 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.2)]"
-                title="Đưa CSDL ra file ngoài ổ cứng máy tính để lưu trữ lâu dài hoặc liên kết nạp dữ liệu"
+              type="button"
+              onClick={() => setShowBackupModal(true)}
+              className="px-4 py-2.5 sm:py-3 bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-400 border border-yellow-400/50 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.2)]"
+              title="Đưa CSDL ra file ngoài ổ cứng máy tính để lưu trữ lâu dài hoặc liên kết nạp dữ liệu"
             >
               <HardDrive size={16} className="shrink-0" />
               <span>Liên kết & Sao lưu CSDL Ổ cứng</span>
@@ -429,10 +475,10 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
 
             {/* Nút Xóa dữ liệu mẫu */}
             <button
-                type="button"
-                onClick={handleClearAllDemoData}
-                className="px-4 py-2.5 sm:py-3 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/40 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-lg"
-                title="Xóa sạch toàn bộ dữ liệu mẫu trong máy để chuẩn bị gửi cho đơn vị khác cài đặt"
+              type="button"
+              onClick={handleClearAllDemoData}
+              className="px-4 py-2.5 sm:py-3 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/40 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-lg"
+              title="Xóa sạch toàn bộ dữ liệu mẫu trong máy để chuẩn bị gửi cho đơn vị khác cài đặt"
             >
               <RotateCcw size={16} className="shrink-0" />
               <span>Xóa sạch dữ liệu mẫu</span>
@@ -445,36 +491,36 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
           {/* Thống kê đếm tài khoản — Đưa lên trên ở mobile như 3 thẻ KPI đều nhau, nằm bên phải ở xl+ */}
           <div className="grid grid-cols-3 gap-2 sm:gap-2.5 w-full xl:w-auto xl:order-2 shrink-0">
             <div className="px-2.5 sm:px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <span className="text-[10px] text-white/70 font-bold uppercase whitespace-nowrap">
-          Tổng số:
-        </span>
+              <span className="text-[10px] text-white/70 font-bold uppercase whitespace-nowrap">
+                Tổng số:
+              </span>
               <span className="text-xs sm:text-sm font-black text-white">
-          {userStats.total}
-        </span>
+                {userStats.total}
+              </span>
             </div>
 
             <div
-                className={`px-2.5 sm:px-3.5 py-2 rounded-xl border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
-                    userStats.pending > 0
-                        ? "bg-amber-500/20 border-amber-500/50 text-amber-400 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.3)]"
-                        : "bg-white/5 border-white/10 text-white/70"
-                }`}
+              className={`px-2.5 sm:px-3.5 py-2 rounded-xl border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
+                userStats.pending > 0
+                  ? "bg-amber-500/20 border-amber-500/50 text-amber-400 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.3)]"
+                  : "bg-white/5 border-white/10 text-white/70"
+              }`}
             >
-        <span className="text-[10px] font-bold uppercase whitespace-nowrap">
-          Chờ duyệt:
-        </span>
+              <span className="text-[10px] font-bold uppercase whitespace-nowrap">
+                Chờ duyệt:
+              </span>
               <span className="text-xs sm:text-sm font-black">
-          {userStats.pending}
-        </span>
+                {userStats.pending}
+              </span>
             </div>
 
             <div className="px-2.5 sm:px-3.5 py-2 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <span className="text-[10px] font-bold uppercase whitespace-nowrap">
-          Đã duyệt:
-        </span>
+              <span className="text-[10px] font-bold uppercase whitespace-nowrap">
+                Đã duyệt:
+              </span>
               <span className="text-xs sm:text-sm font-black">
-          {userStats.approved}
-        </span>
+                {userStats.approved}
+              </span>
             </div>
           </div>
 
@@ -483,23 +529,23 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
             <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 sm:px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all flex-1 min-w-0 xl:max-w-lg">
               <Search className="text-white/60 mr-2 shrink-0" size={18} />
               <input
-                  type="text"
-                  placeholder="Tìm tài khoản theo tên, username, chức vụ, đơn vị..."
-                  className="w-full bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                type="text"
+                placeholder="Tìm tài khoản theo tên, username, chức vụ, đơn vị..."
+                className="w-full bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
 
             <div className="relative flex items-center shrink-0 sm:w-[210px]">
               <Filter
-                  size={15}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-yellow-400"
+                size={15}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-yellow-400"
               />
               <select
-                  value={statusFilter}
-                  onChange={(e: any) => setStatusFilter(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
+                value={statusFilter}
+                onChange={(e: any) => setStatusFilter(e.target.value)}
+                className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
               >
                 <option value="ALL" className="bg-zinc-900 text-white">
                   Trạng thái: Tất cả
@@ -515,8 +561,8 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                 </option>
               </select>
               <ChevronDown
-                  size={14}
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
+                size={14}
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
               />
             </div>
           </div>
@@ -1143,16 +1189,15 @@ export const AdminUserManagement = ({ availableUnits }: any) => {
                   />
                 </div>
 
-                <div className="col-span-2">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Đơn vị công tác *
+                <div className="space-y-1.5">
+                  <label className="text-[10px] text-white font-bold tracking-widest uppercase">
+                    Tên Đơn vị đang công tác *
                   </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: Ban Chính trị / Ban Tham mưu / Đại đội 1..."
+                  <UnitTreeSelect
+                    units={flatUnits}
                     value={newUnit}
-                    onChange={(e) => setNewUnit(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
+                    onChange={setNewUnit}
+                    variant="filter"
                   />
                 </div>
 

@@ -599,7 +599,10 @@ function App() {
           )}
 
         {currentTab === "user_management" && currentUser.role === "admin" && (
-          <AdminUserManagement availableUnits={availableUnits} />
+          <AdminUserManagement
+            availableUnits={availableUnits}
+            unitTree={unitTree}
+          />
         )}
         {currentTab === "unit_management" && currentUser.role === "admin" && (
           <UnitManagement onUnitsChanged={refreshUnitTree} />
