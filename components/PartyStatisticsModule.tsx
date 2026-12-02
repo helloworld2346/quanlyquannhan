@@ -234,7 +234,24 @@ export const PartyStatisticsModule = ({
       else map[unit].other++;
       map[unit].total++;
     });
-    return Object.values(map).sort((a: any, b: any) => b.total - a.total);
+    const sorted = Object.values(map).sort(
+      (a, b) => b.total - a.total || a.unit.localeCompare(b.unit),
+    );
+    const TOP = 8;
+    if (sorted.length <= TOP) return sorted;
+    const top = sorted.slice(0, TOP);
+    const rest = sorted.slice(TOP).reduce(
+      (acc, u) => ({
+        unit: `${sorted.length - TOP} đơn vị khác`,
+        sq: acc.sq + u.sq,
+        qncn: acc.qncn + u.qncn,
+        hsqcs: acc.hsqcs + u.hsqcs,
+        other: acc.other + u.other,
+        total: acc.total + u.total,
+      }),
+      { unit: "", sq: 0, qncn: 0, hsqcs: 0, other: 0, total: 0 },
+    );
+    return [...top, rest];
   }, [partyMembers]);
 
   // Bar: số đảng viên kết nạp theo năm
