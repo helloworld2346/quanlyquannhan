@@ -90,8 +90,8 @@ const FIELD_MAP: Record<string, keyof Soldier> = {
 export const SoldierList = ({
   soldiers,
   setSoldiers,
+  unitTree = [],
   canEdit = true,
-  unitTree,
 }: any) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -108,10 +108,13 @@ export const SoldierList = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const availableUnits = useMemo(
-    () =>
-      Array.from(new Set(soldiers.map((s: Soldier) => s.unit).filter(Boolean))),
+    () => Array.from(new Set(soldiers.map((s: any) => s.unit).filter(Boolean))),
     [soldiers],
   );
+
+  // Đơn vị cho modal: ưu tiên cây admin, fallback tên từ soldiers
+  const modalUnits = unitTree.length > 0 ? unitTree : availableUnits;
+
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
     [availableUnits],
@@ -604,8 +607,7 @@ export const SoldierList = ({
           soldier={selectedSoldier}
           onClose={() => setIsModalOpen(false)}
           onSave={handleSave}
-          availableUnits={availableUnits}
-          unitTree={unitTree}
+          availableUnits={modalUnits}
         />
       )}
       {detailSoldier && (

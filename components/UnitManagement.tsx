@@ -24,8 +24,6 @@ import { initialUnits } from "../src/data/units";
 import type { Unit, UnitFormData } from "../src/type/units";
 import { unitService } from "../src/service/unitService";
 
-const STORAGE_KEY = "military_units";
-
 type UnitImportRecord = Pick<Unit, "id" | "code" | "name" | "parentId"> &
   Partial<Pick<Unit, "description" | "isActive">>;
 
@@ -44,8 +42,7 @@ const isUnitImportRecord = (value: unknown): value is UnitImportRecord => {
     unit.name.trim() !== "" &&
     "parentId" in unit &&
     (unit.parentId === null || typeof unit.parentId === "string") &&
-    (unit.description === undefined ||
-      typeof unit.description === "string") &&
+    (unit.description === undefined || typeof unit.description === "string") &&
     (unit.isActive === undefined || typeof unit.isActive === "boolean")
   );
 };
@@ -54,7 +51,7 @@ interface UnitManagementProps {
   onUnitsChanged?: () => void | Promise<void>;
 }
 
-const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
+const UnitManagement = ({ onUnitsChanged }: UnitManagementProps) => {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -327,16 +324,16 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
           );
         }
 
-        const importedUnits: Unit[] = (
-          parsed as UnitImportRecord[]
-        ).map((unit) => ({
-          id: unit.id.trim(),
-          code: unit.code.trim(),
-          name: unit.name.trim(),
-          parentId: unit.parentId?.trim() || null,
-          description: unit.description || "",
-          isActive: unit.isActive ?? true,
-        }));
+        const importedUnits: Unit[] = (parsed as UnitImportRecord[]).map(
+          (unit) => ({
+            id: unit.id.trim(),
+            code: unit.code.trim(),
+            name: unit.name.trim(),
+            parentId: unit.parentId?.trim() || null,
+            description: unit.description || "",
+            isActive: unit.isActive ?? true,
+          }),
+        );
 
         const ids = new Set(importedUnits.map((unit) => unit.id));
         if (ids.size !== importedUnits.length) {
@@ -367,7 +364,9 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
           let parentId = unit.parentId;
           while (parentId) {
             if (visited.has(parentId)) {
-              throw new Error(`Phát hiện vòng lặp trong cây tại "${unit.name}"`);
+              throw new Error(
+                `Phát hiện vòng lặp trong cây tại "${unit.name}"`,
+              );
             }
             visited.add(parentId);
             parentId = parentById.get(parentId) ?? null;
@@ -391,10 +390,7 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       }
     };
     reader.onerror = () => {
-      console.error(
-        "[UnitManagement] Không thể đọc file JSON:",
-        reader.error,
-      );
+      console.error("[UnitManagement] Không thể đọc file JSON:", reader.error);
       alert("Import thất bại: Không thể đọc file!");
       input.value = "";
     };
@@ -423,13 +419,16 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       .map((unit) => {
         const children = getChildren(unit.id);
         const hasChildren = children.length > 0;
-        const isExpanded = expanded.includes(unit.id);
+        const isExpanded = search.trim() ? true : expanded.includes(unit.id);
         const isSelected = selectedId === unit.id;
 
         return (
           <div key={unit.id} className="select-none">
             <div
-              onClick={() => setSelectedId(unit.id)}
+              onClick={() => {
+                setSelectedId(unit.id);
+                if (hasChildren) toggleExpand(unit.id);
+              }}
               className={`
                 group flex items-center gap-3 px-4 py-3
                 rounded-xl border transition-all duration-200

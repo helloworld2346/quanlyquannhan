@@ -81,10 +81,21 @@ function App() {
     return allSoldiers.filter((s) => accessList.includes(s.unit));
   }, [allSoldiers, currentUser]);
 
-  const availableUnits = useMemo(
-    () => Array.from(new Set(allSoldiers.map((s) => s.unit).filter(Boolean))),
-    [allSoldiers],
-  );
+  // Đơn vị từ hồ sơ + đơn vị admin cấu hình (flatten cây, chỉ lấy active)
+  const availableUnits = useMemo(() => {
+    const fromSoldiers = allSoldiers.map((s) => s.unit).filter(Boolean);
+    const fromTree: string[] = [];
+    const walk = (parentId: string | null) => {
+      unitTree
+        .filter((u) => u.parentId === parentId && u.isActive !== false)
+        .forEach((u) => {
+          fromTree.push(u.name);
+          walk(u.id);
+        });
+    };
+    walk(null);
+    return Array.from(new Set([...fromTree, ...fromSoldiers]));
+  }, [allSoldiers, unitTree]);
 
   const refreshUnitTree = useCallback(async () => {
     try {
@@ -177,7 +188,7 @@ function App() {
     const keyStudyEvals = `qltt_data_admin_study_evals`;
     const keyOfficerEvals = `qltt_data_admin_officer_evals`;
     const keyQncnEvals = `qltt_data_admin_qncn_evals`;
-    const keyHsqcsEvals = `qltt_data_admin_hsqcs_evals`; // --- KHAI BÁO KEY MỚI ---
+    const keyHsqcsEvals = `qltt_data_admin_hsqcs_evals`;
     const keyPartyProfileAdditions = `qltt_data_admin_party_profile_additions`;
 
     try {
@@ -318,7 +329,7 @@ function App() {
     setStudyEvaluations([]);
     setOfficerEvaluations([]);
     setQncnEvaluations([]);
-    setHsqcsEvaluations([]); // Reset
+    setHsqcsEvaluations([]);
     setPartyProfileAdditions([]);
     setCurrentTab("soldiers");
   };
