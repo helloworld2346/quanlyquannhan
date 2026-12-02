@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, {useState, useEffect, useMemo} from "react";
 import {
   X,
   Camera,
@@ -21,6 +21,7 @@ import {
   Download,
 } from "lucide-react";
 import { SoldierCategory } from "../types";
+import {buildUnitFilterOptions} from "../unitHelper";
 
 const SUGGESTIONS_CHUYEN_NGANH = [
   "Chính trị",
@@ -35,7 +36,14 @@ export const SoldierModal = ({
   onSave,
   availableUnits = [],
 }: any) => {
-  const lastSavedUnit = localStorage.getItem("last_saved_unit") || "";
+  const unitFilterOptions = useMemo(
+      () => buildUnitFilterOptions(availableUnits),
+      [availableUnits],
+  );
+  const selectClass =
+      "w-full border border-slate-200 bg-zinc-800/90  rounded-xl px-4 py-3 text-sm font-semibold outline-none cursor-pointer appearance-none transition-all pr-9";
+  const labelClass =
+      "block text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1";  const lastSavedUnit = localStorage.getItem("last_saved_unit") || "";
 
   const [formData, setFormData] = useState<any>(() => {
     const base = soldier || {};
@@ -457,10 +465,16 @@ export const SoldierModal = ({
   const currentCnqsSuggestions: string[] = SUGGESTIONS_CHUYEN_NGANH;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-hidden pl-80 transition-all">
-      <div className="bg-black/60 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
-        <div className="p-6 bg-white/10 text-yellow-400 flex items-center justify-between border-b border-white/10 shrink-0">
-          <h3 className="text-xl font-black uppercase tracking-widest drop-shadow-md">
+    <div className="fixed inset-0 z-[100]  flex items-center justify-center  backdrop-blur-none p-4 overflow-hidden pl-80 transition-all">
+      <div className=" backdrop-blur-md border bg-gradient-to-br from-blue-900/80 via-slate-900/90 to-cyan-950/80
+    backdrop-blur-2xl border-white/20 w-full max-w-6xl h-[95vh] rounded-[1rem]  shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
+        <div className="px-7 py-5 flex items-center justify-between
+  bg-gradient-to-r from-blue-700/40 via-blue-600/30 to-cyan-500/20
+  border-b border-blue-300/20 backdrop-blur-xl">
+
+          <h3 className="text-xl font-black uppercase tracking-widest
+    bg-gradient-to-r from-blue-200 via-cyan-200 to-white
+    bg-clip-text text-transparent">
             {soldier ? "CẬP NHẬT HỒ SƠ" : "THÊM HỒ SƠ QUÂN NHÂN MỚI"}
           </h3>
           <button
@@ -611,14 +625,44 @@ export const SoldierModal = ({
                   </div>
 
                   {/* Hàng 3 */}
-                  <InputBox
-                    label="Đơn vị *"
-                    value={formData.unit}
-                    onChange={(v: any) => setFormData({ ...formData, unit: v })}
-                    required
-                    suggestions={availableUnits}
-                    placeholder="Chọn từ danh sách hoặc nhập mới..."
-                  />
+                  {/*<InputBox*/}
+                  {/*  label="Đơn vị *"*/}
+                  {/*  value={formData.unit}*/}
+                  {/*  onChange={(v: any) => setFormData({ ...formData, unit: v })}*/}
+                  {/*  required*/}
+                  {/*  suggestions={availableUnits}*/}
+                  {/*  placeholder="Chọn từ danh sách hoặc nhập mới..."*/}
+                  {/*/>*/}
+                  <div className="space-y-1.5 ">
+                    <label className={labelClass}>Đơn vị *</label>
+                    <div className="relative">
+                      <select
+                          value={formData.unit}
+                          onChange={(e) =>
+                              setFormData({ ...formData, unit: e.target.value })
+                          }
+                          required
+                          className={selectClass}
+                      >
+                        <option value="" >-- Chọn đơn vị --</option>
+                        {unitFilterOptions.map((opt: any, idx: number) => (
+                            <option
+                                key={`${opt.value}_${opt.isParent ? "parent" : "child"}_${idx}`}
+                                value={opt.value}
+                                className={
+                                  opt.isParent ? "font-bold text-blue-700" : ""
+                                }
+                            >
+                              {opt.label}
+                            </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                          size={16}
+                          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 bg-zinc-800/90"
+                      />
+                    </div>
+                  </div>
                   <ManualDateInput
                     label="Tháng năm vào quân đội *"
                     value={formData.enlist_date}
@@ -1686,20 +1730,66 @@ export const SoldierModal = ({
             </div>
           </div>
 
-          <div className="fixed bottom-0 left-0 right-0 p-8 bg-black/60 backdrop-blur-xl border-t border-white/10 flex justify-end gap-4 shadow-[0_-8px_32px_0_rgba(0,0,0,0.4)] pl-80 z-50">
+
+          <div className="
+  fixed bottom-0 left-0 right-0
+  p-6 md:p-8
+  bg-gradient-to-r from-blue-950/95 via-slate-950/95 to-cyan-950/95
+  backdrop-blur-2xl
+  border-t border-blue-300/20
+  flex justify-end items-center gap-4
+  shadow-[0_-8px_32px_rgba(0,80,200,0.18)]
+  z-50
+">
+
+            {/* BUTTON HỦY */}
+
             <button
-              type="button"
-              onClick={onClose}
-              className="px-10 py-4 border border-white/20 text-gray-300 rounded-2xl font-black uppercase text-xs hover:bg-white/10 hover:text-white hover:border-white/40 transition-all tracking-widest backdrop-blur-sm"
+                type="button"
+                onClick={onClose}
+                className="
+    px-9 py-4
+    bg-gradient-to-r from-red-950/80 via-red-900/70 to-rose-900/70
+    border border-red-400/30
+    text-red-100
+    rounded-2xl
+    font-black uppercase text-xs tracking-widest
+    backdrop-blur-xl
+    hover:from-red-800/80 hover:via-red-700/70 hover:to-rose-700/70
+    hover:border-red-400/60
+    hover:text-white
+    hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]
+    transition-all duration-300
+    active:scale-95
+  "
             >
-              Hủy bỏ
+              HỦY BỎ
             </button>
+
+
+            {/* BUTTON LƯU */}
             <button
-              type="submit"
-              className="px-16 py-4 bg-red-600/80 hover:bg-red-500 text-white border border-red-500/50 rounded-[1.5rem] font-black uppercase text-xs shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all flex items-center gap-3 tracking-widest backdrop-blur-md active:scale-95"
+                type="submit"
+                className="
+      px-12 py-4
+      bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500
+      hover:from-blue-600 hover:via-cyan-600 hover:to-cyan-400
+      text-white
+      border border-cyan-300/30
+      rounded-2xl
+      font-black uppercase text-xs tracking-widest
+      shadow-[0_0_20px_rgba(37,99,235,0.3)]
+      hover:shadow-[0_0_30px_rgba(34,211,238,0.3)]
+      transition-all duration-300
+      flex items-center justify-center gap-3
+      backdrop-blur-xl
+      active:scale-95
+    "
             >
-              <Save size={18} /> LƯU HỒ SƠ QUÂN NHÂN
+              <Save size={18} />
+              LƯU HỒ SƠ QUÂN NHÂN
             </button>
+
           </div>
         </form>
 

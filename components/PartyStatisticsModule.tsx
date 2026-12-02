@@ -281,7 +281,7 @@ export const PartyStatisticsModule = ({
                   </div>
                 ))
               ) : (
-                <div className="text-center text-gray-500 italic py-10">
+                <div className="text-center text-[15D8B3] italic py-10">
                   Không có Đảng viên nào đến hạn 30 năm tuổi Đảng trong năm nay.
                 </div>
               )}
