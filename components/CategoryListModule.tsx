@@ -12,6 +12,19 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+  PieChart as RePieChart,
+  Pie,
+  Cell,
+} from "recharts";
 import * as XLSX from "xlsx";
 import {
   Document,
@@ -233,6 +246,62 @@ export const CategoryListModule = ({
     };
   }, [filteredSoldiers]);
 
+  // Bar: quân số theo đơn vị
+  const unitChartData = useMemo(() => {
+    const map: Record<string, number> = {};
+    filteredSoldiers.forEach((s: Soldier) => {
+      const u = s.unit || "Chưa rõ";
+      map[u] = (map[u] || 0) + 1;
+    });
+    return Object.entries(map)
+      .map(([unit, count]) => ({ unit, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [filteredSoldiers]);
+
+  // Bar: cơ cấu cấp bậc
+  const rankChartData = useMemo(
+    () =>
+      Object.entries(stats.rankStats)
+        .map(([rank, count]) => ({ rank, count }))
+        .sort((a, b) => b.count - a.count),
+    [stats],
+  );
+
+  // Pie: tỷ lệ Đảng viên / Đoàn viên / Chưa vào Đoàn Đảng
+  const orgPieData = useMemo(() => {
+    const other = stats.total - stats.partyMembers - stats.unionMembers;
+    return [
+      { name: "Đảng viên", value: stats.partyMembers, color: "#ef4444" },
+      { name: "Đoàn viên", value: stats.unionMembers, color: "#3b82f6" },
+      {
+        name: "Chưa vào Đoàn/Đảng",
+        value: Math.max(other, 0),
+        color: "#64748b",
+      },
+    ].filter((d) => d.value > 0);
+  }, [stats]);
+
+  // Pie: phân loại sức khỏe
+  const HEALTH_COLORS = [
+    "#22c55e",
+    "#84cc16",
+    "#facc15",
+    "#f97316",
+    "#ef4444",
+    "#991b1b",
+  ];
+  const healthPieData = useMemo(
+    () =>
+      Object.entries(stats.healthStats)
+        .map(([name, value], i) => ({
+          name,
+          value,
+          color: HEALTH_COLORS[i % HEALTH_COLORS.length],
+        }))
+        .filter((d) => d.value > 0),
+    [stats],
+  );
+
   const catName =
     title || (Array.isArray(category) ? "CN_VCQP_HSQ_BS" : category);
 
@@ -289,86 +358,94 @@ export const CategoryListModule = ({
     <div className="space-y-6 animate-in fade-in duration-500 font-sans">
       {/* HEADER BỘ LỌC VÀ NÚT CHỨC NĂNG */}
       <div className="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] relative z-20 justify-between">
+        {/* Tabs */}
         <div className="flex bg-white/5 p-1 rounded-xl shrink-0 border border-white/10">
           <button
             onClick={() => setActiveTab("list")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white/60 hover:text-white"}`}
           >
             <Users size={16} /> Danh sách
           </button>
           <button
             onClick={() => setActiveTab("stats")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white/60 hover:text-white"}`}
           >
             <PieChart size={16} /> Thống kê chi tiết
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
-          <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
-            <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[140px]">
-              <Search
-                className="text-white hover:text-white mr-2 shrink-0"
-                size={18}
-              />
-              <input
-                type="text"
-                placeholder="Tìm tên, chức vụ, số hiệu..."
-                className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/30 min-w-0"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-
-            <select
-              value={filterUnit}
-              onChange={(e) => setFilterUnit(e.target.value)}
-              className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px] shrink-0"
-            >
-              <option value="ALL">Đơn vị: Tất cả</option>
-              {unitFilterOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={filterRank}
-              onChange={(e) => setFilterRank(e.target.value)}
-              className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[130px] shrink-0"
-            >
-              <option value="ALL">Cấp bậc: Tất cả</option>
-              {availableRanks.map((r: any) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
+        {/* Cụm Tìm kiếm, Lọc và Nút chức năng */}
+        <div className="flex flex-1 flex-wrap lg:flex-nowrap items-center gap-2 min-w-0">
+          {/* Tìm kiếm — full width trên mobile, co giãn trên lg */}
+          <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all w-full lg:w-auto lg:flex-1 lg:min-w-0 order-1">
+            <Search className="text-white/70 mr-2 shrink-0" size={18} />
+            <input
+              type="text"
+              placeholder="Tìm tên, chức vụ, số hiệu..."
+              className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
 
-          <div className="flex flex-wrap gap-2 shrink-0 items-center">
+          {/* Lọc */}
+          <select
+            value={filterUnit}
+            onChange={(e) => setFilterUnit(e.target.value)}
+            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[150px] lg:shrink-0 order-2"
+          >
+            <option value="ALL">Đơn vị: Tất cả</option>
+            {unitFilterOptions.map((opt) => (
+              <option
+                key={opt.value}
+                value={opt.value}
+                className="bg-zinc-900 text-white"
+              >
+                {opt.label}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={filterRank}
+            onChange={(e) => setFilterRank(e.target.value)}
+            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[140px] lg:shrink-0 order-3"
+          >
+            <option value="ALL">Cấp bậc: Tất cả</option>
+            {availableRanks.map((r: any) => (
+              <option key={r} value={r} className="bg-zinc-900 text-white">
+                {r}
+              </option>
+            ))}
+          </select>
+
+          {/* Nút chức năng */}
+          <div className="flex gap-2 items-center order-4 w-full lg:w-auto lg:shrink-0 justify-end">
             {canEdit && (
               <button
                 onClick={handleAddSoldier}
-                className="bg-yellow-400 hover:bg-yellow-500 text-black px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                className="bg-yellow-400 hover:bg-yellow-500 text-black px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)] flex-1 lg:flex-none"
+                title="Thêm mới quân nhân"
               >
-                <Plus size={16} /> <span>Thêm mới</span>
+                <Plus size={16} />{" "}
+                <span className="lg:hidden xl:inline">Thêm mới</span>
               </button>
             )}
             <button
               onClick={handleExportExcel}
-              className="bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+              className="bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)] flex-1 lg:flex-none lg:p-2.5"
+              title="Xuất Excel"
             >
               <FileSpreadsheet size={16} />{" "}
-              <span className="hidden sm:inline">Xuất Excel</span>
+              <span className="lg:hidden">Xuất Excel</span>
             </button>
             <button
               onClick={handleExportWord}
-              className="bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+              className="bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] flex-1 lg:flex-none lg:p-2.5"
+              title="Xuất Word"
             >
               <FileText size={16} />{" "}
-              <span className="hidden sm:inline">Xuất Word</span>
+              <span className="lg:hidden">Xuất Word</span>
             </button>
           </div>
         </div>
@@ -483,6 +560,7 @@ export const CategoryListModule = ({
         </div>
       ) : (
         <div className="space-y-6">
+          {/* Hàng 1: KPI + Pie Đảng/Đoàn */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
               <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6 flex items-center gap-2">
@@ -498,7 +576,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white/70">
                     Quân nhân Nữ
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -506,7 +584,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white/70">
                     Đảng viên
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -514,7 +592,7 @@ export const CategoryListModule = ({
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white hover:text-white">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-white/70">
                     Đoàn viên
                   </p>
                   <p className="text-3xl font-black text-white">
@@ -524,54 +602,197 @@ export const CategoryListModule = ({
               </div>
             </div>
 
+            {/* Pie: Đảng / Đoàn */}
             <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] lg:col-span-2">
               <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
-                CƠ CẤU CẤP BẬC
+                TỶ LỆ ĐẢNG VIÊN / ĐOÀN VIÊN
               </h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {Object.entries(stats.rankStats).map(([rankName, val]) => (
-                  <div
-                    key={rankName}
-                    className="p-4 rounded-2xl border bg-white/5 border-white/10 flex flex-col justify-center"
-                  >
-                    <p className="text-[10px] text-white hover:text-white font-bold uppercase truncate mb-1">
-                      {rankName}
-                    </p>
-                    <p className="text-2xl font-black text-white">{val}</p>
-                  </div>
-                ))}
-                {Object.keys(stats.rankStats).length === 0 && (
-                  <div className="col-span-4 text-center text-white italic py-6">
-                    Chưa có dữ liệu cấp bậc.
-                  </div>
-                )}
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RePieChart>
+                    <Pie
+                      data={orgPieData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={90}
+                      innerRadius={50}
+                      paddingAngle={5}
+                      cornerRadius={8}
+                    >
+                      {orgPieData.map((entry) => (
+                        <Cell
+                          key={entry.name}
+                          fill={entry.color}
+                          stroke="none"
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      itemStyle={{ color: "#fff" }}
+                    />
+                    <Legend
+                      wrapperStyle={{ fontSize: 11 }}
+                      formatter={(v) => (
+                        <span style={{ color: "#fff" }}>{v}</span>
+                      )}
+                    />
+                  </RePieChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>
 
+          {/* Hàng 2: Bar đơn vị + Bar cấp bậc */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
+                QUÂN SỐ THEO ĐƠN VỊ
+              </h4>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={unitChartData}
+                    layout="vertical"
+                    margin={{ left: 20, right: 20 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      type="number"
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="unit"
+                      width={130}
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      labelStyle={{ color: "#facc15" }}
+                      itemStyle={{ color: "#fff" }}
+                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                    />
+                    <Bar
+                      dataKey="count"
+                      name="Số lượng"
+                      fill="#facc15"
+                      radius={[0, 6, 6, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
+                CƠ CẤU CẤP BẬC
+              </h4>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={rankChartData}
+                    margin={{ left: 0, right: 20 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      dataKey="rank"
+                      tick={{ fill: "#fff", fontSize: 10 }}
+                      interval={0}
+                      angle={-30}
+                      textAnchor="end"
+                      height={70}
+                    />
+                    <YAxis
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      labelStyle={{ color: "#facc15" }}
+                      itemStyle={{ color: "#fff" }}
+                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                    />
+                    <Bar
+                      dataKey="count"
+                      name="Số lượng"
+                      fill="#3b82f6"
+                      radius={[6, 6, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Hàng 3: Pie sức khỏe + Khen thưởng/Kỷ luật */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
               <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
                 PHÂN LOẠI SỨC KHỎE
               </h4>
-              <div className="grid grid-cols-3 gap-4">
-                {Object.entries(stats.healthStats).map(([type, count]) => (
-                  <div
-                    key={type}
-                    className={`p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 ${count > 0 ? "bg-green-500/20 border-green-500/50 shadow-inner" : "border-white/10 bg-black/20 opacity-60"}`}
-                  >
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-widest ${count > 0 ? "text-green-300" : "text-white"}`}
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RePieChart>
+                    <Pie
+                      data={healthPieData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={100}
+                      paddingAngle={5}
+                      cornerRadius={8}
                     >
-                      {type}
-                    </span>
-                    <span
-                      className={`text-2xl font-black ${count > 0 ? "text-green-400" : "text-white"}`}
-                    >
-                      {count}
-                    </span>
-                  </div>
-                ))}
+                      {healthPieData.map((entry) => (
+                        <Cell
+                          key={entry.name}
+                          fill={entry.color}
+                          stroke="none"
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      itemStyle={{ color: "#fff" }}
+                    />
+                    <Legend
+                      wrapperStyle={{ fontSize: 11 }}
+                      formatter={(v) => (
+                        <span style={{ color: "#fff" }}>{v}</span>
+                      )}
+                    />
+                  </RePieChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
