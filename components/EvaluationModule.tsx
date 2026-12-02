@@ -6,6 +6,19 @@ import React, {
   useRef,
 } from "react";
 import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+  PieChart as RePieChart,
+  Pie,
+  Cell,
+} from "recharts";
+import {
   Soldier,
   Evaluation,
   Classification,
@@ -244,6 +257,29 @@ const CompareSubTab = ({
     return { totA, khaA, tbA, yeuA, totB, khaB, tbB, yeuB, total };
   }, [activeSoldiers, evalsA, evalsB]);
 
+  // Data biểu đồ so sánh 2 chu kỳ
+  const compareChartData = useMemo(
+    () => [
+      { name: "Tốt", A: stats.totA, B: stats.totB },
+      { name: "Khá", A: stats.khaA, B: stats.khaB },
+      { name: "Trung bình", A: stats.tbA, B: stats.tbB },
+      { name: "Yếu", A: stats.yeuA, B: stats.yeuB },
+    ],
+    [stats],
+  );
+
+  // Data pie cơ cấu chu kỳ hiện tại (A)
+  const pieDataA = useMemo(
+    () =>
+      [
+        { name: "Tốt", value: stats.totA, color: "#22c55e" },
+        { name: "Khá", value: stats.khaA, color: "#3b82f6" },
+        { name: "Trung bình", value: stats.tbA, color: "#facc15" },
+        { name: "Yếu", value: stats.yeuA, color: "#ef4444" },
+      ].filter((d) => d.value > 0),
+    [stats],
+  );
+
   const fluctuations = useMemo(() => {
     const list: any[] = [];
     activeSoldiers.forEach((s: any) => {
@@ -470,6 +506,102 @@ const CompareSubTab = ({
             })}
           </tbody>
         </table>
+      </div>
+
+      {/* BIỂU ĐỒ SO SÁNH */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Grouped bar: A vs B theo xếp loại */}
+        <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg">
+          <h4 className="font-black text-yellow-400 uppercase text-xs tracking-widest mb-4">
+            SO SÁNH XẾP LOẠI 2 CHU KỲ
+          </h4>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={compareChartData}
+                margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255,255,255,0.1)"
+                />
+                <XAxis dataKey="name" tick={{ fill: "#fff", fontSize: 11 }} />
+                <YAxis
+                  tick={{ fill: "#fff", fontSize: 11 }}
+                  allowDecimals={false}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#18181b",
+                    border: "1px solid rgba(255,255,255,0.2)",
+                    borderRadius: 12,
+                    fontSize: 12,
+                  }}
+                  labelStyle={{ color: "#facc15" }}
+                  itemStyle={{ color: "#fff" }}
+                  cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                />
+                <Legend
+                  wrapperStyle={{ fontSize: 11 }}
+                  formatter={(v) => <span style={{ color: "#fff" }}>{v}</span>}
+                />
+                <Bar
+                  dataKey="A"
+                  name={`A: ${titleA}`}
+                  fill="#facc15"
+                  radius={[6, 6, 0, 0]}
+                />
+                <Bar
+                  dataKey="B"
+                  name={`B: ${titleB}`}
+                  fill="#3b82f6"
+                  radius={[6, 6, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Pie: cơ cấu xếp loại chu kỳ A */}
+        <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg">
+          <h4 className="font-black text-yellow-400 uppercase text-xs tracking-widest mb-4">
+            CƠ CẤU XẾP LOẠI — {titleA}
+          </h4>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <RePieChart>
+                <Pie
+                  data={pieDataA}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={100}
+                  innerRadius={55}
+                  paddingAngle={5}
+                  cornerRadius={8}
+                >
+                  {pieDataA.map((entry) => (
+                    <Cell key={entry.name} fill={entry.color} stroke="none" />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#18181b",
+                    border: "1px solid rgba(255,255,255,0.2)",
+                    borderRadius: 12,
+                    fontSize: 12,
+                  }}
+                  itemStyle={{ color: "#fff" }}
+                />
+                <Legend
+                  wrapperStyle={{ fontSize: 11 }}
+                  formatter={(v) => <span style={{ color: "#fff" }}>{v}</span>}
+                />
+              </RePieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
       </div>
 
       <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg">
@@ -1074,7 +1206,7 @@ export const EvaluationModule = ({
     setEvaluations((prev: any[]) => {
       let nextEvals = [...prev];
 
-      prevEvals.forEach((prevEval) => {
+      prevEvals.forEach((prevEval: any) => {
         const curIdx = nextEvals.findIndex((e) => {
           const matchBase =
             String(e.service_id) === String(prevEval.service_id) &&
@@ -1310,12 +1442,14 @@ export const EvaluationModule = ({
 
     const ws = XLSX.utils.aoa_to_sheet(exportData);
 
-    ws["!merges"] = [];
-    ws["!merges"].push({ s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }); // Title
-    ws["!merges"].push({ s: { r: 2, c: 7 }, e: { r: 2, c: 10 } }); // Phân loại tư tưởng
+    const merges: XLSX.Range[] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }, // Title
+      { s: { r: 2, c: 7 }, e: { r: 2, c: 10 } }, // Phân loại tư tưởng
+    ];
     [0, 1, 2, 3, 4, 5, 6, 11].forEach((col) => {
-      ws["!merges"].push({ s: { r: 2, c: col }, e: { r: 3, c: col } }); // Các cột header còn lại
+      merges.push({ s: { r: 2, c: col }, e: { r: 3, c: col } });
     });
+    ws["!merges"] = merges;
 
     ws["!cols"] = [
       { wch: 20 },

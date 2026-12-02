@@ -20,6 +20,19 @@ import {
 } from "lucide-react";
 import * as XLSX from "xlsx";
 import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+  PieChart as RePieChart,
+  Pie,
+  Cell,
+} from "recharts";
+import {
   Document,
   Packer,
   Paragraph,
@@ -278,6 +291,40 @@ export const QncnModule = ({
       kyLuat,
     };
   }, [qncnList, filterUnit]);
+
+  // Data biểu đồ: cơ cấu cấp bậc QNCN
+  const rankChartData = useMemo(
+    () =>
+      Object.entries(stats.ranks)
+        .map(([rank, count]) => ({ rank, count }))
+        .filter((d) => d.count > 0),
+    [stats],
+  );
+
+  // Các chỉ số độc lập; không biểu diễn chúng như các phần của cùng một tổng.
+  const indicatorChartData = useMemo(
+    () =>
+      [
+        { name: "Cấp ủy viên", value: stats.capUyVien, color: "#facc15" },
+        { name: "Chưa vào Đảng", value: stats.chuaVaoDang, color: "#ef4444" },
+        { name: "Được khen thưởng", value: stats.khenThuong, color: "#22c55e" },
+        { name: "Bị kỷ luật", value: stats.kyLuat, color: "#f97316" },
+      ].filter((d) => d.value > 0),
+    [stats],
+  );
+
+  // Data biểu đồ: cơ cấu nhiệm vụ / chuyên ngành
+  const roleChartData = useMemo(
+    () =>
+      [
+        { name: "Quản lý / Chỉ huy", value: stats.quanLy, color: "#facc15" },
+        { name: "Tham mưu Quân sự", value: stats.quanSu, color: "#3b82f6" },
+        { name: "Công tác Chính trị", value: stats.chinhTri, color: "#22c55e" },
+        { name: "Hậu cần - Kỹ thuật", value: stats.hcKt, color: "#a855f7" },
+        { name: "Chuyên ngành khác", value: stats.khac, color: "#f97316" },
+      ].filter((d) => d.value > 0),
+    [stats],
+  );
 
   const listToDisplay = useMemo(() => {
     if (!selectedCategory) return [];
@@ -811,8 +858,8 @@ export const QncnModule = ({
       </div>
 
       {activeTab === "stats" ? (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 order-1">
             <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
               <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6 flex items-center gap-2">
                 <Users size={18} /> CHẤT LƯỢNG CHÍNH TRỊ
@@ -930,7 +977,7 @@ export const QncnModule = ({
             </div>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+          <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] order-3">
             <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6 flex items-center gap-2">
               <Activity size={18} /> THÔNG TIN QUẢN LÝ & BIẾN ĐỘNG
             </h4>
@@ -1005,7 +1052,7 @@ export const QncnModule = ({
             </div>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+          <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] order-4">
             <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
               THỐNG KÊ CẤP BẬC QUÂN HÀM QNCN
             </h4>
@@ -1024,6 +1071,147 @@ export const QncnModule = ({
                   }
                 />
               ))}
+            </div>
+          </div>
+
+          {/* ===== BIỂU ĐỒ THỐNG KÊ ===== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 order-2">
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-4">
+                Cơ cấu cấp bậc QNCN
+              </h4>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={rankChartData}
+                    margin={{ top: 5, right: 10, left: -20, bottom: 5 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      dataKey="rank"
+                      tick={{ fill: "#fff", fontSize: 10 }}
+                    />
+                    <YAxis
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      labelStyle={{ color: "#facc15" }}
+                      itemStyle={{ color: "#fff" }}
+                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                    />
+                    <Bar
+                      dataKey="count"
+                      name="Số lượng"
+                      fill="#facc15"
+                      radius={[6, 6, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-4">
+                Chỉ số chính trị & thi đua
+              </h4>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={indicatorChartData}
+                    layout="vertical"
+                    margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
+                  >
+                    <CartesianGrid
+                      horizontal={false}
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      type="number"
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={110}
+                      tick={{ fill: "#fff", fontSize: 10 }}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      labelStyle={{ color: "#facc15" }}
+                      itemStyle={{ color: "#fff" }}
+                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                    />
+                    <Bar
+                      dataKey="value"
+                      name="Số lượng"
+                      radius={[0, 6, 6, 0]}
+                    >
+                      {indicatorChartData.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-[2.5rem] border border-white/20 shadow-lg lg:col-span-2">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-4">
+                Tỷ trọng nhiệm vụ / chuyên ngành
+              </h4>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RePieChart>
+                    <Pie
+                      data={roleChartData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={95}
+                      innerRadius={45}
+                      paddingAngle={3}
+                      cornerRadius={6}
+                    >
+                      {roleChartData.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} stroke="none" />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                      itemStyle={{ color: "#fff" }}
+                    />
+                    <Legend
+                      wrapperStyle={{ fontSize: 11 }}
+                      formatter={(v) => (
+                        <span style={{ color: "#fff" }}>{v}</span>
+                      )}
+                    />
+                  </RePieChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </div>
 
