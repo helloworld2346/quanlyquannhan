@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   KeyRound,
   HelpCircle,
@@ -11,6 +11,9 @@ import {
   Server,
 } from "lucide-react";
 import { NetworkSettingsModal } from "./NetworkSettingsModal";
+import { UnitTreeSelect } from "./UnitTreeSelect";
+import { unitService } from "../src/service/unitService";
+import type { Unit } from "../src/type/units";
 
 type AuthMode = "login" | "register" | "change_password" | "forgot_password";
 
@@ -55,6 +58,15 @@ export const Login = ({ onLogin }: any) => {
       inputRef.current.focus();
     }
   };
+
+  const [unitTree, setUnitTree] = useState<Unit[]>([]);
+
+  useEffect(() => {
+    unitService
+      .getAll()
+      .then(setUnitTree)
+      .catch(() => setUnitTree([]));
+  }, []);
 
   useEffect(() => {
     focusInput();
@@ -342,6 +354,48 @@ export const Login = ({ onLogin }: any) => {
   const currentUsers = JSON.parse(localStorage.getItem("qltt_users") || "[]");
   const adminUsers = currentUsers.filter((u: any) => u.role === "admin");
 
+  const flatUnits = useMemo(() => {
+    const units = unitTree.filter((u) => u && u.isActive !== false);
+    const childrenOf = new Map<string | null, Unit[]>();
+    units.forEach((u) => {
+      const key = u.parentId ?? null;
+      if (!childrenOf.has(key)) childrenOf.set(key, []);
+      childrenOf.get(key)!.push(u);
+    });
+
+    const result: {
+      id: string;
+      name: string;
+      depth: number;
+      hasChildren: boolean;
+      ancestors: string[];
+    }[] = [];
+
+    const walk = (
+      parentId: string | null,
+      depth: number,
+      ancestors: string[],
+      visited: Set<string>,
+    ) => {
+      (childrenOf.get(parentId) || []).forEach((u) => {
+        if (visited.has(u.id)) return; // chống vòng lặp
+        visited.add(u.id);
+        const kids = childrenOf.get(u.id) || [];
+        result.push({
+          id: u.id,
+          name: u.name,
+          depth,
+          hasChildren: kids.length > 0,
+          ancestors,
+        });
+        walk(u.id, depth + 1, [...ancestors, u.id], visited);
+      });
+    };
+
+    walk(null, 0, [], new Set());
+    return result;
+  }, [unitTree]);
+
   return (
     <div
       className="fixed inset-0 flex flex-col items-center justify-center font-sans text-white p-4 overflow-hidden bg-slate-950 bg-cover bg-center bg-no-repeat"
@@ -507,13 +561,23 @@ export const Login = ({ onLogin }: any) => {
                     />
                   </div>
                   <div className="col-span-2">
-                    <input
-                      type="text"
-                      placeholder="Tên Đơn vị đang công tác *"
-                      value={unit}
-                      onChange={(e) => setUnit(e.target.value)}
-                      className="w-full px-5 py-3 rounded-xl bg-white/10 border border-white/10 focus:border-yellow-400 focus:bg-black/60 outline-none transition-colors duration-200 placeholder-gray-400 font-bold text-sm cursor-text select-text relative z-20"
-                    />
+                    {flatUnits.length > 0 ? (
+                      <UnitTreeSelect
+                        units={flatUnits}
+                        value={unit}
+                        onChange={setUnit}
+                        variant="form"
+                        placeholder="Tên Đơn vị đang công tác *"
+                      />
+                    ) : (
+                      <input
+                        type="text"
+                        placeholder="Tên Đơn vị đang công tác *"
+                        value={unit}
+                        onChange={(e) => setUnit(e.target.value)}
+                        className="w-full px-5 py-3 rounded-xl bg-white/10 border border-white/10 focus:border-yellow-400 focus:bg-black/60 outline-none transition-colors duration-200 placeholder-gray-400 font-bold text-sm cursor-text select-text relative z-20"
+                      />
+                    )}
                   </div>
 
                   <div className="col-span-2 border-t border-white/10 my-1 pt-4">
