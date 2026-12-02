@@ -269,7 +269,7 @@ export const QncnModule = ({
       if (s.party_transfer_status === "Chuyển đi") chuyenDi++;
     });
 
-    const totalFiltered = qncnList.filter((s) =>
+    const totalFiltered = qncnList.filter((s: any) =>
       isUnitMatch(s.unit, filterUnit),
     ).length;
 
@@ -328,7 +328,7 @@ export const QncnModule = ({
 
   const listToDisplay = useMemo(() => {
     if (!selectedCategory) return [];
-    return qncnList.filter((s) => {
+    return qncnList.filter((s: any) => {
       if (!isUnitMatch(s.unit, filterUnit)) return false;
 
       const roleStr = ((s.position || "") + " " + (s.cnqs || "")).toLowerCase();
@@ -572,7 +572,7 @@ export const QncnModule = ({
     setQncnEvaluations((prev: any[]) => {
       let nextEvals = [...prev];
 
-      prevEvals.forEach((prevEval) => {
+      prevEvals.forEach((prevEval: any) => {
         const curIdx = nextEvals.findIndex(
           (e) =>
             String(e.service_id) === String(prevEval.service_id) &&
@@ -1158,11 +1158,7 @@ export const QncnModule = ({
                       itemStyle={{ color: "#fff" }}
                       cursor={{ fill: "rgba(255,255,255,0.08)" }}
                     />
-                    <Bar
-                      dataKey="value"
-                      name="Số lượng"
-                      radius={[0, 6, 6, 0]}
-                    >
+                    <Bar dataKey="value" name="Số lượng" radius={[0, 6, 6, 0]}>
                       {indicatorChartData.map((entry) => (
                         <Cell key={entry.name} fill={entry.color} />
                       ))}
@@ -1191,7 +1187,11 @@ export const QncnModule = ({
                       cornerRadius={6}
                     >
                       {roleChartData.map((entry) => (
-                        <Cell key={entry.name} fill={entry.color} stroke="none" />
+                        <Cell
+                          key={entry.name}
+                          fill={entry.color}
+                          stroke="none"
+                        />
                       ))}
                     </Pie>
                     <Tooltip

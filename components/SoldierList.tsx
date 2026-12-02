@@ -87,7 +87,12 @@ const FIELD_MAP: Record<string, keyof Soldier> = {
   "Ghi chú": "note",
 };
 
-export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
+export const SoldierList = ({
+  soldiers,
+  setSoldiers,
+  canEdit = true,
+  unitTree,
+}: any) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterUnit, setFilterUnit] = useState("ALL");
   const [filterCategory, setFilterCategory] = useState("ALL");
@@ -600,6 +605,7 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
           onClose={() => setIsModalOpen(false)}
           onSave={handleSave}
           availableUnits={availableUnits}
+          unitTree={unitTree}
         />
       )}
       {detailSoldier && (

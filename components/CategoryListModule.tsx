@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { Soldier, SoldierCategory } from "../types";
+import type { Unit } from "../src/type/units";
 import {
   Search,
   FileSpreadsheet,
@@ -114,6 +115,7 @@ interface CategoryListModuleProps {
   category: SoldierCategory | SoldierCategory[];
   title?: string;
   canEdit: boolean;
+  unitTree?: Unit[];
 }
 
 export const CategoryListModule = ({
@@ -122,6 +124,7 @@ export const CategoryListModule = ({
   category,
   title,
   canEdit,
+  unitTree,
 }: CategoryListModuleProps) => {
   const [activeTab, setActiveTab] = useState<"list" | "stats">("list");
   const [searchTerm, setSearchTerm] = useState("");
@@ -865,6 +868,7 @@ export const CategoryListModule = ({
           onClose={() => setIsModalOpen(false)}
           onSave={handleSave}
           availableUnits={availableUnits}
+          unitTree={unitTree}
         />
       )}
       {detailSoldier && (
