@@ -3,6 +3,8 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const dbManager = require('./database.cjs');
 const lanServer = require('./lanServer.cjs');
+import fs from "node:fs/promises";
+import path from "node:path";
 
 let mainWindow = null;
 let currentNetworkConfig = {
@@ -377,4 +379,52 @@ app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) {
     createWindow();
   }
+});
+const getUnitsFilePath = () => {
+  if (!app.isPackaged) {
+    // Khi chạy dự án ở chế độ development
+    return path.join(
+        app.getAppPath(),
+        "src",
+        "data",
+        "units.json"
+    );
+  }
+
+  // Khi đóng gói ứng dụng, không ghi vào app.asar
+  return path.join(
+      app.getPath("userData"),
+      "data",
+      "units.json"
+  );
+};
+function getUnitsFilePath() {
+  // Điều chỉnh đường dẫn theo cấu trúc thực tế của dự án
+  return path.join(__dirname, "../src/data/units.json");
+}
+// Đọc danh sách đơn vị
+ipcMain.handle("units:read", async () => {
+  const filePath = getUnitsFilePath();
+  const content = await fs.readFile(filePath, "utf-8");
+
+  return JSON.parse(content);
+});
+
+ipcMain.handle("units:write", async (_event, units) => {
+  if (!Array.isArray(units)) {
+    throw new Error("Dữ liệu đơn vị không hợp lệ");
+  }
+
+  const filePath = getUnitsFilePath();
+
+  await fs.writeFile(
+      filePath,
+      JSON.stringify(units, null, 2),
+      "utf-8"
+  );
+
+  return {
+    success: true,
+    message: "Lưu dữ liệu đơn vị thành công",
+  };
 });

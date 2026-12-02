@@ -21,7 +21,7 @@ import {
   Briefcase,
   Database,
   Wifi,
-  Server,
+  Server, BuildingIcon,
 } from "lucide-react";
 import { DataBackupModal } from "./DataBackupModal";
 import { NetworkSettingsModal } from "./NetworkSettingsModal";
@@ -175,6 +175,11 @@ export const Layout = ({
       id: "user_management",
       label: "16. QUẢN LÝ TÀI KHOẢN",
       icon: <UserCog size={20} />,
+    },
+    {
+      id: "unit_management",
+      label: "17. QUẢN LÝ ĐƠN VỊ",
+      icon: <BuildingIcon size={20} />,
     },
   ];
 

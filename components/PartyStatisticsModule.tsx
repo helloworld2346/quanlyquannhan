@@ -430,7 +430,6 @@ export const PartyStatisticsModule = ({
           </ResponsiveContainer>
         </ChartCard>
 
-<<<<<<< HEAD
             <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
               {stats.list30.length > 0 ? (
                 stats.list30.map((s) => (
@@ -462,7 +461,6 @@ export const PartyStatisticsModule = ({
                 </div>
               )}
             </div>
-=======
         <ChartCard
           title="Số Đảng viên kết nạp theo năm"
           icon={<TrendingUp size={18} />}
@@ -591,7 +589,6 @@ export const PartyStatisticsModule = ({
                 Không có Đảng viên nào đến hạn 30 năm tuổi Đảng trong năm nay.
               </div>
             )}
->>>>>>> 9a798ecd33dc7e604d81169735197aa4553162cd
           </div>
         </div>
 

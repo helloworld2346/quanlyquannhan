@@ -331,6 +331,7 @@ export interface TestConnectionResult {
 }
 
 export interface ElectronAPI {
+  units: any;
   isElectron?: boolean;
   getNetworkConfig: () => Promise<NetworkConfig>;
   setNetworkConfig: (config: Partial<NetworkConfig>) => Promise<{ success: boolean; config?: NetworkConfig; message?: string }>;
@@ -344,8 +345,3 @@ export interface ElectronAPI {
   onNetworkConfigChanged?: (callback: (config: NetworkConfig) => void) => () => void;
 }
 
-declare global {
-  interface Window {
-    electronAPI?: ElectronAPI;
-  }
-}

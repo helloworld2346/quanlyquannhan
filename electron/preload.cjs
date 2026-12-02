@@ -30,4 +30,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.on('network:config-changed', subscription);
     return () => ipcRenderer.removeListener('network:config-changed', subscription);
   },
+  units: {
+    read: () => ipcRenderer.invoke("units:read"),
+    write: (units) => ipcRenderer.invoke("units:write", units),
+  },
 });

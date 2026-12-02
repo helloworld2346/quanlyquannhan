@@ -26,6 +26,7 @@ import { WorkProcessStatisticsModule } from './components/WorkProcessStatisticsM
 import { PartyStatisticsModule } from './components/PartyStatisticsModule';
 
 import { get, set } from 'idb-keyval';
+import UnitManagement from "./components/UnitManagement.tsx";
 
 const INITIAL_SOLDIERS: Soldier[] = [];
 
@@ -420,7 +421,9 @@ function App() {
         )}
         
         {currentTab === 'user_management' && currentUser.role === 'admin' && <AdminUserManagement availableUnits={availableUnits} />}
-
+        {currentTab === 'unit_management' && currentUser.role === 'admin' && (
+            <UnitManagement />
+        )}
       </div>
     </Layout>
   );
