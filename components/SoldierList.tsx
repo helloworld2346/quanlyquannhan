@@ -17,6 +17,7 @@ import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import * as XLSX from "xlsx";
 import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 // BẢNG MAP DỮ LIỆU ĐỂ XUẤT VÀ NHẬP EXCEL CHÍNH XÁC
 const FIELD_MAP: Record<string, keyof Soldier> = {
@@ -119,6 +120,35 @@ export const SoldierList = ({
     () => buildUnitFilterOptions(availableUnits),
     [availableUnits],
   );
+
+  // Sau dòng 118 (unitFilterOptions), thêm:
+  const flatUnits = useMemo(() => {
+    if (!unitTree?.length) return [];
+    const result: any[] = [];
+    const childrenOf = (pid: string | null) =>
+      unitTree.filter((u: any) => u.parentId === pid && u.isActive !== false);
+    const walk = (
+      pid: string | null,
+      depth: number,
+      ancestors: string[],
+      visited: Set<string>,
+    ) => {
+      childrenOf(pid).forEach((u: any) => {
+        if (visited.has(u.id)) return;
+        visited.add(u.id);
+        result.push({
+          id: u.id,
+          name: u.name,
+          depth,
+          hasChildren: childrenOf(u.id).length > 0,
+          ancestors,
+        });
+        walk(u.id, depth + 1, [...ancestors, u.id], visited);
+      });
+    };
+    walk(null, 0, [], new Set());
+    return result;
+  }, [unitTree]);
 
   const filteredSoldiers = useMemo(() => {
     return soldiers.filter((s: Soldier) => {
@@ -369,26 +399,14 @@ export const SoldierList = ({
           </div>
 
           {/* Lọc — 2 select chia đều 1 hàng trên mobile */}
-          <select
+          <UnitTreeSelect
+            units={flatUnits}
             value={filterUnit}
-            onChange={(e) => setFilterUnit(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[150px] order-2"
-          >
-            <option value="ALL">Đơn vị: Tất cả</option>
-            {unitFilterOptions.map((opt: any) => (
-              <option
-                key={opt.value + (opt.isParent ? "_parent" : "")}
-                value={opt.value}
-                className={
-                  opt.isParent
-                    ? "font-black text-yellow-400 bg-zinc-900"
-                    : "bg-zinc-900 text-white"
-                }
-              >
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            onChange={setFilterUnit}
+            allowAll
+            allLabel="Đơn vị: Tất cả"
+            className="flex-1 min-w-0 lg:flex-none lg:w-[180px] order-2"
+          />
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}

@@ -23,6 +23,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { SoldierCategory } from "../types";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const SUGGESTIONS_CHUYEN_NGANH = [
   "Chính trị",
@@ -30,126 +31,6 @@ const SUGGESTIONS_CHUYEN_NGANH = [
   "Hậu cần",
   "Kỹ thuật",
 ];
-
-const UnitTreeSelect = ({
-  units,
-  value,
-  onChange,
-}: {
-  units: { id: string; name: string; depth: number; hasChildren: boolean }[];
-  value: string;
-  onChange: (name: string) => void;
-}) => {
-  const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Đóng dropdown khi click ra ngoài
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  // Chỉ hiện node khi tất cả tổ tiên đều expanded
-  const visibleUnits = useMemo(() => {
-    const result: typeof units = [];
-    const expandedStack: string[] = [];
-    units.forEach((u) => {
-      // Cắt stack về đúng depth
-      expandedStack.length = u.depth;
-      const parentHidden = expandedStack.some((id) => !expanded.has(id));
-      if (!parentHidden) result.push(u);
-      if (u.hasChildren) expandedStack[u.depth] = u.id;
-    });
-    return result;
-  }, [units, expanded]);
-
-  const toggle = (id: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="w-full min-w-0 bg-zinc-800/90 border border-white/30 rounded-2xl px-5 py-4 text-sm font-extrabold text-white flex justify-between items-center gap-3 focus:border-yellow-400 outline-none shadow-inner transition-all"
-      >
-        <span
-          className={`min-w-0 flex-1 truncate text-left ${value ? "" : "text-white/40"}`}
-        >
-          {value || "-- Chọn đơn vị --"}
-        </span>
-        <ChevronDown
-          size={18}
-          aria-hidden="true"
-          className={`text-white/50 transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      {open && (
-        <div className="absolute z-50 mt-2 w-full min-w-0 sm:min-w-[280px] md:w-[calc(200%+1rem)] lg:w-[calc(300%+2rem)] max-w-[calc(100vw-2rem)] max-h-64 overflow-y-auto custom-scrollbar bg-black/95 backdrop-blur-xl border border-yellow-400/50 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.8)] py-2">
-          {visibleUnits.map((u) => (
-            <div
-              key={u.id}
-              className="flex items-center hover:bg-yellow-400/20 transition-colors"
-              style={{ paddingLeft: `${8 + u.depth * 20}px` }}
-            >
-              {u.hasChildren ? (
-                <button
-                  type="button"
-                  onClick={() => toggle(u.id)}
-                  className="p-2 text-cyan-300 shrink-0"
-                  aria-label={`${expanded.has(u.id) ? "Thu gọn" : "Mở rộng"} ${u.name}`}
-                >
-                  {expanded.has(u.id) ? (
-                    <ChevronDown size={14} />
-                  ) : (
-                    <ChevronRight size={14} />
-                  )}
-                </button>
-              ) : (
-                <span className="w-[30px] shrink-0" />
-              )}
-              <button
-                type="button"
-                disabled={u.hasChildren}
-                onClick={() => {
-                  onChange(u.name);
-                  setOpen(false);
-                }}
-                title={u.name}
-                className={`flex-1 min-w-0 text-left px-5 py-3 text-sm font-extrabold break-words transition-colors ${
-                  u.hasChildren
-                    ? "text-white/50 font-bold cursor-default"
-                    : value === u.name
-                      ? "text-yellow-400 font-bold"
-                      : "text-white"
-                }`}
-              >
-                {u.name}
-              </button>
-            </div>
-          ))}
-          {visibleUnits.length === 0 && (
-            <p className="text-center text-white/40 text-xs py-4 italic">
-              Chưa có đơn vị nào
-            </p>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
 
 export const SoldierModal = ({
   soldier,
@@ -315,26 +196,20 @@ export const SoldierModal = ({
   } | null>(null);
 
   const flatUnits = useMemo(() => {
-    // Ưu tiên unitTree (Unit[] từ admin) — fallback availableUnits
-    const source: any[] =
-      unitTree.length > 0
-        ? unitTree
-        : typeof availableUnits[0] === "object"
-          ? availableUnits
-          : [];
+    const source = unitTree?.length ? unitTree : availableUnits;
+    if (!source?.length) return [];
 
-    if (source.length === 0) {
-      // Không có cây — hiển thị phẳng từ string[]
-      return (availableUnits as string[]).map((name, i) => ({
+    if (typeof source[0] === "string") {
+      return (source as string[]).map((name, i) => ({
         id: `flat-${i}`,
         name,
         depth: 0,
         hasChildren: false,
+        ancestors: [] as string[],
       }));
     }
 
-    const units = source.filter((u) => u && u.isActive !== false);
-
+    const units = (source as any[]).filter((u) => u && u.isActive !== false);
     const byParent = new Map<string | null, any[]>();
     units.forEach((u) => {
       const key = u.parentId ?? null;
@@ -342,34 +217,24 @@ export const SoldierModal = ({
       byParent.get(key)!.push(u);
     });
 
-    const result: {
-      id: string;
-      name: string;
-      depth: number;
-      hasChildren: boolean;
-    }[] = [];
-    const visited = new Set<string>(); // chống vòng lặp parentId
-
-    const walk = (parentId: string | null, depth: number) => {
+    const result: any[] = [];
+    const walk = (
+      parentId: string | null,
+      depth: number,
+      ancestors: string[],
+      visited: Set<string>,
+    ) => {
       (byParent.get(parentId) || []).forEach((u) => {
-        if (visited.has(u.id)) return; // bỏ qua nếu đã duyệt (cycle)
+        if (visited.has(u.id)) return; // chống vòng lặp
         visited.add(u.id);
         const hasChildren = (byParent.get(u.id) || []).length > 0;
-        result.push({ id: u.id, name: u.name, depth, hasChildren });
-        walk(u.id, depth + 1);
+        result.push({ id: u.id, name: u.name, depth, hasChildren, ancestors });
+        walk(u.id, depth + 1, [...ancestors, u.id], visited);
       });
     };
-    walk(null, 0);
-
-    // Đơn vị mồ côi (parentId trỏ tới id không tồn tại / nằm trong cycle) — đẩy xuống cuối
-    units.forEach((u) => {
-      if (!visited.has(u.id)) {
-        result.push({ id: u.id, name: u.name, depth: 0, hasChildren: false });
-      }
-    });
-
+    walk(null, 0, [], new Set());
     return result;
-  }, [availableUnits]);
+  }, [unitTree, availableUnits]);
 
   const handleAttachmentChange = (
     e: React.ChangeEvent<HTMLInputElement>,
