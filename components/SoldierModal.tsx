@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   X,
   Camera,
@@ -191,6 +191,36 @@ export const SoldierModal = ({
     name?: string;
     type?: string;
   } | null>(null);
+
+  const flatUnits = useMemo(() => {
+    // Trường hợp availableUnits là string[] (chưa nâng cấp) — hiển thị phẳng
+    if (!availableUnits.length || typeof availableUnits[0] === "string") {
+      return (availableUnits as string[]).map((name) => ({
+        name,
+        depth: 0,
+        hasChildren: false,
+      }));
+    }
+    // Trường hợp Unit[] — flatten theo cây cha-con
+    const units = availableUnits as any[];
+    const result: { name: string; depth: number; hasChildren: boolean }[] = [];
+    const walk = (parentId: string | null, depth: number) => {
+      units
+        .filter(
+          (u) => (u.parentId ?? null) === parentId && u.isActive !== false,
+        )
+        .forEach((u) => {
+          result.push({
+            name: u.name,
+            depth,
+            hasChildren: units.some((c) => c.parentId === u.id),
+          });
+          walk(u.id, depth + 1);
+        });
+    };
+    walk(null, 0);
+    return result;
+  }, [availableUnits]);
 
   const handleAttachmentChange = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -612,51 +642,35 @@ export const SoldierModal = ({
                     </select>
                   </div>
 
-                  {/* Hàng 3 */}
-                  <InputBox
-                    label="Đơn vị *"
-                    value={formData.unit}
-                    onChange={(v: any) => setFormData({ ...formData, unit: v })}
-                    required
-                    suggestions={availableUnits}
-                    placeholder="Chọn từ danh sách hoặc nhập mới..."
-                  />
-                  <ManualDateInput
-                    label="Tháng năm vào quân đội *"
-                    value={formData.enlist_date}
-                    onChange={(v: any) =>
-                      setFormData({ ...formData, enlist_date: v })
-                    }
-                    required
-                  />
                   <div className="space-y-1.5">
                     <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1 min-h-[1.75rem] flex items-end">
-                      Diện quản lý *
+                      Đơn vị *
                     </label>
                     <select
-                      value={formData.dien_quan_ly}
+                      value={formData.unit}
                       onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          dien_quan_ly: e.target.value,
-                        })
+                        setFormData({ ...formData, unit: e.target.value })
                       }
+                      required
                       className="w-full border border-white/30 bg-zinc-800/90 text-white font-extrabold rounded-2xl px-5 py-4 text-sm outline-none shadow-inner cursor-pointer appearance-none hover:border-yellow-400 transition-all"
                     >
-                      <option
-                        value="Quân lực quản lý"
-                        className="bg-gray-900 text-white"
-                      >
-                        Quân lực quản lý
+                      <option value="" className="bg-zinc-900 text-white/50">
+                        -- Chọn đơn vị --
                       </option>
-                      <option
-                        value="Cán bộ quản lý"
-                        className="bg-gray-900 text-white"
-                      >
-                        Cán bộ quản lý
-                      </option>
+                      {flatUnits.map((u) => (
+                        <option
+                          key={u.name}
+                          value={u.name}
+                          className="bg-zinc-900 text-white"
+                        >
+                          {"\u00A0\u00A0".repeat(u.depth)}
+                          {u.depth > 0 ? "└ " : ""}
+                          {u.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
+
                   {/* Số CM quân nhân — toggle + input trong cùng 1 ô */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between ml-1">
@@ -1912,7 +1926,6 @@ export const SoldierModal = ({
                     )}
                   </div>
                 </div>
-
               </form>
               <div className="px-6 py-4 border-t border-white/10 bg-white/5 flex justify-end gap-2 shrink-0">
                 <button
@@ -2029,7 +2042,6 @@ export const SoldierModal = ({
                     )}
                   </div>
                 </div>
-
               </form>
               <div className="px-6 py-4 border-t border-white/10 bg-white/5 flex justify-end gap-2 shrink-0">
                 <button
@@ -2275,7 +2287,6 @@ export const SoldierModal = ({
                     )}
                   </div>
                 </div>
-
               </form>
               <div className="px-6 py-4 border-t border-white/10 bg-white/5 flex justify-end gap-2 shrink-0">
                 <button
