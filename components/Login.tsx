@@ -353,7 +353,7 @@ export const Login = ({ onLogin }: any) => {
       <button
         type="button"
         onClick={() => setShowNetworkModal(true)}
-        className="absolute top-4 right-4 z-30 flex items-center gap-2 px-3 py-2 rounded-xl border border-white/20 bg-black/50 hover:bg-black/75 backdrop-blur-md text-xs font-bold text-gray-200 hover:text-yellow-400 transition-all shadow-lg active:scale-95"
+        className="absolute top-4 right-4 z-30 flex items-center gap-2 px-3 py-2 rounded-xl border border-white/20 bg-black/50 hover:bg-black/75 backdrop-blur-md text-xs font-bold text-white hover:text-yellow-400 transition-all shadow-lg active:scale-95"
         title="Cấu hình Chế độ kép (HOST / CLIENT) trong mạng LAN"
       >
         {networkMode === "HOST" ? (
@@ -421,11 +421,11 @@ export const Login = ({ onLogin }: any) => {
                 <div className="flex items-center gap-2 text-yellow-400 font-black uppercase">
                   <Shield size={16} /> Quy định bảo mật quân sự
                 </div>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="text-white leading-relaxed">
                   Nhằm bảo mật tuyệt đối hồ sơ và thông tin quân nhân, hệ thống
                   không tự động cấp lại mật khẩu qua mạng công cộng.
                 </p>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="text-white leading-relaxed">
                   Nếu quên mật khẩu, đồng chí vui lòng{" "}
                   <strong>
                     báo cáo trực tiếp với Chỉ huy đơn vị hoặc Quản trị viên
@@ -441,7 +441,7 @@ export const Login = ({ onLogin }: any) => {
 
               {adminUsers.length > 0 && (
                 <div className="bg-black/30 border border-white/10 p-3 rounded-xl space-y-1.5">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-white hover:text-white uppercase tracking-wider">
                     Danh sách Cán bộ Quản trị hệ thống:
                   </p>
                   {adminUsers.map((adm: any) => (
@@ -649,7 +649,7 @@ export const Login = ({ onLogin }: any) => {
                     Cấp dưới: Đăng ký tài khoản mới
                   </button>
 
-                  <div className="flex justify-center items-center gap-4 text-xs font-bold text-gray-300 mt-1">
+                  <div className="flex justify-center items-center gap-4 text-xs font-bold text-white mt-1">
                     <button
                       onClick={() => {
                         setAuthMode("change_password");
@@ -659,7 +659,7 @@ export const Login = ({ onLogin }: any) => {
                     >
                       <KeyRound size={13} /> Đổi mật khẩu
                     </button>
-                    <span className="text-white/20">|</span>
+                    <span className="text-white">|</span>
                     <button
                       onClick={() => {
                         setAuthMode("forgot_password");
@@ -678,7 +678,7 @@ export const Login = ({ onLogin }: any) => {
                       setAuthMode("login");
                       resetForm();
                     }}
-                    className="text-xs font-bold text-gray-300 hover:text-white uppercase tracking-wider underline decoration-dotted underline-offset-4 transition-colors relative z-20 flex items-center justify-center gap-1.5"
+                    className="text-xs font-bold text-white hover:text-white uppercase tracking-wider underline decoration-dotted underline-offset-4 transition-colors relative z-20 flex items-center justify-center gap-1.5"
                   >
                     <ArrowLeft size={14} /> Quay lại Đăng nhập
                   </button>

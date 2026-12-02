@@ -1634,7 +1634,10 @@ export const PartyProfileAdditionModule = ({
 
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto items-center">
               <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors w-full sm:w-64">
-                <Search className="text-gray-400 mr-2" size={18} />
+                <Search
+                  className="text-white hover:text-white mr-2"
+                  size={18}
+                />
                 <input
                   type="text"
                   placeholder="Tìm tên, năm, số hiệu..."
@@ -1670,7 +1673,7 @@ export const PartyProfileAdditionModule = ({
                     <tr>
                       <td
                         colSpan={5}
-                        className="px-8 py-12 text-center text-gray-500 font-bold text-sm"
+                        className="px-8 py-12 text-center text-white font-bold text-sm"
                       >
                         Chưa có phiếu bổ sung hồ sơ nào được lập.
                       </td>
@@ -1693,14 +1696,14 @@ export const PartyProfileAdditionModule = ({
                               {soldier?.rank || "---"}
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-xs font-bold text-gray-300">
+                          <td className="px-6 py-4 text-xs font-bold text-white">
                             <div>
                               TĐV:{" "}
                               {item.so_tdv ||
                                 soldier?.party_card_number ||
                                 "---"}
                             </div>
-                            <div className="text-[10px] text-gray-500 mt-0.5">
+                            <div className="text-[10px] text-white mt-0.5">
                               SQ/CB:{" "}
                               {item.so_hieu_sq || soldier?.service_id || "---"}
                             </div>
@@ -1708,7 +1711,7 @@ export const PartyProfileAdditionModule = ({
                           <td className="px-6 py-4 text-xs font-bold text-center text-yellow-400">
                             {item.year}
                           </td>
-                          <td className="px-6 py-4 text-xs font-bold text-gray-300">
+                          <td className="px-6 py-4 text-xs font-bold text-white">
                             {soldier?.unit || "---"}
                           </td>
                           <td className="px-6 py-4 text-right">
@@ -1753,7 +1756,7 @@ export const PartyProfileAdditionModule = ({
           <div className="flex items-center justify-between bg-white/10 backdrop-blur-md p-4 rounded-[2rem] border border-white/20 shadow-md">
             <button
               onClick={() => setView("list")}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase text-gray-300 hover:text-white bg-white/5 border border-white/10 hover:border-white/20 transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase text-white hover:text-white bg-white/5 border border-white/10 hover:border-white/20 transition-all"
             >
               <ArrowLeft size={16} /> Quay Lại
             </button>
@@ -1770,7 +1773,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Chọn Đảng viên/Quân nhân *
                   </label>
                   <select
@@ -1790,7 +1793,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Năm bổ sung hồ sơ
                   </label>
                   <input
@@ -1803,7 +1806,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Số LL (Lý lịch)
                   </label>
                   <input
@@ -1816,7 +1819,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Số TĐV (Thẻ đảng viên)
                   </label>
                   <input
@@ -1829,7 +1832,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Số hiệu SQ/CB
                   </label>
                   <input
@@ -1842,7 +1845,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Tên gọi khác
                   </label>
                   <input
@@ -1855,7 +1858,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div className="md:col-span-3">
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Họ tên & Cấp bậc, Chức vụ mặc định
                   </label>
                   <input
@@ -1865,7 +1868,7 @@ export const PartyProfileAdditionModule = ({
                         ? `${activeSoldier.fullname_birth.toUpperCase()} - ${activeSoldier.rank || ""}, ${activeSoldier.position || ""}`
                         : "Chưa chọn quân nhân"
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-gray-400 text-xs font-bold outline-none cursor-not-allowed"
+                    className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white hover:text-white text-xs font-bold outline-none cursor-not-allowed"
                     disabled
                   />
                 </div>
@@ -1877,13 +1880,13 @@ export const PartyProfileAdditionModule = ({
               <h4 className="text-yellow-400 font-black uppercase tracking-widest text-xs mb-6 pb-2 border-b border-white/10">
                 II. THAY ĐỔI CỦA BẢN THÂN TRONG NĂM
               </h4>
-              <p className="text-[10px] text-gray-500 font-bold mb-4 -mt-2">
+              <p className="text-[10px] text-white font-bold mb-4 -mt-2">
                 * Nếu không có thay đổi gì, hãy để trống. Hệ thống sẽ tự động
                 điền chữ "K".
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Nơi ở
                   </label>
                   <input
@@ -1896,7 +1899,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Nghề nghiệp, đơn vị công tác
                   </label>
                   <input
@@ -1915,7 +1918,7 @@ export const PartyProfileAdditionModule = ({
                 </h5>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-[10px] text-gray-400 font-bold mb-2">
+                    <label className="block text-[10px] text-white hover:text-white font-bold mb-2">
                       Về Đảng
                     </label>
                     <input
@@ -1927,7 +1930,7 @@ export const PartyProfileAdditionModule = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-gray-400 font-bold mb-2">
+                    <label className="block text-[10px] text-white hover:text-white font-bold mb-2">
                       Chính quyền
                     </label>
                     <input
@@ -1941,7 +1944,7 @@ export const PartyProfileAdditionModule = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-gray-400 font-bold mb-2">
+                    <label className="block text-[10px] text-white hover:text-white font-bold mb-2">
                       Đoàn thể
                     </label>
                     <input
@@ -1953,7 +1956,7 @@ export const PartyProfileAdditionModule = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-gray-400 font-bold mb-2">
+                    <label className="block text-[10px] text-white hover:text-white font-bold mb-2">
                       Doanh nghiệp, đơn vị sự nghiệp
                     </label>
                     <input
@@ -1977,7 +1980,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Giáo dục phổ thông (lớp mấy)
                   </label>
                   <input
@@ -1990,7 +1993,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Chuyên môn nghiệp vụ
                   </label>
                   <input
@@ -2003,7 +2006,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Học vị (Tiến sĩ, Thạc sĩ)
                   </label>
                   <input
@@ -2016,7 +2019,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Học hàm (Giáo sư, Phó GS)
                   </label>
                   <input
@@ -2029,7 +2032,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Lý luận chính trị
                   </label>
                   <input
@@ -2042,7 +2045,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Ngoại ngữ
                   </label>
                   <input
@@ -2063,7 +2066,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Tình trạng sức khỏe, bệnh tật, thương tật
                   </label>
                   <input
@@ -2076,7 +2079,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Liên quan đến yếu tố nước ngoài
                   </label>
                   <input
@@ -2089,7 +2092,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Hình thức khen thưởng mới trong năm
                   </label>
                   <input
@@ -2102,7 +2105,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Bị kỷ luật trong năm
                   </label>
                   <input
@@ -2123,7 +2126,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Cha đẻ
                   </label>
                   <input
@@ -2136,7 +2139,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Mẹ đẻ
                   </label>
                   <input
@@ -2149,7 +2152,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Cha (Vợ hoặc chồng)
                   </label>
                   <input
@@ -2162,7 +2165,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Mẹ (Vợ hoặc chồng)
                   </label>
                   <input
@@ -2175,7 +2178,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Vợ hoặc Chồng
                   </label>
                   <input
@@ -2188,7 +2191,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Con cái
                   </label>
                   <input
@@ -2209,7 +2212,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Tổng thu nhập hộ gia đình (đồng/năm)
                   </label>
                   <input
@@ -2222,7 +2225,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Bình quân đầu người (đồng/năm)
                   </label>
                   <input
@@ -2235,7 +2238,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Nhà ở mới xây/mua
                   </label>
                   <input
@@ -2248,7 +2251,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Đất ở
                   </label>
                   <input
@@ -2261,7 +2264,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Hoạt động kinh tế mới
                   </label>
                   <input
@@ -2274,7 +2277,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Tên tài sản mới có giá trị (&gt;50tr)
                   </label>
                   <input
@@ -2287,7 +2290,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Giá trị tài sản mới (đồng)
                   </label>
                   <input
@@ -2308,7 +2311,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Được miễn/đình chỉ sinh hoạt Đảng ngày
                   </label>
                   <input
@@ -2321,7 +2324,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Xếp loại chất lượng Cán bộ năm
                   </label>
                   <select
@@ -2346,7 +2349,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Xếp loại chất lượng Đảng viên năm
                   </label>
                   <select
@@ -2371,7 +2374,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div className="md:col-span-3">
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Nguyện vọng của bản thân
                   </label>
                   <textarea
@@ -2392,7 +2395,7 @@ export const PartyProfileAdditionModule = ({
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Địa điểm ký
                   </label>
                   <input
@@ -2404,7 +2407,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Ngày ký (dd/mm/yyyy)
                   </label>
                   <input
@@ -2417,7 +2420,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Họ tên người khai
                   </label>
                   <input
@@ -2430,7 +2433,7 @@ export const PartyProfileAdditionModule = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[10px] font-bold text-white hover:text-white uppercase tracking-wider mb-2">
                     Họ tên Bí thư cấp ủy
                   </label>
                   <input
@@ -2449,7 +2452,7 @@ export const PartyProfileAdditionModule = ({
               <button
                 type="button"
                 onClick={() => setView("list")}
-                className="px-6 py-3 rounded-xl border border-white/20 text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 font-bold text-xs uppercase tracking-wider transition-all"
+                className="px-6 py-3 rounded-xl border border-white/20 text-white hover:text-white bg-white/5 hover:bg-white/10 font-bold text-xs uppercase tracking-wider transition-all"
               >
                 Hủy Bỏ
               </button>

@@ -467,19 +467,19 @@ export const PartyMemberModule = ({
         <div className="flex flex-wrap bg-white/5 p-1 rounded-xl shrink-0 border border-white/10 gap-1">
           <button
             onClick={() => setActiveTab("list")}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-300 hover:text-white"}`}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "list" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <Users size={16} /> Danh sách
           </button>
           <button
             onClick={() => setActiveTab("stats")}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-300 hover:text-white"}`}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "stats" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <PieChart size={16} /> Thống kê chi tiết
           </button>
           <button
             onClick={() => setActiveTab("addition")}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "addition" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-gray-300 hover:text-white"}`}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase transition-all ${activeTab === "addition" ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]" : "text-white hover:text-white"}`}
           >
             <FileText size={16} /> Bổ sung hồ sơ ĐV
           </button>
@@ -489,11 +489,14 @@ export const PartyMemberModule = ({
           <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
             <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
               <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[140px]">
-                <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+                <Search
+                  className="text-white hover:text-white mr-2 shrink-0"
+                  size={18}
+                />
                 <input
                   type="text"
                   placeholder="Tìm tên, số hiệu..."
-                  className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-gray-500 min-w-0"
+                  className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/30 min-w-0"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -616,17 +619,17 @@ export const PartyMemberModule = ({
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="text-xs font-bold text-gray-300">
+                      <div className="text-xs font-bold text-white">
                         {s.unit || "---"}
                       </div>
                       {/* --- MỚI: HIỂN THỊ TÊN CHI BỘ TRONG BẢNG --- */}
                       {s.party_activity_place && (
-                        <div className="text-[10px] text-gray-500 font-bold mt-0.5 uppercase tracking-wider">
+                        <div className="text-[10px] text-white font-bold mt-0.5 uppercase tracking-wider">
                           {s.party_activity_place}
                         </div>
                       )}
                     </td>
-                    <td className="px-6 py-4 text-xs font-bold text-center text-gray-300">
+                    <td className="px-6 py-4 text-xs font-bold text-center text-white">
                       {s.party_date}
                     </td>
                     <td className="px-6 py-4 text-center">
@@ -636,7 +639,7 @@ export const PartyMemberModule = ({
                             ? "bg-green-500/20 text-green-400 border-green-500/30"
                             : s.party_transfer_status === "Chuyển đi"
                               ? "bg-red-500/20 text-red-400 border-red-500/30"
-                              : "bg-gray-500/20 text-gray-300 border-gray-500/30"
+                              : "bg-gray-500/20 text-white border-gray-500/30"
                         }`}
                       >
                         {s.party_transfer_status || "Nội bộ"}
@@ -681,7 +684,7 @@ export const PartyMemberModule = ({
                             </button>
                             <button
                               onClick={() => handleTransfer(s.id, "Nội bộ")}
-                              className="p-2 text-gray-300 bg-gray-400/10 border border-gray-400/20 rounded-lg hover:bg-gray-400/30 transition"
+                              className="p-2 text-white bg-gray-400/10 border border-gray-400/20 rounded-lg hover:bg-gray-400/30 transition"
                               title="Khôi phục Nội bộ"
                             >
                               <ArrowRightLeft size={16} />
@@ -739,7 +742,7 @@ export const PartyMemberModule = ({
                 <StatBox label="Bị kỷ luật" value={stats.kyLuatDang} />
               </div>
               <div className="mt-6 pt-6 border-t border-white/10 flex justify-between items-center bg-white/5 px-6 pb-6 rounded-2xl">
-                <span className="text-gray-300 font-bold uppercase tracking-widest text-xs mt-6">
+                <span className="text-white font-bold uppercase tracking-widest text-xs mt-6">
                   Tỷ lệ lãnh đạo{" "}
                   {filterPartyCell !== "ALL" ? "Chi bộ" : "đơn vị"}:
                 </span>
@@ -761,7 +764,7 @@ export const PartyMemberModule = ({
                     key={label}
                     className="bg-white/5 border border-white/10 p-3 rounded-xl text-center"
                   >
-                    <p className="text-[10px] text-gray-400 font-bold mb-1">
+                    <p className="text-[10px] text-white hover:text-white font-bold mb-1">
                       {label}
                     </p>
                     <p className="text-lg text-white font-black">{val}</p>
@@ -810,13 +813,13 @@ export const PartyMemberModule = ({
                     Trong Tháng Này
                   </p>
                   <div className="flex justify-between items-center mb-2 border-b border-white/10 pb-2">
-                    <span className="text-xs text-gray-300">Chuyển đến:</span>
+                    <span className="text-xs text-white">Chuyển đến:</span>
                     <span className="font-black text-green-400">
                       {stats.transferInMonth}
                     </span>
                   </div>
                   <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                    <span className="text-xs text-gray-300">Chuyển đi:</span>
+                    <span className="text-xs text-white">Chuyển đi:</span>
                     <span className="font-black text-red-400">
                       {stats.transferOutMonth}
                     </span>
@@ -827,13 +830,13 @@ export const PartyMemberModule = ({
                     Trong Năm Nay
                   </p>
                   <div className="flex justify-between items-center mb-2 border-b border-white/10 pb-2">
-                    <span className="text-xs text-gray-300">Chuyển đến:</span>
+                    <span className="text-xs text-white">Chuyển đến:</span>
                     <span className="font-black text-green-400">
                       {stats.transferInYear}
                     </span>
                   </div>
                   <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                    <span className="text-xs text-gray-300">Chuyển đi:</span>
+                    <span className="text-xs text-white">Chuyển đi:</span>
                     <span className="font-black text-red-400">
                       {stats.transferOutYear}
                     </span>
@@ -856,7 +859,7 @@ export const PartyMemberModule = ({
                       key={k}
                       className="flex justify-between border-b border-white/10 py-2"
                     >
-                      <span className="text-xs text-gray-300">{k}</span>
+                      <span className="text-xs text-white">{k}</span>
                       <span className="font-bold text-white">{v}</span>
                     </div>
                   ))}
@@ -870,7 +873,7 @@ export const PartyMemberModule = ({
                       key={k}
                       className="flex justify-between border-b border-white/10 py-2"
                     >
-                      <span className="text-xs text-gray-300">{k}</span>
+                      <span className="text-xs text-white">{k}</span>
                       <span className="font-bold text-white">{v}</span>
                     </div>
                   ))}
@@ -884,7 +887,7 @@ export const PartyMemberModule = ({
                       key={k}
                       className="flex justify-between border-b border-white/10 py-2"
                     >
-                      <span className="text-xs text-gray-300">{k}</span>
+                      <span className="text-xs text-white">{k}</span>
                       <span className="font-bold text-white">{v}</span>
                     </div>
                   ))}
@@ -918,7 +921,7 @@ const StatBox = ({ label, value, highlight, small }: any) => (
     className={`p-4 rounded-2xl border ${highlight ? "bg-yellow-400/20 border-yellow-400/50 shadow-inner" : "bg-white/5 border-white/10"} flex flex-col justify-center`}
   >
     <p
-      className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${highlight ? "text-yellow-400" : "text-gray-400"}`}
+      className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${highlight ? "text-yellow-400" : "text-white hover:text-white"}`}
     >
       {label}
     </p>

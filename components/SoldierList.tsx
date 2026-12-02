@@ -532,7 +532,7 @@ export const SoldierList = ({ soldiers, setSoldiers, canEdit = true }: any) => {
                     )}
 
                     <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => setDetailSoldier(soldier)}
                           className="p-2 text-blue-400 bg-blue-400/10 border border-blue-400/20 rounded-lg hover:bg-blue-400/30 transition"

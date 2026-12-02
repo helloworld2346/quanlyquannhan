@@ -132,7 +132,7 @@ export const DisciplineStatisticsModule = ({
             <h2 className="text-xl font-black text-red-400 uppercase drop-shadow-md">
               THỐNG KÊ KỶ LUẬT
             </h2>
-            <p className="text-xs font-bold text-gray-300 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-white uppercase tracking-widest mt-0.5">
               Tổng hợp xử lý kỷ luật toàn quân nhân
             </p>
           </div>
@@ -141,7 +141,10 @@ export const DisciplineStatisticsModule = ({
         <div className="flex flex-col md:flex-row flex-wrap gap-3 w-full xl:w-auto flex-1 justify-end items-center">
           <div className="flex flex-wrap flex-1 gap-2 w-full md:w-auto">
             <div className="flex-1 min-w-[200px] flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-3 shadow-inner focus-within:border-yellow-400/50 transition-colors">
-              <Search className="text-gray-400 mr-2 shrink-0" size={18} />
+              <Search
+                className="text-white hover:text-white mr-2 shrink-0"
+                size={18}
+              />
               <input
                 type="text"
                 placeholder="Tìm tên quân nhân, hành vi vi phạm..."
@@ -211,14 +214,14 @@ export const DisciplineStatisticsModule = ({
                 filteredDisciplines.map((d: any, idx: number) => (
                   <tr
                     key={d.id + "-" + idx}
-                    className="hover:bg-white/5 transition-colors text-xs font-bold text-gray-300"
+                    className="hover:bg-white/5 transition-colors text-xs font-bold text-white"
                   >
-                    <td className="px-6 py-4 text-center text-gray-500 font-black">
+                    <td className="px-6 py-4 text-center text-white font-black">
                       {idx + 1}
                     </td>
                     <td className="px-6 py-4 text-white uppercase font-black text-sm">
                       {d.fullname}
-                      <div className="text-[10px] text-gray-500 font-bold mt-0.5 normal-case">
+                      <div className="text-[10px] text-white font-bold mt-0.5 normal-case">
                         Số hiệu: {d.service_id}
                       </div>
                     </td>
@@ -236,13 +239,13 @@ export const DisciplineStatisticsModule = ({
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-white">{d.type_cq}</div>
-                      <div className="text-[10px] text-gray-500">
+                      <div className="text-[10px] text-white">
                         Cấp: {d.level_cq}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-white">{d.type_party}</div>
-                      <div className="text-[10px] text-gray-500">
+                      <div className="text-[10px] text-white">
                         Cấp: {d.level_party}
                       </div>
                     </td>
@@ -251,7 +254,7 @@ export const DisciplineStatisticsModule = ({
                         "{d.violation_content}"
                       </div>
                       {d.note && (
-                        <div className="text-[10px] text-gray-500 italic mt-1">
+                        <div className="text-[10px] text-white italic mt-1">
                           Ghi chú: {d.note}
                         </div>
                       )}
@@ -281,7 +284,7 @@ export const DisciplineStatisticsModule = ({
                           <span>Xem</span>
                         </button>
                       ) : (
-                        <span className="text-gray-600 text-[11px] italic">
+                        <span className="text-white text-[11px] italic">
                           Không có
                         </span>
                       )}
@@ -292,7 +295,7 @@ export const DisciplineStatisticsModule = ({
                 <tr>
                   <td
                     colSpan={9}
-                    className="px-8 py-10 text-center text-gray-500 italic text-sm"
+                    className="px-8 py-10 text-center text-white italic text-sm"
                   >
                     Không tìm thấy thông tin kỷ luật nào.
                   </td>
@@ -337,7 +340,7 @@ export const DisciplineStatisticsModule = ({
                 <button
                   type="button"
                   onClick={() => setPreviewAttachment(null)}
-                  className="p-2 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all"
+                  className="p-2 bg-white/5 hover:bg-red-500/20 text-white hover:text-red-400 rounded-lg transition-all"
                 >
                   <X size={18} />
                 </button>
