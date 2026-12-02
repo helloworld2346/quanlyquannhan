@@ -458,7 +458,7 @@ export const SoldierModal = ({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden pl-80 transition-all">
-      <div className="bg-zinc-950/50 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
+      <div className="bg-white/5 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
         <div className="px-8 py-5 bg-gradient-to-r from-yellow-400/15 via-white/5 to-transparent text-yellow-400 flex items-center justify-between border-b border-white/10 shrink-0">
           <h3 className="text-lg font-black uppercase tracking-widest drop-shadow-md flex items-center gap-3">
             <span className="w-1.5 h-6 bg-yellow-400 rounded-full"></span>
@@ -527,7 +527,7 @@ export const SoldierModal = ({
                 title="I. THÔNG TIN CÁ NHÂN – QUÂN SỰ"
                 icon={<User size={18} />}
               >
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                   {/* Hàng 1 */}
                   <InputBox
                     label="Số CCCD *"
@@ -592,7 +592,7 @@ export const SoldierModal = ({
                     required
                   />
                   <div className="space-y-1.5">
-                    <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1">
+                    <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1 min-h-[1.75rem] flex items-end">
                       Giới tính *
                     </label>
                     <select
@@ -629,7 +629,7 @@ export const SoldierModal = ({
                     required
                   />
                   <div className="space-y-1.5">
-                    <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1">
+                    <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1 min-h-[1.75rem] flex items-end">
                       Diện quản lý *
                     </label>
                     <select
@@ -656,24 +656,19 @@ export const SoldierModal = ({
                       </option>
                     </select>
                   </div>
-                  <div className="flex items-center pt-6 pl-1">
-                    <label className="flex items-center gap-2 cursor-pointer group">
-                      <div
-                        className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${hasServiceId ? "bg-yellow-400 border-yellow-400" : "bg-white/10 border-white/20 group-hover:border-yellow-400/50"}`}
-                      >
-                        {hasServiceId && (
-                          <span className="text-black font-black text-[10px]">
-                            ✓
-                          </span>
-                        )}
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={hasServiceId}
-                        onChange={(e) => {
-                          const checked = e.target.checked;
-                          setHasServiceId(checked);
-                          if (!checked) {
+                  {/* Số CM quân nhân — toggle + input trong cùng 1 ô */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between ml-1">
+                      <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest">
+                        Số CM SQ/QNCN/HSQBS {hasServiceId && "*"}
+                      </label>
+                      {/* Toggle switch */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = !hasServiceId;
+                          setHasServiceId(next);
+                          if (!next) {
                             setFormData((prev: any) => ({
                               ...prev,
                               service_id: "",
@@ -681,27 +676,42 @@ export const SoldierModal = ({
                             }));
                           }
                         }}
-                        className="hidden"
-                      />
-                      <span className="text-[10px] font-black text-white hover:text-white group-hover:text-yellow-400 uppercase tracking-widest transition-colors leading-tight">
-                        Đã có số CM SQ/QNCN/CNVCQP/HSQBS
-                      </span>
-                    </label>
+                        title="Đã có số CM SQ/QNCN/CNVCQP/HSQBS"
+                        className={`relative w-8 h-4.5 h-[18px] rounded-full transition-all shrink-0 ${
+                          hasServiceId
+                            ? "bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.4)]"
+                            : "bg-white/15 hover:bg-white/25"
+                        }`}
+                      >
+                        <span
+                          className={`absolute top-[2px] w-[14px] h-[14px] rounded-full transition-all ${
+                            hasServiceId
+                              ? "left-[16px] bg-zinc-900"
+                              : "left-[2px] bg-white/70"
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={formData.service_id}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          service_id: e.target.value,
+                          id_card_num: e.target.value,
+                        })
+                      }
+                      required={hasServiceId}
+                      disabled={!hasServiceId}
+                      placeholder={hasServiceId ? "Nhập số CM..." : "Chưa có"}
+                      className={`w-full border rounded-2xl px-5 py-4 text-sm font-bold outline-none shadow-inner transition-all ${
+                        hasServiceId
+                          ? "border-yellow-400/50 bg-zinc-800/90 text-white focus:border-yellow-400"
+                          : "border-white/10 bg-white/5 text-white/40 cursor-not-allowed"
+                      }`}
+                    />
                   </div>
-                  <InputBox
-                    label="Số CM SQ/QNCN/CNVCQP/HSQBS *"
-                    value={formData.service_id}
-                    onChange={(v: any) =>
-                      setFormData({
-                        ...formData,
-                        service_id: v,
-                        id_card_num: v,
-                      })
-                    }
-                    required={hasServiceId}
-                    placeholder={hasServiceId ? "Nhập số CM..." : "Chưa có"}
-                    disabled={!hasServiceId}
-                  />
 
                   {/* Hàng 4 */}
                   <div className="space-y-1.5">
