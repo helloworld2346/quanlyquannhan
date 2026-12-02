@@ -24,8 +24,6 @@ import { initialUnits } from "../src/data/units";
 import type { Unit, UnitFormData } from "../src/type/units";
 import { unitService } from "../src/service/unitService";
 
-const STORAGE_KEY = "military_units";
-
 type UnitImportRecord = Pick<Unit, "id" | "code" | "name" | "parentId"> &
   Partial<Pick<Unit, "description" | "isActive">>;
 
@@ -44,8 +42,7 @@ const isUnitImportRecord = (value: unknown): value is UnitImportRecord => {
     unit.name.trim() !== "" &&
     "parentId" in unit &&
     (unit.parentId === null || typeof unit.parentId === "string") &&
-    (unit.description === undefined ||
-      typeof unit.description === "string") &&
+    (unit.description === undefined || typeof unit.description === "string") &&
     (unit.isActive === undefined || typeof unit.isActive === "boolean")
   );
 };
@@ -54,7 +51,11 @@ interface UnitManagementProps {
   onUnitsChanged?: () => void | Promise<void>;
 }
 
-const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
+const UnitManagement = ({
+  onUnitsChanged,
+}: {
+  onUnitsChanged?: () => void;
+}) => {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -244,6 +245,7 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       setUnits(nextUnits);
       setSelectedId(editingUnit?.id || null);
       setModalOpen(false);
+      onUnitsChanged?.();
       if (!editingUnit && form.parentId) {
         setExpanded((prev) =>
           prev.includes(form.parentId!) ? prev : [...prev, form.parentId!],
@@ -280,6 +282,7 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị!");
       setUnits(nextUnits);
       setExpanded((prev) => prev.filter((id) => !idsToDelete.has(id)));
+      onUnitsChanged?.();
       if (selectedId && idsToDelete.has(selectedId)) setSelectedId(null);
       await onUnitsChanged?.();
     } catch (error) {
@@ -301,6 +304,7 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       setUnits(nextUnits);
       setExpanded([]);
       setSelectedId(null);
+      onUnitsChanged?.();
       await onUnitsChanged?.();
     } catch (error) {
       console.error(error);
@@ -327,16 +331,16 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
           );
         }
 
-        const importedUnits: Unit[] = (
-          parsed as UnitImportRecord[]
-        ).map((unit) => ({
-          id: unit.id.trim(),
-          code: unit.code.trim(),
-          name: unit.name.trim(),
-          parentId: unit.parentId?.trim() || null,
-          description: unit.description || "",
-          isActive: unit.isActive ?? true,
-        }));
+        const importedUnits: Unit[] = (parsed as UnitImportRecord[]).map(
+          (unit) => ({
+            id: unit.id.trim(),
+            code: unit.code.trim(),
+            name: unit.name.trim(),
+            parentId: unit.parentId?.trim() || null,
+            description: unit.description || "",
+            isActive: unit.isActive ?? true,
+          }),
+        );
 
         const ids = new Set(importedUnits.map((unit) => unit.id));
         if (ids.size !== importedUnits.length) {
@@ -367,7 +371,9 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
           let parentId = unit.parentId;
           while (parentId) {
             if (visited.has(parentId)) {
-              throw new Error(`Phát hiện vòng lặp trong cây tại "${unit.name}"`);
+              throw new Error(
+                `Phát hiện vòng lặp trong cây tại "${unit.name}"`,
+              );
             }
             visited.add(parentId);
             parentId = parentById.get(parentId) ?? null;
@@ -391,10 +397,7 @@ const UnitManagement: React.FC<UnitManagementProps> = ({ onUnitsChanged }) => {
       }
     };
     reader.onerror = () => {
-      console.error(
-        "[UnitManagement] Không thể đọc file JSON:",
-        reader.error,
-      );
+      console.error("[UnitManagement] Không thể đọc file JSON:", reader.error);
       alert("Import thất bại: Không thể đọc file!");
       input.value = "";
     };
