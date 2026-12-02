@@ -457,23 +457,24 @@ export const SoldierModal = ({
   const currentCnqsSuggestions: string[] = SUGGESTIONS_CHUYEN_NGANH;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-hidden pl-80 transition-all">
-      <div className="bg-black/60 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
-        <div className="p-6 bg-white/10 text-yellow-400 flex items-center justify-between border-b border-white/10 shrink-0">
-          <h3 className="text-xl font-black uppercase tracking-widest drop-shadow-md">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden pl-80 transition-all">
+      <div className="bg-zinc-950/50 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
+        <div className="px-8 py-5 bg-gradient-to-r from-yellow-400/15 via-white/5 to-transparent text-yellow-400 flex items-center justify-between border-b border-white/10 shrink-0">
+          <h3 className="text-lg font-black uppercase tracking-widest drop-shadow-md flex items-center gap-3">
+            <span className="w-1.5 h-6 bg-yellow-400 rounded-full"></span>
             {soldier ? "CẬP NHẬT HỒ SƠ" : "THÊM HỒ SƠ QUÂN NHÂN MỚI"}
           </h3>
           <button
             onClick={onClose}
-            className="p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition border border-white/20"
+            className="p-2 bg-white/10 hover:bg-red-500/30 hover:border-red-400/50 text-white rounded-full transition border border-white/20"
           >
-            <X />
+            <X size={18} />
           </button>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="flex-1 overflow-y-auto p-10 bg-transparent custom-scrollbar"
+          className="flex-1 overflow-y-auto px-8 py-6 bg-transparent custom-scrollbar"
         >
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 pb-24">
             <div className="space-y-6">
@@ -1685,23 +1686,25 @@ export const SoldierModal = ({
               </FormSection>
             </div>
           </div>
-
-          <div className="fixed bottom-0 left-0 right-0 p-8 bg-black/60 backdrop-blur-xl border-t border-white/10 flex justify-end gap-4 shadow-[0_-8px_32px_0_rgba(0,0,0,0.4)] pl-80 z-50">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-10 py-4 border border-white/20 text-white rounded-2xl font-black uppercase text-xs hover:bg-white/10 hover:text-white hover:border-white/40 transition-all tracking-widest backdrop-blur-sm"
-            >
-              Hủy bỏ
-            </button>
-            <button
-              type="submit"
-              className="px-16 py-4 bg-red-600/80 hover:bg-red-500 text-white border border-red-500/50 rounded-[1.5rem] font-black uppercase text-xs shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all flex items-center gap-3 tracking-widest backdrop-blur-md active:scale-95"
-            >
-              <Save size={18} /> LƯU HỒ SƠ QUÂN NHÂN
-            </button>
-          </div>
         </form>
+
+        {/* Đặt sau </form>, trước thẻ đóng div modal */}
+        <div className="px-8 py-4 border-t border-white/10 bg-white/5 backdrop-blur-md flex justify-end gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-6 py-3 border border-white/20 text-white/80 hover:bg-white/10 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+          >
+            Hủy bỏ
+          </button>
+          <button
+            type="submit"
+            form="soldier-form"
+            className="px-8 py-3 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all active:scale-95 flex items-center gap-2"
+          >
+            <Save size={16} /> Lưu hồ sơ quân nhân
+          </button>
+        </div>
 
         {/* --- CÁC SUB-MODAL THÊM MỚI QUÁ TRÌNH (Đặt ngoài form chính để tránh lỗi form lồng nhau) --- */}
         {showAddReward && (
