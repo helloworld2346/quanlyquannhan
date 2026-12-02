@@ -216,7 +216,7 @@ export const DailyCheckModule = ({
           placeholder="Tìm tên..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="flex-1 px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white outline-none font-bold text-sm focus:border-yellow-400/50 transition-colors shadow-inner placeholder-gray-500"
+          className="flex-1 px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white outline-none font-bold text-sm focus:border-yellow-400/50 transition-colors shadow-inner "
         />
         <select
           value={filterUnit}

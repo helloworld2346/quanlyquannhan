@@ -148,7 +148,7 @@ export const DisciplineStatisticsModule = ({
               <input
                 type="text"
                 placeholder="Tìm tên quân nhân, hành vi vi phạm..."
-                className="flex-1 bg-transparent outline-none text-sm font-bold text-white placeholder-gray-500 min-w-0"
+                className="flex-1 bg-transparent outline-none text-sm font-bold text-white min-w-0"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />

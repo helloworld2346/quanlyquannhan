@@ -134,7 +134,7 @@ export const WorkProcessStatisticsModule = ({
               <input
                 type="text"
                 placeholder="Tìm tên quân nhân, đơn vị công tác, chức vụ..."
-                className="flex-1 bg-transparent outline-none text-sm font-bold text-white placeholder-gray-500 min-w-[100px]"
+                className="flex-1 bg-transparent outline-none text-sm font-bold text-white  min-w-[100px]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />

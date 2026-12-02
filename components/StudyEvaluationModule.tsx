@@ -706,7 +706,7 @@ export const StudyEvaluationModule = ({
               placeholder="Tìm kiếm..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-transparent text-white text-xs font-bold outline-none placeholder-gray-500"
+              className="w-full bg-transparent text-white text-xs font-bold outline-none "
             />
           </div>
           <select
