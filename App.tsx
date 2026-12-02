@@ -31,7 +31,7 @@ import { WorkProcessStatisticsModule } from "./components/WorkProcessStatisticsM
 import { PartyStatisticsModule } from "./components/PartyStatisticsModule";
 
 import { get, set } from "idb-keyval";
-import UnitManagement from "./components/UnitManagement.tsx";
+import UnitManagement from "./components/UnitManagement";
 import { unitService } from "./src/service/unitService";
 import type { Unit } from "./src/type/units";
 

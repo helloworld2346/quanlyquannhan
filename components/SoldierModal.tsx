@@ -35,6 +35,7 @@ export const SoldierModal = ({
   onClose,
   onSave,
   availableUnits = [],
+  unitTree = [],
 }: any) => {
   const lastSavedUnit = localStorage.getItem("last_saved_unit") || "";
 
@@ -193,32 +194,53 @@ export const SoldierModal = ({
   } | null>(null);
 
   const flatUnits = useMemo(() => {
-    // Trường hợp availableUnits là string[] (chưa nâng cấp) — hiển thị phẳng
+    // Trường hợp availableUnits là string[] (tên đơn vị) — hiển thị phẳng
     if (!availableUnits.length || typeof availableUnits[0] === "string") {
-      return (availableUnits as string[]).map((name) => ({
+      return (availableUnits as string[]).map((name, i) => ({
+        id: `flat-${i}`,
         name,
         depth: 0,
         hasChildren: false,
       }));
     }
-    // Trường hợp Unit[] — flatten theo cây cha-con
-    const units = availableUnits as any[];
-    const result: { name: string; depth: number; hasChildren: boolean }[] = [];
+
+    // Trường hợp Unit[] — flatten theo cây cha → con
+    const units = (availableUnits as any[]).filter(
+      (u) => u && u.isActive !== false,
+    );
+    const byParent = new Map<string | null, any[]>();
+    units.forEach((u) => {
+      const key = u.parentId ?? null;
+      if (!byParent.has(key)) byParent.set(key, []);
+      byParent.get(key)!.push(u);
+    });
+
+    const result: {
+      id: string;
+      name: string;
+      depth: number;
+      hasChildren: boolean;
+    }[] = [];
+    const visited = new Set<string>(); // chống vòng lặp parentId
+
     const walk = (parentId: string | null, depth: number) => {
-      units
-        .filter(
-          (u) => (u.parentId ?? null) === parentId && u.isActive !== false,
-        )
-        .forEach((u) => {
-          result.push({
-            name: u.name,
-            depth,
-            hasChildren: units.some((c) => c.parentId === u.id),
-          });
-          walk(u.id, depth + 1);
-        });
+      (byParent.get(parentId) || []).forEach((u) => {
+        if (visited.has(u.id)) return; // bỏ qua nếu đã duyệt (cycle)
+        visited.add(u.id);
+        const hasChildren = (byParent.get(u.id) || []).length > 0;
+        result.push({ id: u.id, name: u.name, depth, hasChildren });
+        walk(u.id, depth + 1);
+      });
     };
     walk(null, 0);
+
+    // Đơn vị mồ côi (parentId trỏ tới id không tồn tại / nằm trong cycle) — đẩy xuống cuối
+    units.forEach((u) => {
+      if (!visited.has(u.id)) {
+        result.push({ id: u.id, name: u.name, depth: 0, hasChildren: false });
+      }
+    });
+
     return result;
   }, [availableUnits]);
 
