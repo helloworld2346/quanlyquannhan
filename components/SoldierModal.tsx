@@ -667,6 +667,7 @@ export const SoldierModal = ({
                       onChange={(name) =>
                         setFormData({ ...formData, unit: name })
                       }
+                      variant="form"
                     />
                   </div>
                   <ManualDateInput

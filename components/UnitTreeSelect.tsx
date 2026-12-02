@@ -16,6 +16,7 @@ export const UnitTreeSelect = ({
   allLabel = "Tất cả",
   placeholder = "-- Chọn đơn vị --",
   className = "",
+  variant = "filter", // "filter" (toolbar) | "form" (modal)
 }: {
   units: FlatUnit[];
   value: string;
@@ -24,6 +25,7 @@ export const UnitTreeSelect = ({
   allLabel?: string;
   placeholder?: string;
   className?: string;
+  variant?: "filter" | "form";
 }) => {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -62,16 +64,30 @@ export const UnitTreeSelect = ({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold outline-none cursor-pointer shadow-inner transition-all ${
-          open
-            ? "border-yellow-400 bg-black/60 text-yellow-400"
-            : "border-white/20 bg-black/60 text-yellow-400 hover:border-white/40"
-        }`}
+        className={
+          variant === "form"
+            ? `w-full min-w-0 bg-zinc-800/90 border rounded-2xl px-5 py-4 text-sm font-extrabold flex justify-between items-center gap-3 outline-none shadow-inner transition-all ${
+                open ? "border-yellow-400" : "border-white/30"
+              }`
+            : `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold outline-none cursor-pointer shadow-inner transition-all ${
+                open
+                  ? "border-yellow-400 bg-black/60 text-yellow-400"
+                  : "border-white/20 bg-black/60 text-yellow-400 hover:border-white/40"
+              }`
+        }
       >
-        <span className="truncate">{display}</span>
+        <span
+          className={`min-w-0 flex-1 truncate text-left ${
+            variant === "form" ? (value ? "text-white" : "text-white/40") : ""
+          }`}
+        >
+          {display}
+        </span>
         <ChevronDown
-          size={14}
-          className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          size={variant === "form" ? 18 : 14}
+          className={`shrink-0 transition-transform ${
+            open ? "rotate-180" : ""
+          } ${variant === "form" ? "text-white/50" : ""}`}
         />
       </button>
 
