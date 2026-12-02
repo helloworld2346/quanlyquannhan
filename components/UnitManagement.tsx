@@ -51,11 +51,7 @@ interface UnitManagementProps {
   onUnitsChanged?: () => void | Promise<void>;
 }
 
-const UnitManagement = ({
-  onUnitsChanged,
-}: {
-  onUnitsChanged?: () => void;
-}) => {
+const UnitManagement = ({ onUnitsChanged }: UnitManagementProps) => {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -245,7 +241,6 @@ const UnitManagement = ({
       setUnits(nextUnits);
       setSelectedId(editingUnit?.id || null);
       setModalOpen(false);
-      onUnitsChanged?.();
       if (!editingUnit && form.parentId) {
         setExpanded((prev) =>
           prev.includes(form.parentId!) ? prev : [...prev, form.parentId!],
@@ -282,7 +277,6 @@ const UnitManagement = ({
       if (!saved) throw new Error("Không thể ghi dữ liệu đơn vị!");
       setUnits(nextUnits);
       setExpanded((prev) => prev.filter((id) => !idsToDelete.has(id)));
-      onUnitsChanged?.();
       if (selectedId && idsToDelete.has(selectedId)) setSelectedId(null);
       await onUnitsChanged?.();
     } catch (error) {
@@ -304,7 +298,6 @@ const UnitManagement = ({
       setUnits(nextUnits);
       setExpanded([]);
       setSelectedId(null);
-      onUnitsChanged?.();
       await onUnitsChanged?.();
     } catch (error) {
       console.error(error);
@@ -426,13 +419,16 @@ const UnitManagement = ({
       .map((unit) => {
         const children = getChildren(unit.id);
         const hasChildren = children.length > 0;
-        const isExpanded = expanded.includes(unit.id);
+        const isExpanded = search.trim() ? true : expanded.includes(unit.id);
         const isSelected = selectedId === unit.id;
 
         return (
           <div key={unit.id} className="select-none">
             <div
-              onClick={() => setSelectedId(unit.id)}
+              onClick={() => {
+                setSelectedId(unit.id);
+                if (hasChildren) toggleExpand(unit.id);
+              }}
               className={`
                 group flex items-center gap-3 px-4 py-3
                 rounded-xl border transition-all duration-200

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   X,
   Camera,
@@ -20,6 +20,7 @@ import {
   FileText,
   Download,
   ShieldAlert,
+  ChevronRight,
 } from "lucide-react";
 import { SoldierCategory } from "../types";
 
@@ -29,6 +30,124 @@ const SUGGESTIONS_CHUYEN_NGANH = [
   "Hậu cần",
   "Kỹ thuật",
 ];
+
+const UnitTreeSelect = ({
+  units,
+  value,
+  onChange,
+}: {
+  units: { id: string; name: string; depth: number; hasChildren: boolean }[];
+  value: string;
+  onChange: (name: string) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Đóng dropdown khi click ra ngoài
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  // Chỉ hiện node khi tất cả tổ tiên đều expanded
+  const visibleUnits = useMemo(() => {
+    const result: typeof units = [];
+    const expandedStack: string[] = [];
+    units.forEach((u) => {
+      // Cắt stack về đúng depth
+      expandedStack.length = u.depth;
+      const parentHidden = expandedStack.some((id) => !expanded.has(id));
+      if (!parentHidden) result.push(u);
+      if (u.hasChildren) expandedStack[u.depth] = u.id;
+    });
+    return result;
+  }, [units, expanded]);
+
+  const toggle = (id: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  return (
+    <div ref={ref} className="relative">
+      <label className="text-[10px] font-black text-yellow-400 uppercase tracking-widest mb-1 block">
+        Đơn vị *
+      </label>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-sm text-white flex justify-between items-center focus:border-yellow-400/50 outline-none"
+      >
+        <span className={value ? "" : "text-white/40"}>
+          {value || "-- Chọn đơn vị --"}
+        </span>
+        <ChevronDown
+          size={14}
+          className={`text-white/50 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="absolute z-50 mt-1 w-full max-h-64 overflow-y-auto custom-scrollbar bg-zinc-900 border border-white/20 rounded-xl shadow-2xl">
+          {visibleUnits.map((u) => (
+            <div
+              key={u.id}
+              className="flex items-center hover:bg-white/10 transition-colors"
+              style={{ paddingLeft: `${8 + u.depth * 20}px` }}
+            >
+              {u.hasChildren ? (
+                <button
+                  type="button"
+                  onClick={() => toggle(u.id)}
+                  className="p-2 text-cyan-300 shrink-0"
+                >
+                  {expanded.has(u.id) ? (
+                    <ChevronDown size={14} />
+                  ) : (
+                    <ChevronRight size={14} />
+                  )}
+                </button>
+              ) : (
+                <span className="w-[30px] shrink-0" />
+              )}
+              <button
+                type="button"
+                disabled={u.hasChildren}
+                onClick={() => {
+                  onChange(u.name);
+                  setOpen(false);
+                }}
+                className={`flex-1 text-left py-2 pr-3 text-sm truncate ${
+                  u.hasChildren
+                    ? "text-white/50 font-bold cursor-default"
+                    : value === u.name
+                      ? "text-yellow-400 font-bold"
+                      : "text-white"
+                }`}
+              >
+                {u.name}
+              </button>
+            </div>
+          ))}
+          {visibleUnits.length === 0 && (
+            <p className="text-center text-white/40 text-xs py-4 italic">
+              Chưa có đơn vị nào
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const SoldierModal = ({
   soldier,
@@ -194,8 +313,16 @@ export const SoldierModal = ({
   } | null>(null);
 
   const flatUnits = useMemo(() => {
-    // Trường hợp availableUnits là string[] (tên đơn vị) — hiển thị phẳng
-    if (!availableUnits.length || typeof availableUnits[0] === "string") {
+    // Ưu tiên unitTree (Unit[] từ admin) — fallback availableUnits
+    const source: any[] =
+      unitTree.length > 0
+        ? unitTree
+        : typeof availableUnits[0] === "object"
+          ? availableUnits
+          : [];
+
+    if (source.length === 0) {
+      // Không có cây — hiển thị phẳng từ string[]
       return (availableUnits as string[]).map((name, i) => ({
         id: `flat-${i}`,
         name,
@@ -204,10 +331,8 @@ export const SoldierModal = ({
       }));
     }
 
-    // Trường hợp Unit[] — flatten theo cây cha → con
-    const units = (availableUnits as any[]).filter(
-      (u) => u && u.isActive !== false,
-    );
+    const units = source.filter((u) => u && u.isActive !== false);
+
     const byParent = new Map<string | null, any[]>();
     units.forEach((u) => {
       const key = u.parentId ?? null;
@@ -526,6 +651,7 @@ export const SoldierModal = ({
         </div>
 
         <form
+          id="soldier-form"
           onSubmit={handleSubmit}
           className="flex-1 overflow-y-auto px-8 py-6 bg-transparent custom-scrollbar"
         >
@@ -668,29 +794,13 @@ export const SoldierModal = ({
                     <label className="text-[9px] font-black text-yellow-400 uppercase tracking-widest ml-1 min-h-[1.75rem] flex items-end">
                       Đơn vị *
                     </label>
-                    <select
-                      value={formData.unit}
-                      onChange={(e) =>
-                        setFormData({ ...formData, unit: e.target.value })
+                    <UnitTreeSelect
+                      units={flatUnits}
+                      value={formData.unit || ""}
+                      onChange={(name) =>
+                        setFormData({ ...formData, unit: name })
                       }
-                      required
-                      className="w-full border border-white/30 bg-zinc-800/90 text-white font-extrabold rounded-2xl px-5 py-4 text-sm outline-none shadow-inner cursor-pointer appearance-none hover:border-yellow-400 transition-all"
-                    >
-                      <option value="" className="bg-zinc-900 text-white/50">
-                        -- Chọn đơn vị --
-                      </option>
-                      {flatUnits.map((u) => (
-                        <option
-                          key={u.name}
-                          value={u.name}
-                          className="bg-zinc-900 text-white"
-                        >
-                          {"\u00A0\u00A0".repeat(u.depth)}
-                          {u.depth > 0 ? "└ " : ""}
-                          {u.name}
-                        </option>
-                      ))}
-                    </select>
+                    />
                   </div>
                   <ManualDateInput
                     label="Tháng năm vào quân đội *"
