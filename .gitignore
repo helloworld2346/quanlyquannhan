@@ -31,3 +31,5 @@ build/
 # Installer files
 *.exe
 *.asar
+
+src/data
