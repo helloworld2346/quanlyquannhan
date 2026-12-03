@@ -16,6 +16,7 @@ import {
   FileText,
 } from "lucide-react";
 import { Soldier } from "../types";
+import { createPortal } from "react-dom";
 
 interface Props {
   soldier: Soldier;
@@ -34,11 +35,11 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
     window.print();
   };
 
-  return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 transition-all pl-80">
-      <div className="bg-black/60 backdrop-blur-xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[2.5rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 backdrop-blur-md p-4 animate-in fade-in duration-200">
+      <div className="bg-white/10 backdrop-blur-2xl border border-white/20 w-full max-w-6xl h-[95vh] rounded-[3rem] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 font-sans">
         {/* HEADER */}
-        <div className="p-6 bg-white/10 text-white flex items-center justify-between border-b border-white/10 shrink-0">
+        <div className="px-8 py-5 bg-gradient-to-r from-yellow-400/15 via-white/5 to-transparent flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center text-yellow-400 font-black shadow-inner border border-yellow-400/50 text-xl backdrop-blur-sm">
               {soldier.fullname_birth?.charAt(0) || "U"}
@@ -69,13 +70,12 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
             </button>
           </div>
         </div>
-
         {/* BODY */}
         <div className="flex-1 overflow-y-auto p-8 bg-transparent custom-scrollbar">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* CỘT TRÁI */}
             <div className="space-y-6">
-              <div className="w-full aspect-[3/4] bg-black/30 rounded-[2rem] overflow-hidden shadow-inner border border-white/20 relative">
+              <div className="w-full aspect-[3/4] bg-black/30 rounded-[2.5rem] overflow-hidden shadow-inner border border-white/20 relative">
                 {soldier.photo ? (
                   <img
                     src={soldier.photo}
@@ -260,9 +260,9 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                   <h5 className="text-xs font-black text-yellow-400 uppercase tracking-wider mb-3">
                     Quá trình sinh hoạt chi bộ / công tác thường niên
                   </h5>
-                  <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
+                  <div className="overflow-x-auto bg-zinc-800/50 border border-white/10 rounded-xl">
                     <table className="w-full text-left text-xs min-w-[500px]">
-                      <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
+                      <thead className="bg-white/10 border-b border-white/10 text-white font-bold uppercase">
                         <tr>
                           <th className="px-4 py-2 w-20">Năm</th>
                           <th className="px-4 py-2">
@@ -362,7 +362,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                     <h5 className="text-xs font-black text-yellow-400 uppercase tracking-wider mb-2">
                       I. KHEN THƯỞNG
                     </h5>
-                    <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
+                    <div className="overflow-x-auto bg-zinc-800/50 border border-white/10 rounded-xl">
                       <table className="w-full text-left text-xs min-w-[500px]">
                         <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                           <tr>
@@ -453,7 +453,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                     <h5 className="text-xs font-black text-red-400 uppercase tracking-wider mb-2">
                       II. KỶ LUẬT
                     </h5>
-                    <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
+                    <div className="overflow-x-auto bg-zinc-800/50 border border-white/10 rounded-xl">
                       <table className="w-full text-left text-xs min-w-[700px]">
                         <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                           <tr>
@@ -550,7 +550,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                 title="VI. ĐÀO TẠO – HỌC VẤN"
                 icon={<GraduationCap size={18} />}
               >
-                <div className="overflow-x-auto bg-black/30 border border-white/10 rounded-xl">
+                <div className="overflow-x-auto bg-zinc-800/50 border border-white/10 rounded-xl">
                   <table className="w-full text-left text-xs min-w-[500px]">
                     <thead className="bg-white/5 border-b border-white/10 text-white font-bold uppercase">
                       <tr>
@@ -661,11 +661,10 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
             </div>
           </div>
         </div>
-
         {/* MODAL XEM TRƯỚC TÀI LIỆU MINH CHỨNG (ẢNH HOẶC FILE PDF) */}
         {previewAttachment && (
-          <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200">
-            <div className="bg-zinc-900 border border-white/20 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+          <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+            <div className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col shadow-[0_8px_32px_0_rgba(0,0,0,0.6)]">
               <div className="p-4 border-b border-white/10 flex justify-between items-center bg-white/5">
                 <div className="flex items-center gap-2">
                   <FileText className="text-yellow-400" size={18} />
@@ -690,8 +689,7 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
                   </button>
                 </div>
               </div>
-
-              <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-black/60 custom-scrollbar">
+              <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-zinc-800/50 custom-scrollbar">
                 {previewAttachment.type === "pdf" ||
                 previewAttachment.url.startsWith("data:application/pdf") ? (
                   <iframe
@@ -711,7 +709,8 @@ export const SoldierDetailModal = ({ soldier, onClose }: Props) => {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 
@@ -725,11 +724,11 @@ const InfoRow = ({
   highlight?: boolean;
 }) => (
   <div className="border-b border-white/10 last:border-0 pb-2">
-    <p className="text-[10px] text-white font-bold uppercase tracking-wider mb-1">
+    <p className="text-[10px] text-white/50 font-bold uppercase tracking-wider mb-1">
       {label}
     </p>
     <p
-      className={`text-sm font-bold break-words ${highlight ? "text-yellow-400 drop-shadow-md" : "text-white"}`}
+      className={`text-sm font-extrabold break-words ${highlight ? "text-yellow-400" : "text-white"}`}
     >
       {value && value.trim() !== "" ? value : "---"}
     </p>
@@ -737,12 +736,12 @@ const InfoRow = ({
 );
 
 const DetailSection = ({ title, icon, children }: any) => (
-  <div className="bg-white/5 p-8 rounded-[2rem] shadow-inner border border-white/10">
+  <div className="bg-white/5 backdrop-blur-md p-8 rounded-[2rem] border border-white/10 shadow-lg">
     <div className="flex items-center gap-3 mb-8 pb-3 border-b border-white/10">
-      <div className="p-2 bg-yellow-400/20 rounded-lg text-yellow-400 border border-yellow-400/30">
+      <div className="p-2 bg-yellow-400/10 rounded-xl text-yellow-400 border border-yellow-400/30">
         {icon}
       </div>
-      <h4 className="font-black text-sm uppercase text-yellow-400 tracking-widest drop-shadow-md">
+      <h4 className="font-black text-sm uppercase text-yellow-400 tracking-widest">
         {title}
       </h4>
     </div>
