@@ -242,7 +242,7 @@ export const DailyCheckModule = ({
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
-          className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 outline-none font-bold text-sm cursor-pointer appearance-none shadow-inner"
+          className="px-4 py-3 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 outline-none font-bold text-sm cursor-pointer appearance-none shadow-inner"
         >
           <option value="ALL">Tất cả đối tượng</option>
           {Object.values(SoldierCategory).map((c) => (

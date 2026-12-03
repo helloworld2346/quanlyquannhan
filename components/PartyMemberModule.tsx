@@ -602,7 +602,7 @@ export const PartyMemberModule = ({
                 onChange={setFilterUnit}
                 allowAll
                 allLabel="Đơn vị: Tất cả"
-                className="w-full sm:w-[220px]"
+                className="w-full sm:w-[180px]"
               />
 
               {/* Lọc chi bộ */}

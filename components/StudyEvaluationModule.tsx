@@ -731,7 +731,7 @@ export const StudyEvaluationModule = ({
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px]"
+            className="px-4 py-3 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px]"
           >
             <option value="ALL">Đối tượng: Tất cả</option>
             {Object.values(SoldierCategory).map((c) => (
@@ -744,7 +744,7 @@ export const StudyEvaluationModule = ({
             <button
               type="button"
               onClick={() => setShowConfig(!showConfig)}
-              className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer flex items-center gap-2 hover:bg-white/10 transition-colors"
+              className="px-4 py-3 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer flex items-center gap-2 hover:bg-white/10 transition-colors"
             >
               <Settings size={16} /> Cấu hình ngưỡng điểm
             </button>

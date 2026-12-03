@@ -177,7 +177,7 @@ export const DisciplineStatisticsModule = ({
             <select
               value={filterYear}
               onChange={(e) => setFilterYear(e.target.value)}
-              className="px-3 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[120px]"
+              className="px-3 py-3 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[120px]"
             >
               <option value="ALL">Năm: Tất cả</option>
               {availableYears.map((y: any) => (

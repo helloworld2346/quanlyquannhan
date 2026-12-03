@@ -417,19 +417,16 @@ export const CategoryListModule = ({
                 onChange={setFilterUnit}
                 allowAll
                 allLabel="Đơn vị: Tất cả"
-                className="w-full sm:w-[220px]"
+                className="w-full sm:w-[150px]"
               />
-              <ChevronDown
-                size={14}
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
-              />
+
             </div>
 
             <div className="relative min-w-0 sm:w-[150px] lg:w-[140px]">
               <select
                 value={filterRank}
                 onChange={(e) => setFilterRank(e.target.value)}
-                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
+                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
               >
                 <option value="ALL" className="bg-zinc-900 text-white">
                   Cấp bậc: Tất cả

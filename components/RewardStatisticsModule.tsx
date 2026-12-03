@@ -373,7 +373,7 @@ export const RewardStatisticsModule = ({
                 <select
                   value={filterYear}
                   onChange={(e) => setFilterYear(e.target.value)}
-                  className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[130px] shrink-0"
+                  className="px-3 py-2.5 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[130px] shrink-0"
                 >
                   <option value="ALL">Năm: Tất cả</option>
                   {availableYears.map((y: any) => (

@@ -11,7 +11,7 @@ import {
   UserX,
   LogOut,
   RotateCcw,
-  Upload,
+  Upload, ChevronDown,
 } from "lucide-react";
 import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
@@ -383,18 +383,26 @@ export const SoldierList = ({
             allLabel="Đơn vị: Tất cả"
             className="flex-1 min-w-0 lg:flex-none lg:w-[180px] order-2"
           />
-          <select
-            value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate flex-1 min-w-0 lg:flex-none lg:w-[140px] order-3"
-          >
-            <option value="ALL">Đối tượng: Tất cả</option>
-            {Object.values(SoldierCategory).map((c) => (
-              <option key={c} value={c}>
-                {c}
+          <div className="relative  flex-1 min-w-0 lg:flex-none lg:w-[165px] order-3">
+            <select
+                value={filterCategory}
+                onChange={(e) => setFilterCategory(e.target.value)}
+                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl hover:bg-white/15 focus:border-yellow-400/60 backdrop-blur-md text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate transition-all"
+            >
+              <option value="ALL" className=" bg-[#0d274b] text-yellow-400 font-bold">
+                Đối tượng: Tất cả
               </option>
-            ))}
-          </select>
+              {Object.values(SoldierCategory).map((c) => (
+                  <option key={c} value={c} className="bg-[#0d274b] text-white">
+                    {c}
+                  </option>
+              ))}
+            </select>
+            <ChevronDown
+                size={14}
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/80"
+            />
+          </div>
 
           {/* Nút chức năng — mobile: hàng riêng full width, nút có chữ chia đều; lg: icon-only cùng hàng */}
           <div className="flex gap-2 items-center order-4 w-full lg:w-auto">

@@ -66,13 +66,13 @@ export const UnitTreeSelect = ({
         onClick={() => setOpen((o) => !o)}
         className={
           variant === "form"
-            ? `w-full min-w-0 bg-zinc-800/90 border rounded-2xl px-5 py-4 text-sm font-extrabold flex justify-between items-center gap-3 outline-none shadow-inner transition-all ${
+            ? `w-full min-w-0  border rounded-2xl px-5 py-4 text-sm font-extrabold flex justify-between items-center gap-3 outline-none shadow-inner transition-all ${
                 open ? "border-yellow-400" : "border-white/30"
               }`
             : `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold outline-none cursor-pointer shadow-inner transition-all ${
                 open
-                  ? "border-yellow-400 bg-black/60 text-yellow-400"
-                  : "border-white/20 bg-black/60 text-yellow-400 hover:border-white/40"
+                  ? "border-yellow-400 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400"
+                  : "border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 hover:border-white/40"
               }`
         }
       >
@@ -92,8 +92,7 @@ export const UnitTreeSelect = ({
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1 w-full min-w-[260px] max-h-72 overflow-y-auto custom-scrollbar bg-zinc-900/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl py-1.5">
-          {allowAll && (
+          <div className="absolute z-50 mt-1.5 w-full min-w-[260px] max-h-72 overflow-y-auto custom-scrollbar bg-[#0d274b]/90 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] py-1.5">          {allowAll && (
             <button
               type="button"
               onClick={() => {
