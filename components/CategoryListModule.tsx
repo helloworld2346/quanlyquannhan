@@ -362,8 +362,6 @@ export const CategoryListModule = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-500 font-sans">
       {/* HEADER BỘ LỌC VÀ NÚT CHỨC NĂNG */}
-      {/* Nhớ import thêm ChevronDown từ lucide-react nếu chưa có */}
-      {/* import { Users, PieChart, Search, Plus, FileSpreadsheet, FileText, ChevronDown } from "lucide-react"; */}
 
       <div className="relative z-20 flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4 bg-white/10 backdrop-blur-md p-3 sm:p-4 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
         {/* Tabs — Full width chia đôi đều trên mobile, tự co gọn từ sm trở lên */}

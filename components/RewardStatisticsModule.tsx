@@ -12,7 +12,7 @@ import {
   Eye,
   FileText,
   Download,
-  X,
+  X, ChevronDown,
 } from "lucide-react";
 import * as XLSX from "xlsx";
 import {
@@ -333,64 +333,83 @@ export const RewardStatisticsModule = ({
       {activeSection === "statistics" && (
         <div className="space-y-6 animate-in fade-in duration-300">
           {/* HEADER BỘ LỌC VÀ NÚT CHỨC NĂNG */}
-          <div className="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-md p-4 md:p-6 rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] relative z-20 justify-between">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-yellow-400/20 border border-yellow-400/50 rounded-xl text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]">
-                <Award size={24} />
+          {/* Nếu chưa import ChevronDown từ lucide-react thì thêm vào: */}
+          {/* import { Award, Search, FileSpreadsheet, ChevronDown } from "lucide-react"; */}
+
+          <div className="bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] relative z-20 flex flex-col gap-4">
+            {/* Hàng 1: Tiêu đề + Nút Xuất Excel */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                <div className="p-2.5 sm:p-3 bg-yellow-400/20 border border-yellow-400/50 rounded-xl text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)] shrink-0">
+                  <Award size={24} />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-base sm:text-xl font-black text-yellow-400 uppercase drop-shadow-md leading-tight">
+                    THỐNG KÊ KHEN THƯỞNG
+                  </h2>
+                  <p className="text-[11px] sm:text-xs font-bold text-white/90 uppercase tracking-wider sm:tracking-widest mt-0.5">
+                    Tổng hợp khen thưởng toàn quân nhân
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-xl font-black text-yellow-400 uppercase drop-shadow-md">
-                  THỐNG KÊ KHEN THƯỞNG
-                </h2>
-                <p className="text-xs font-bold text-white/90 uppercase tracking-widest mt-0.5">
-                  Tổng hợp khen thưởng toàn quân nhân
-                </p>
-              </div>
+
+              <button
+                  type="button"
+                  onClick={handleExportStatisticsExcel}
+                  className="w-full sm:w-auto h-[42px] bg-white/5 hover:bg-green-500/10 border border-white/15 hover:border-green-400/50 text-green-400 px-4 rounded-xl font-black text-xs uppercase whitespace-nowrap flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)] shrink-0"
+              >
+                <FileSpreadsheet size={16} className="shrink-0" />
+                <span>Xuất Excel</span>
+              </button>
             </div>
 
-            <div className="flex flex-wrap gap-3 flex-1 min-w-[300px] justify-between items-center">
-              <div className="flex flex-wrap flex-1 gap-2 min-w-[240px] items-center">
-                <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[140px]">
-                  <Search className="text-white/80 mr-2 shrink-0" size={18} />
-                  <input
+            {/* Hàng 2: Tìm kiếm + Lọc Đơn vị + Lọc Năm */}
+            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+              {/* Ô tìm kiếm */}
+              <div className="flex-1 min-w-0 h-[42px] flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 shadow-inner focus-within:border-yellow-400/50 transition-colors">
+                <Search className="text-white/80 mr-2 shrink-0" size={16} />
+                <input
                     type="text"
                     placeholder="Tìm tên quân nhân, nội dung..."
-                    className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+                    className="w-full bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+
+              {/* 2 Bộ lọc: Chia đôi 50/50 trên mobile, cố định đều từ md+ */}
+              <div className="grid grid-cols-2 md:flex items-center gap-2.5 shrink-0">
+                <div className="min-w-0 md:w-[190px]">
+                  <UnitTreeSelect
+                      units={flatUnits}
+                      value={filterUnit}
+                      onChange={setFilterUnit}
+                      allowAll
+                      allLabel="Đơn vị: Tất cả"
+                      className="w-full h-[42px]"
                   />
                 </div>
 
-                <UnitTreeSelect
-                  units={flatUnits}
-                  value={filterUnit}
-                  onChange={setFilterUnit}
-                  allowAll
-                  allLabel="Đơn vị: Tất cả"
-                  className="w-full sm:w-[220px]"
-                />
-
-                <select
-                  value={filterYear}
-                  onChange={(e) => setFilterYear(e.target.value)}
-                  className="px-3 py-2.5 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[130px] shrink-0"
-                >
-                  <option value="ALL">Năm: Tất cả</option>
-                  {availableYears.map((y: any) => (
-                    <option key={y} value={y}>
-                      {y}
+                <div className="relative min-w-0 md:w-[135px]">
+                  <select
+                      value={filterYear}
+                      onChange={(e) => setFilterYear(e.target.value)}
+                      className="w-full h-[42px] pl-3 pr-8 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate transition-all"
+                  >
+                    <option value="ALL" className="bg-[#0d274b] text-yellow-400 font-bold">
+                      Năm: Tất cả
                     </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex flex-wrap gap-2 shrink-0 items-center">
-                <button
-                  onClick={handleExportStatisticsExcel}
-                  className="bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
-                >
-                  <FileSpreadsheet size={16} /> <span>Xuất Excel</span>
-                </button>
+                    {availableYears.map((y: any) => (
+                        <option key={y} value={y} className="bg-[#0d274b] text-white">
+                          {y}
+                        </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                      size={14}
+                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/80"
+                  />
+                </div>
               </div>
             </div>
           </div>
