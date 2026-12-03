@@ -26,9 +26,11 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
+import { Unit } from "@/src/type/units";
 
 interface PartyStatisticsModuleProps {
   soldiers: Soldier[];
+  unitTree?: Unit[];
 }
 
 // ===== Shared chart styles =====

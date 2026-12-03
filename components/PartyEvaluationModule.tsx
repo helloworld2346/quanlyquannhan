@@ -19,7 +19,11 @@ import {
   AlignmentType,
 } from "docx";
 import { saveAs } from "file-saver";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 // --- ROW ĐÁNH GIÁ ĐẢNG VIÊN (CÁ NHÂN) CÓ CHỐNG GIẬT LAG ---
 const PartyEvaluationRow = React.memo(({ sol, currentEval, onUpdate }: any) => {
@@ -163,6 +167,7 @@ export const PartyEvaluationModule = ({
   soldiers,
   partyEvaluations,
   setPartyEvaluations,
+  unitTree = [],
 }: any) => {
   // STATE ĐỂ LƯU CHẾ ĐỘ ĐÁNH GIÁ
   const [evalMode, setEvalMode] = useState<"individual" | "organization">(
@@ -180,8 +185,13 @@ export const PartyEvaluationModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(soldiers.map((s: Soldier) => s.unit).filter(Boolean))),
-    [soldiers],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
@@ -354,7 +364,7 @@ export const PartyEvaluationModule = ({
     setPartyEvaluations((prev: any[]) => {
       let nextEvals = [...prev];
 
-      prevEvals.forEach((prevEval) => {
+      prevEvals.forEach((prevEval: any) => {
         const curIdx = nextEvals.findIndex((e) => {
           const matchBase =
             String(e.service_id) === String(prevEval.service_id) &&

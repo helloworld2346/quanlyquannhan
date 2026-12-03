@@ -10,14 +10,21 @@ import {
   X,
 } from "lucide-react";
 import * as XLSX from "xlsx";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
+import { Unit } from "@/src/type/units";
 
 interface DisciplineStatisticsModuleProps {
   soldiers: Soldier[];
+  unitTree?: Unit[];
 }
 
 export const DisciplineStatisticsModule = ({
   soldiers,
+  unitTree = [],
 }: DisciplineStatisticsModuleProps) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -65,9 +72,12 @@ export const DisciplineStatisticsModule = ({
   const availableUnits = useMemo(
     () =>
       Array.from(
-        new Set(disciplineList.map((item) => item.unit).filter(Boolean)),
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...disciplineList.map((item) => item.unit).filter(Boolean),
+        ]),
       ),
-    [disciplineList],
+    [disciplineList, unitTree],
   );
   const availableYears = useMemo(
     () =>

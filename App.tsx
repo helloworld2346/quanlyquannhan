@@ -35,6 +35,12 @@ import UnitManagement from "./components/UnitManagement";
 import { unitService } from "./src/service/unitService";
 import type { Unit } from "./src/type/units";
 
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "./unitHelper";
+
 const INITIAL_SOLDIERS: Soldier[] = [];
 
 function App() {
@@ -84,17 +90,9 @@ function App() {
   // Đơn vị từ hồ sơ + đơn vị admin cấu hình (flatten cây, chỉ lấy active)
   const availableUnits = useMemo(() => {
     const fromSoldiers = allSoldiers.map((s) => s.unit).filter(Boolean);
-    const fromTree: string[] = [];
-    const walk = (parentId: string | null) => {
-      unitTree
-        .filter((u) => u.parentId === parentId && u.isActive !== false)
-        .forEach((u) => {
-          fromTree.push(u.name);
-          walk(u.id);
-        });
-    };
-    walk(null);
-    return Array.from(new Set([...fromTree, ...fromSoldiers]));
+    return Array.from(
+      new Set([...flattenUnitNames(unitTree), ...fromSoldiers]),
+    );
   }, [allSoldiers, unitTree]);
 
   const refreshUnitTree = useCallback(async () => {
@@ -480,11 +478,17 @@ function App() {
         )}
 
         {currentTab === "rewards_statistics" && (
-          <RewardStatisticsModule soldiers={accessibleSoldiers} />
+          <RewardStatisticsModule
+            soldiers={accessibleSoldiers}
+            unitTree={unitTree}
+          />
         )}
 
         {currentTab === "disciplines_statistics" && (
-          <DisciplineStatisticsModule soldiers={accessibleSoldiers} />
+          <DisciplineStatisticsModule
+            soldiers={accessibleSoldiers}
+            unitTree={unitTree}
+          />
         )}
 
         {currentTab === "party_members_list" && (
@@ -515,7 +519,10 @@ function App() {
         )}
 
         {currentTab === "party_members_statistics" && (
-          <PartyStatisticsModule soldiers={accessibleSoldiers} />
+          <PartyStatisticsModule
+            soldiers={accessibleSoldiers}
+            unitTree={unitTree}
+          />
         )}
 
         {currentTab === "officer_evaluation" && (
@@ -523,6 +530,7 @@ function App() {
             soldiers={accessibleSoldiers}
             officerEvaluations={officerEvaluations}
             setOfficerEvaluations={setOfficerEvaluations}
+            unitTree={unitTree}
           />
         )}
 
@@ -544,6 +552,7 @@ function App() {
             soldiers={accessibleSoldiers}
             qncnEvaluations={qncnEvaluations}
             setQncnEvaluations={setQncnEvaluations}
+            unitTree={unitTree}
           />
         )}
 
@@ -562,7 +571,10 @@ function App() {
         )}
 
         {currentTab === "work_process_statistics" && (
-          <WorkProcessStatisticsModule soldiers={accessibleSoldiers} />
+          <WorkProcessStatisticsModule
+            soldiers={accessibleSoldiers}
+            unitTree={unitTree}
+          />
         )}
 
         {currentTab === "study_evaluation" && (
@@ -571,11 +583,12 @@ function App() {
             studyEvaluations={studyEvaluations}
             setStudyEvaluations={setStudyEvaluations}
             user={currentUser}
+            unitTree={unitTree}
           />
         )}
 
         {currentTab === "statistics" && (
-          <UnitStatistics soldiers={accessibleSoldiers} />
+          <UnitStatistics soldiers={accessibleSoldiers} unitTree={unitTree} />
         )}
 
         {currentTab === "evaluation" && (
@@ -584,6 +597,7 @@ function App() {
             setSoldiers={handleSetSoldiers}
             evaluations={evaluations}
             setEvaluations={setEvaluations}
+            unitTree={unitTree}
           />
         )}
 
@@ -595,6 +609,7 @@ function App() {
               soldiers={accessibleSoldiers}
               dailyData={dailyData}
               setDailyData={setDailyData}
+              unitTree={unitTree}
             />
           )}
 

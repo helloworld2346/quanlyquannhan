@@ -472,7 +472,7 @@ export const CategoryListModule = ({
             <button
               type="button"
               onClick={handleExportExcel}
-              className="flex-1 lg:flex-none bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+              className="flex-1 lg:flex-none bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3 sm:px-3.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
               title="Xuất Excel"
             >
               <FileSpreadsheet size={16} className="shrink-0" />
@@ -481,7 +481,7 @@ export const CategoryListModule = ({
             <button
               type="button"
               onClick={handleExportWord}
-              className="flex-1 lg:flex-none bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+              className="flex-1 lg:flex-none bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3 sm:px-3.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
               title="Xuất Word"
             >
               <FileText size={16} className="shrink-0" />

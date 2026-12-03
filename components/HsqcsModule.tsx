@@ -32,7 +32,11 @@ import {
 } from "docx";
 import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 // --- ROW ĐÁNH GIÁ CÁ NHÂN ---
 const HsqcsEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
@@ -133,6 +137,7 @@ export const HsqcsModule = ({
   soldiers,
   hsqcsEvaluations,
   setHsqcsEvaluations,
+  unitTree = [],
 }: any) => {
   const [activeTab, setActiveTab] = useState<"stats" | "eval">("stats");
 
@@ -175,9 +180,12 @@ export const HsqcsModule = ({
   const availableUnits = useMemo(
     () =>
       Array.from(
-        new Set(unionList.map((s: Soldier) => s.unit).filter(Boolean)),
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...unionList.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
       ),
-    [unionList],
+    [unionList, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
@@ -185,11 +193,13 @@ export const HsqcsModule = ({
   );
 
   // DANH SÁCH CHI ĐOÀN DÙNG CHO CẢ LỌC VÀ ĐÁNH GIÁ TẬP THỂ
-  const availableYouthUnionCells = useMemo(
+  const availableYouthUnionCells = useMemo<string[]>(
     () =>
       Array.from(
-        new Set(
-          unionList.map((s: Soldier) => s.youth_union_place).filter(Boolean),
+        new Set<string>(
+          unionList
+            .map((s: Soldier) => s.youth_union_place)
+            .filter((c: any): c is string => Boolean(c)),
         ),
       ),
     [unionList],
@@ -286,7 +296,7 @@ export const HsqcsModule = ({
     });
 
     const totalFiltered = unionList.filter(
-      (s) =>
+      (s: any) =>
         isUnitMatch(s.unit, filterUnit) &&
         (filterYouthUnion === "ALL" ||
           s.youth_union_place === filterYouthUnion) &&
@@ -310,7 +320,7 @@ export const HsqcsModule = ({
 
   const listToDisplay = useMemo(() => {
     if (!selectedCategory) return [];
-    return unionList.filter((s) => {
+    return unionList.filter((s: any) => {
       if (!isUnitMatch(s.unit, filterUnit)) return false;
       if (
         filterYouthUnion !== "ALL" &&
@@ -497,7 +507,7 @@ export const HsqcsModule = ({
     setHsqcsEvaluations((prev: any[]) => {
       let nextEvals = [...prev];
 
-      prevEvals.forEach((prevEval) => {
+      prevEvals.forEach((prevEval: any) => {
         const curIdx = nextEvals.findIndex(
           (e) =>
             String(e.service_id) === String(prevEval.service_id) &&

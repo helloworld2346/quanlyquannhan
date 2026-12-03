@@ -35,7 +35,8 @@ import {
   Check,
   FileSpreadsheet,
   FileText,
-  LayoutDashboard, ChevronDown,
+  LayoutDashboard,
+  ChevronDown,
 } from "lucide-react";
 import * as XLSX from "xlsx";
 import {
@@ -53,6 +54,7 @@ import { saveAs } from "file-saver";
 import { FLAG_LABELS } from "../constants";
 import mammoth from "mammoth";
 import { Dashboard } from "./Dashboard";
+import { flattenUnitNames } from "../unitHelper";
 
 const REASON_GROUPS: Record<string, string> = {
   group1: "Nhóm 1: Nhận thức và chấp hành quan điểm đường lối của Đảng...",
@@ -718,6 +720,7 @@ export const EvaluationModule = ({
   setSoldiers,
   evaluations,
   setEvaluations,
+  unitTree = [],
 }: any) => {
   const [activeSubTab, setActiveSubTab] = useState<
     "all" | "weak" | "compare" | "dashboard"
@@ -1249,8 +1252,13 @@ export const EvaluationModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(soldiers.map((s: Soldier) => s.unit).filter(Boolean))),
-    [soldiers],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
@@ -1629,52 +1637,52 @@ export const EvaluationModule = ({
           {/* Sub-tabs: 2x2 trên mobile, 1 hàng từ sm trở lên */}
           <div className="grid grid-cols-2 sm:flex bg-white/5 p-1 rounded-xl w-full xl:w-auto border border-white/10 gap-1 sm:gap-0">
             <button
-                type="button"
-                onClick={() => setActiveSubTab("all")}
-                className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
-                    activeSubTab === "all"
-                        ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                        : "text-white/70 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveSubTab("all")}
+              className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
+                activeSubTab === "all"
+                  ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                  : "text-white/70 hover:text-white border border-transparent"
+              }`}
             >
               <Users size={16} className="shrink-0" />
               <span>Chung</span>
             </button>
 
             <button
-                type="button"
-                onClick={() => setActiveSubTab("weak")}
-                className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
-                    activeSubTab === "weak"
-                        ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]"
-                        : "text-white/70 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveSubTab("weak")}
+              className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
+                activeSubTab === "weak"
+                  ? "bg-red-500/20 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]"
+                  : "text-white/70 hover:text-white border border-transparent"
+              }`}
             >
               <ShieldAlert size={16} className="shrink-0" />
               <span>Cá biệt</span>
             </button>
 
             <button
-                type="button"
-                onClick={() => setActiveSubTab("compare")}
-                className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
-                    activeSubTab === "compare"
-                        ? "bg-blue-500/20 text-blue-400 border border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)]"
-                        : "text-white/70 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveSubTab("compare")}
+              className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
+                activeSubTab === "compare"
+                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+                  : "text-white/70 hover:text-white border border-transparent"
+              }`}
             >
               <Calendar size={16} className="shrink-0" />
               <span>So sánh</span>
             </button>
 
             <button
-                type="button"
-                onClick={() => setActiveSubTab("dashboard")}
-                className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
-                    activeSubTab === "dashboard"
-                        ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                        : "text-white/70 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveSubTab("dashboard")}
+              className={`sm:flex-1 xl:flex-none flex justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-lg font-black text-[11px] sm:text-xs uppercase whitespace-nowrap transition-all ${
+                activeSubTab === "dashboard"
+                  ? "bg-yellow-400/20 text-yellow-400 border border-yellow-400/50 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                  : "text-white/70 hover:text-white border border-transparent"
+              }`}
             >
               <LayoutDashboard size={16} className="shrink-0" />
               <span>Thống kê phân loại</span>
@@ -1683,177 +1691,189 @@ export const EvaluationModule = ({
 
           {/* Bộ chọn kỳ đánh giá */}
           {activeSubTab !== "dashboard" && (
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl sm:rounded-2xl border border-white/20 font-black text-[11px] sm:text-xs shadow-inner text-yellow-400 w-full xl:w-auto">
-                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-1 opacity-80 shrink-0" />
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl sm:rounded-2xl border border-white/20 font-black text-[11px] sm:text-xs shadow-inner text-yellow-400 w-full xl:w-auto">
+              <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-1 opacity-80 shrink-0" />
 
-                <select
-                    value={periodType}
-                    onChange={handlePeriodTypeChange}
-                    className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                >
-                  <option value="week" className="bg-gray-900 text-white">
-                    Đánh giá Tuần
-                  </option>
-                  <option value="month" className="bg-gray-900 text-white">
-                    Đánh giá Tháng
-                  </option>
-                  <option value="quarter" className="bg-gray-900 text-white">
-                    Đánh giá Quý
-                  </option>
-                  <option value="year" className="bg-gray-900 text-white">
-                    Đánh giá Năm
-                  </option>
-                </select>
+              <select
+                value={periodType}
+                onChange={handlePeriodTypeChange}
+                className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
+              >
+                <option value="week" className="bg-gray-900 text-white">
+                  Đánh giá Tuần
+                </option>
+                <option value="month" className="bg-gray-900 text-white">
+                  Đánh giá Tháng
+                </option>
+                <option value="quarter" className="bg-gray-900 text-white">
+                  Đánh giá Quý
+                </option>
+                <option value="year" className="bg-gray-900 text-white">
+                  Đánh giá Năm
+                </option>
+              </select>
 
-                {periodType !== "year" && (
-                    <div className="w-px bg-white/20 h-5 shrink-0" />
-                )}
-
-                {periodType === "week" && (
-                    <>
-                      <select
-                          value={periodValue}
-                          onChange={(e) => setPeriodValue(Number(e.target.value))}
-                          className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                      >
-                        {[1, 2, 3, 4].map((w) => (
-                            <option key={w} value={w} className="bg-gray-900 text-white">
-                              Tuần {w}
-                            </option>
-                        ))}
-                      </select>
-                      <div className="w-px bg-white/20 h-5 shrink-0" />
-                      <select
-                          value={selectedMonth}
-                          onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                          className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                      >
-                        {Array.from({ length: 12 }, (_, i) => (
-                            <option
-                                key={i + 1}
-                                value={i + 1}
-                                className="bg-gray-900 text-white"
-                            >
-                              Tháng {i + 1}
-                            </option>
-                        ))}
-                      </select>
-                    </>
-                )}
-
-                {periodType === "month" && (
-                    <select
-                        value={periodValue}
-                        onChange={(e) => setPeriodValue(Number(e.target.value))}
-                        className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                    >
-                      {Array.from({ length: 12 }, (_, i) => (
-                          <option
-                              key={i + 1}
-                              value={i + 1}
-                              className="bg-gray-900 text-white"
-                          >
-                            Tháng {i + 1}
-                          </option>
-                      ))}
-                    </select>
-                )}
-
-                {periodType === "quarter" && (
-                    <select
-                        value={periodValue}
-                        onChange={(e) => setPeriodValue(Number(e.target.value))}
-                        className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                    >
-                      <option value={1} className="bg-gray-900 text-white">
-                        Quý I
-                      </option>
-                      <option value={2} className="bg-gray-900 text-white">
-                        Quý II
-                      </option>
-                      <option value={3} className="bg-gray-900 text-white">
-                        Quý III
-                      </option>
-                      <option value={4} className="bg-gray-900 text-white">
-                        Cả năm
-                      </option>
-                    </select>
-                )}
-
+              {periodType !== "year" && (
                 <div className="w-px bg-white/20 h-5 shrink-0" />
+              )}
 
-                <select
-                    value={selectedYear}
-                    onChange={(e) => setSelectedYear(Number(e.target.value))}
+              {periodType === "week" && (
+                <>
+                  <select
+                    value={periodValue}
+                    onChange={(e) => setPeriodValue(Number(e.target.value))}
                     className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
-                >
-                  {yearOptions.map((y) => (
-                      <option key={y} value={y} className="bg-gray-900 text-white">
-                        Năm {y}
+                  >
+                    {[1, 2, 3, 4].map((w) => (
+                      <option
+                        key={w}
+                        value={w}
+                        className="bg-gray-900 text-white"
+                      >
+                        Tuần {w}
                       </option>
+                    ))}
+                  </select>
+                  <div className="w-px bg-white/20 h-5 shrink-0" />
+                  <select
+                    value={selectedMonth}
+                    onChange={(e) => setSelectedMonth(Number(e.target.value))}
+                    className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
+                  >
+                    {Array.from({ length: 12 }, (_, i) => (
+                      <option
+                        key={i + 1}
+                        value={i + 1}
+                        className="bg-gray-900 text-white"
+                      >
+                        Tháng {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                </>
+              )}
+
+              {periodType === "month" && (
+                <select
+                  value={periodValue}
+                  onChange={(e) => setPeriodValue(Number(e.target.value))}
+                  className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
+                >
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <option
+                      key={i + 1}
+                      value={i + 1}
+                      className="bg-gray-900 text-white"
+                    >
+                      Tháng {i + 1}
+                    </option>
                   ))}
                 </select>
-              </div>
+              )}
+
+              {periodType === "quarter" && (
+                <select
+                  value={periodValue}
+                  onChange={(e) => setPeriodValue(Number(e.target.value))}
+                  className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
+                >
+                  <option value={1} className="bg-gray-900 text-white">
+                    Quý I
+                  </option>
+                  <option value={2} className="bg-gray-900 text-white">
+                    Quý II
+                  </option>
+                  <option value={3} className="bg-gray-900 text-white">
+                    Quý III
+                  </option>
+                  <option value={4} className="bg-gray-900 text-white">
+                    Cả năm
+                  </option>
+                </select>
+              )}
+
+              <div className="w-px bg-white/20 h-5 shrink-0" />
+
+              <select
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(Number(e.target.value))}
+                className="outline-none bg-transparent cursor-pointer px-1.5 py-1.5 hover:text-white appearance-none transition-colors"
+              >
+                {yearOptions.map((y) => (
+                  <option key={y} value={y} className="bg-gray-900 text-white">
+                    Năm {y}
+                  </option>
+                ))}
+              </select>
+            </div>
           )}
         </div>
 
         {/* Hàng 2: Tìm kiếm + 2 Select Lọc */}
         {activeSubTab !== "dashboard" && (
-            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 sm:gap-3">
-              <div className="flex-1 min-w-0 flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 sm:px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors">
-                <input
-                    type="text"
-                    placeholder="Tìm kiếm tên, số hiệu..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-transparent text-white text-xs font-bold outline-none placeholder-white/50 min-w-0"
+          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 sm:gap-3">
+            <div className="flex-1 min-w-0 flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 sm:px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-colors">
+              <input
+                type="text"
+                placeholder="Tìm kiếm tên, số hiệu..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full bg-transparent text-white text-xs font-bold outline-none placeholder-white/50 min-w-0"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 md:flex gap-2.5 sm:gap-3 shrink-0">
+              <div className="relative min-w-0 md:w-[190px]">
+                <select
+                  value={filterUnit}
+                  onChange={(e) => setFilterUnit(e.target.value)}
+                  className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
+                >
+                  <option value="ALL" className="bg-zinc-900 text-white">
+                    Đơn vị: Tất cả
+                  </option>
+                  {availableUnits.map((u: any) => (
+                    <option
+                      key={u}
+                      value={u}
+                      className="bg-zinc-900 text-white"
+                    >
+                      {u}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  size={14}
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
                 />
               </div>
 
-              <div className="grid grid-cols-2 md:flex gap-2.5 sm:gap-3 shrink-0">
-                <div className="relative min-w-0 md:w-[190px]">
-                  <select
-                      value={filterUnit}
-                      onChange={(e) => setFilterUnit(e.target.value)}
-                      className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
-                  >
-                    <option value="ALL" className="bg-zinc-900 text-white">
-                      Đơn vị: Tất cả
+              <div className="relative min-w-0 md:w-[190px]">
+                <select
+                  value={filterCategory}
+                  onChange={(e) => setFilterCategory(e.target.value)}
+                  className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
+                >
+                  <option value="ALL" className="bg-zinc-900 text-white">
+                    Đối tượng: Tất cả
+                  </option>
+                  {Object.values(SoldierCategory).map((c) => (
+                    <option
+                      key={c}
+                      value={c}
+                      className="bg-zinc-900 text-white"
+                    >
+                      {c}
                     </option>
-                    {availableUnits.map((u: any) => (
-                        <option key={u} value={u} className="bg-zinc-900 text-white">
-                          {u}
-                        </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                      size={14}
-                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
-                  />
-                </div>
-
-                <div className="relative min-w-0 md:w-[190px]">
-                  <select
-                      value={filterCategory}
-                      onChange={(e) => setFilterCategory(e.target.value)}
-                      className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
-                  >
-                    <option value="ALL" className="bg-zinc-900 text-white">
-                      Đối tượng: Tất cả
-                    </option>
-                    {Object.values(SoldierCategory).map((c) => (
-                        <option key={c} value={c} className="bg-zinc-900 text-white">
-                          {c}
-                        </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                      size={14}
-                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
-                  />
-                </div>
+                  ))}
+                </select>
+                <ChevronDown
+                  size={14}
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
+                />
               </div>
             </div>
+          </div>
         )}
       </div>
       {activeSubTab !== "compare" && (

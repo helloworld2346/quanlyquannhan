@@ -9,7 +9,11 @@ import {
   BookOpen,
   Globe,
 } from "lucide-react";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 import {
   BarChart,
@@ -27,6 +31,7 @@ import {
   RadialBar,
   PolarAngleAxis,
 } from "recharts";
+import { Unit } from "@/src/type/units";
 
 // ===== Shared styles =====
 const TOOLTIP_STYLE = {
@@ -47,13 +52,25 @@ const EDU_COLORS = [
   "#9ca3af",
 ];
 
-export const UnitStatistics = ({ soldiers }: { soldiers: Soldier[] }) => {
+export const UnitStatistics = ({
+  soldiers,
+  unitTree = [],
+}: {
+  soldiers: Soldier[];
+  unitTree?: Unit[];
+}) => {
   const [filterUnit, setFilterUnit] = useState("ALL");
   const [filterCategory, setFilterCategory] = useState("ALL");
 
   const availableUnits = useMemo(
-    () => Array.from(new Set(soldiers.map((s: any) => s.unit).filter(Boolean))),
-    [soldiers],
+    () =>
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: any) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),

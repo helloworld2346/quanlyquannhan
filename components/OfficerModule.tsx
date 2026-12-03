@@ -44,7 +44,11 @@ import {
 } from "docx";
 import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 const OfficerEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
   const classification =
@@ -106,6 +110,7 @@ export const OfficerModule = ({
   soldiers,
   officerEvaluations,
   setOfficerEvaluations,
+  unitTree = [],
 }: any) => {
   const [activeTab, setActiveTab] = useState<"stats" | "eval">("stats");
   const [searchTerm, setSearchTerm] = useState("");
@@ -126,8 +131,13 @@ export const OfficerModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(officers.map((s: Soldier) => s.unit).filter(Boolean))),
-    [officers],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...officers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [officers, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
@@ -1184,11 +1194,7 @@ export const OfficerModule = ({
                       itemStyle={{ color: "#fff" }}
                       cursor={{ fill: "rgba(255,255,255,0.08)" }}
                     />
-                    <Bar
-                      dataKey="value"
-                      name="Số lượng"
-                      radius={[0, 6, 6, 0]}
-                    >
+                    <Bar dataKey="value" name="Số lượng" radius={[0, 6, 6, 0]}>
                       {indicatorChartData.map((entry) => (
                         <Cell key={entry.name} fill={entry.color} />
                       ))}
@@ -1217,7 +1223,11 @@ export const OfficerModule = ({
                       cornerRadius={6}
                     >
                       {cmdChartData.map((entry) => (
-                        <Cell key={entry.name} fill={entry.color} stroke="none" />
+                        <Cell
+                          key={entry.name}
+                          fill={entry.color}
+                          stroke="none"
+                        />
                       ))}
                     </Pie>
                     <Tooltip

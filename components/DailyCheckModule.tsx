@@ -11,11 +11,13 @@ import {
   Search,
 } from "lucide-react";
 import * as XLSX from "xlsx";
+import { flattenUnitNames } from "../unitHelper";
 
 export const DailyCheckModule = ({
   soldiers,
   dailyData,
   setDailyData,
+  unitTree = [],
 }: any) => {
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState({
@@ -29,8 +31,14 @@ export const DailyCheckModule = ({
 
   const dateKey = `${selectedDate.day}-${selectedDate.month}-${selectedDate.year}`;
   const availableUnits = useMemo(
-    () => Array.from(new Set(soldiers.map((s: any) => s.unit).filter(Boolean))),
-    [soldiers],
+    () =>
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),

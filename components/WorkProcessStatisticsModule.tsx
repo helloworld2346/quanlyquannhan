@@ -11,14 +11,21 @@ import {
   X,
 } from "lucide-react";
 import * as XLSX from "xlsx";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
+import { Unit } from "@/src/type/units";
 
 interface WorkProcessStatisticsModuleProps {
   soldiers: Soldier[];
+  unitTree?: Unit[];
 }
 
 export const WorkProcessStatisticsModule = ({
   soldiers,
+  unitTree = [],
 }: WorkProcessStatisticsModuleProps) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -61,8 +68,13 @@ export const WorkProcessStatisticsModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(processList.map((item) => item.unit).filter(Boolean))),
-    [processList],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...processList.map((item) => item.unit).filter(Boolean),
+        ]),
+      ),
+    [processList, unitTree],
   );
   const availableYears = useMemo(
     () =>

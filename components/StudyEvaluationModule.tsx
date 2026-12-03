@@ -25,7 +25,11 @@ import {
   AlignmentType,
 } from "docx";
 import { saveAs } from "file-saver";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 const StudyEvaluationRow = ({
   sol,
@@ -230,6 +234,7 @@ export const StudyEvaluationModule = ({
   studyEvaluations,
   setStudyEvaluations,
   user,
+  unitTree = [],
 }: any) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -268,8 +273,13 @@ export const StudyEvaluationModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(soldiers.map((s: Soldier) => s.unit).filter(Boolean))),
-    [soldiers],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
@@ -432,7 +442,7 @@ export const StudyEvaluationModule = ({
     setStudyEvaluations((prev: any[]) => {
       let nextEvals = [...prev];
 
-      prevEvals.forEach((prevEval) => {
+      prevEvals.forEach((prevEval: any) => {
         const curIdx = nextEvals.findIndex((e) => {
           const matchBase =
             String(e.service_id) === String(prevEval.service_id) &&

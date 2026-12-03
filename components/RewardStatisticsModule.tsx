@@ -15,14 +15,21 @@ import {
   X,
 } from "lucide-react";
 import * as XLSX from "xlsx";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
+import { Unit } from "@/src/type/units";
 
 interface RewardStatisticsModuleProps {
   soldiers: Soldier[];
+  unitTree?: Unit[];
 }
 
 export const RewardStatisticsModule = ({
   soldiers,
+  unitTree = [],
 }: RewardStatisticsModuleProps) => {
   // PHÂN MỤC: "statistics" (Thống kê) hoặc "tenure" (Khen thưởng niên hạn)
   const [activeSection, setActiveSection] = useState<"statistics" | "tenure">(
@@ -84,8 +91,13 @@ export const RewardStatisticsModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(rewardList.map((item) => item.unit).filter(Boolean))),
-    [rewardList],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...rewardList.map((item) => item.unit).filter(Boolean),
+        ]),
+      ),
+    [rewardList, unitTree],
   );
   const availableYears = useMemo(
     () =>

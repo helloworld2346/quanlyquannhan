@@ -7,8 +7,9 @@ import {
   EvalPeriodType,
 } from "../types";
 import { Calendar } from "lucide-react";
+import { flattenUnitNames } from "../unitHelper";
 
-export const Dashboard = ({ soldiers, evaluations }: any) => {
+export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
   const [filterUnit, setFilterUnit] = useState("ALL");
   const [filterCategory, setFilterCategory] = useState("ALL");
   const [selectedCategory, setSelectedCategory] =
@@ -21,8 +22,14 @@ export const Dashboard = ({ soldiers, evaluations }: any) => {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
 
   const availableUnits = useMemo(
-    () => Array.from(new Set(soldiers.map((s: any) => s.unit).filter(Boolean))),
-    [soldiers],
+    () =>
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ]),
+      ),
+    [soldiers, unitTree],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),

@@ -45,7 +45,11 @@ import {
 } from "docx";
 import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import {
+  isUnitMatch,
+  buildUnitFilterOptions,
+  flattenUnitNames,
+} from "../unitHelper";
 
 const QncnEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
   const classification = currentEval?.classification || QncnClassification.TOT;
@@ -106,6 +110,7 @@ export const QncnModule = ({
   soldiers,
   qncnEvaluations,
   setQncnEvaluations,
+  unitTree = [],
 }: any) => {
   const [activeTab, setActiveTab] = useState<"stats" | "eval">("stats");
   const [searchTerm, setSearchTerm] = useState("");
@@ -126,8 +131,13 @@ export const QncnModule = ({
 
   const availableUnits = useMemo(
     () =>
-      Array.from(new Set(qncnList.map((s: Soldier) => s.unit).filter(Boolean))),
-    [qncnList],
+      Array.from(
+        new Set([
+          ...flattenUnitNames(unitTree),
+          ...qncnList.map((s: Soldier) => s.unit).filter(Boolean), // giữ tên biến list hiện có
+        ]),
+      ),
+    [qncnList, unitTree],
   );
   const unitFilterOptions = useMemo(
     () => buildUnitFilterOptions(availableUnits),
