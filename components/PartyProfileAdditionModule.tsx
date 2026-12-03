@@ -1715,7 +1715,7 @@ export const PartyProfileAdditionModule = ({
                             {soldier?.unit || "---"}
                           </td>
                           <td className="px-6 py-4 text-right">
-                            <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => handleExportWord(item)}
                                 className="p-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg hover:bg-green-400/30 transition"

@@ -486,14 +486,12 @@ export const PartyMemberModule = ({
           </button>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-
           {/* Nhóm nút xuất dữ liệu */}
           <div className="flex flex-wrap items-center gap-2 ml-auto">
-
             {activeTab === "list" ? (
-                <button
-                    onClick={handleExportExcel}
-                    className="
+              <button
+                onClick={handleExportExcel}
+                className="
               flex items-center justify-center gap-2
               px-4 py-2.5 rounded-xl
               bg-gradient-to-r from-emerald-500/15 to-green-500/10
@@ -506,14 +504,14 @@ export const PartyMemberModule = ({
               hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]
               active:scale-95
             "
-                >
-                  <FileSpreadsheet size={17} />
-                  <span>Xuất Excel</span>
-                </button>
+              >
+                <FileSpreadsheet size={17} />
+                <span>Xuất Excel</span>
+              </button>
             ) : (
-                <button
-                    onClick={handleExportWord}
-                    className="
+              <button
+                onClick={handleExportWord}
+                className="
               flex items-center justify-center gap-2
               px-4 py-2.5 rounded-xl
               bg-gradient-to-r from-blue-500/15 to-cyan-500/10
@@ -526,15 +524,15 @@ export const PartyMemberModule = ({
               hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]
               active:scale-95
             "
-                >
-                  <FileText size={17} />
-                  <span>Xuất Word</span>
-                </button>
+              >
+                <FileText size={17} />
+                <span>Xuất Word</span>
+              </button>
             )}
 
             <button
-                onClick={() => alert("Lưu dữ liệu thành công!")}
-                className="
+              onClick={() => alert("Lưu dữ liệu thành công!")}
+              className="
             flex items-center justify-center gap-2
             px-4 py-2.5 rounded-xl
             bg-gradient-to-r from-red-500/15 to-rose-500/10
@@ -554,21 +552,18 @@ export const PartyMemberModule = ({
           </div>
         </div>
 
-
-
         {activeTab !== "addition" && (
-            <div className="w-full flex flex-col gap-4">
+          <div className="w-full flex flex-col gap-4">
+            {/* HÀNG 1: KHU VỰC THAO TÁC */}
 
-              {/* HÀNG 1: KHU VỰC THAO TÁC */}
+            {/* ĐƯỜNG PHÂN CÁCH */}
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-              {/* ĐƯỜNG PHÂN CÁCH */}
-              <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-              {/* HÀNG 2: TÌM KIẾM VÀ BỘ LỌC */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
-
-                {/* Tìm kiếm */}
-                <div className="
+            {/* HÀNG 2: TÌM KIẾM VÀ BỘ LỌC */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+              {/* Tìm kiếm */}
+              <div
+                className="
         xl:col-span-2
         flex items-center min-w-0
         bg-gradient-to-r from-blue-950/50 via-blue-900/40 to-cyan-950/40
@@ -578,119 +573,115 @@ export const PartyMemberModule = ({
         focus-within:border-cyan-400/60
         focus-within:shadow-[0_0_12px_rgba(34,211,238,0.12)]
         transition-all
-      ">
-                  <Search
-                      className="text-cyan-300 mr-3 shrink-0"
-                      size={19}
-                  />
-                  <input
-                      type="text"
-                      placeholder="Tìm tên, số hiệu..."
-                      className="
+      "
+              >
+                <Search className="text-cyan-300 mr-3 shrink-0" size={19} />
+                <input
+                  type="text"
+                  placeholder="Tìm tên, số hiệu..."
+                  className="
             flex-1 min-w-0
             bg-transparent outline-none
             text-sm font-semibold text-white
             placeholder-white/40
           "
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                  />
-                </div>
-
-                {/* Lọc đơn vị */}
-                <select
-                    value={filterUnit}
-                    onChange={(e) => setFilterUnit(e.target.value)}
-                    className="
-          w-full min-w-0 px-3 py-3 rounded-xl
-          border border-white/20
-          bg-[#102746]/90 text-yellow-300
-          text-xs font-bold outline-none
-          cursor-pointer
-          hover:border-cyan-400/50
-          focus:border-cyan-400
-          transition-all
-        "
-                >
-                  <option value="ALL">Đơn vị: Tất cả</option>
-                  {unitFilterOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                  ))}
-                </select>
-
-                {/* Lọc chi bộ */}
-                <select
-                    value={filterPartyCell}
-                    onChange={(e) => setFilterPartyCell(e.target.value)}
-                    className="
-          w-full min-w-0 px-3 py-3 rounded-xl
-          border border-white/20
-          bg-[#102746]/90 text-yellow-300
-          text-xs font-bold outline-none
-          cursor-pointer
-          hover:border-cyan-400/50
-          focus:border-cyan-400
-          transition-all
-        "
-                >
-                  <option value="ALL">Chi bộ: Tất cả</option>
-                  {availablePartyCells.map((c: any) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                  ))}
-                </select>
-
-                {/* Lọc đối tượng */}
-                <select
-                    value={filterCategory}
-                    onChange={(e) => setFilterCategory(e.target.value)}
-                    className="
-          w-full min-w-0 px-3 py-3 rounded-xl
-          border border-white/20
-          bg-[#102746]/90 text-yellow-300
-          text-xs font-bold outline-none
-          cursor-pointer
-          hover:border-cyan-400/50
-          focus:border-cyan-400
-          transition-all
-        "
-                >
-                  <option value="ALL">Đối tượng: Tất cả</option>
-                  {Object.values(SoldierCategory).map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                  ))}
-                </select>
-
-                {/* Lọc sinh hoạt */}
-                <select
-                    value={filterTransfer}
-                    onChange={(e) => setFilterTransfer(e.target.value)}
-                    className="
-          w-full min-w-0 px-3 py-3 rounded-xl
-          border border-white/20
-          bg-[#102746]/90 text-yellow-300
-          text-xs font-bold outline-none
-          cursor-pointer
-          hover:border-cyan-400/50
-          focus:border-cyan-400
-          transition-all
-        "
-                >
-                  <option value="ALL">Sinh hoạt: Tất cả</option>
-                  <option value="Nội bộ">Nội bộ</option>
-                  <option value="Chuyển đến">Chuyển đến</option>
-                  <option value="Chuyển đi">Chuyển đi</option>
-                </select>
-
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
               </div>
-            </div>
-        )}
 
+              {/* Lọc đơn vị */}
+              <select
+                value={filterUnit}
+                onChange={(e) => setFilterUnit(e.target.value)}
+                className="
+          w-full min-w-0 px-3 py-3 rounded-xl
+          border border-white/20
+          bg-[#102746]/90 text-yellow-300
+          text-xs font-bold outline-none
+          cursor-pointer
+          hover:border-cyan-400/50
+          focus:border-cyan-400
+          transition-all
+        "
+              >
+                <option value="ALL">Đơn vị: Tất cả</option>
+                {unitFilterOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+
+              {/* Lọc chi bộ */}
+              <select
+                value={filterPartyCell}
+                onChange={(e) => setFilterPartyCell(e.target.value)}
+                className="
+          w-full min-w-0 px-3 py-3 rounded-xl
+          border border-white/20
+          bg-[#102746]/90 text-yellow-300
+          text-xs font-bold outline-none
+          cursor-pointer
+          hover:border-cyan-400/50
+          focus:border-cyan-400
+          transition-all
+        "
+              >
+                <option value="ALL">Chi bộ: Tất cả</option>
+                {availablePartyCells.map((c: any) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+
+              {/* Lọc đối tượng */}
+              <select
+                value={filterCategory}
+                onChange={(e) => setFilterCategory(e.target.value)}
+                className="
+          w-full min-w-0 px-3 py-3 rounded-xl
+          border border-white/20
+          bg-[#102746]/90 text-yellow-300
+          text-xs font-bold outline-none
+          cursor-pointer
+          hover:border-cyan-400/50
+          focus:border-cyan-400
+          transition-all
+        "
+              >
+                <option value="ALL">Đối tượng: Tất cả</option>
+                {Object.values(SoldierCategory).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+
+              {/* Lọc sinh hoạt */}
+              <select
+                value={filterTransfer}
+                onChange={(e) => setFilterTransfer(e.target.value)}
+                className="
+          w-full min-w-0 px-3 py-3 rounded-xl
+          border border-white/20
+          bg-[#102746]/90 text-yellow-300
+          text-xs font-bold outline-none
+          cursor-pointer
+          hover:border-cyan-400/50
+          focus:border-cyan-400
+          transition-all
+        "
+              >
+                <option value="ALL">Sinh hoạt: Tất cả</option>
+                <option value="Nội bộ">Nội bộ</option>
+                <option value="Chuyển đến">Chuyển đến</option>
+                <option value="Chuyển đi">Chuyển đi</option>
+              </select>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* BODY CONTENT */}
@@ -756,7 +747,7 @@ export const PartyMemberModule = ({
                     </td>
 
                     <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => setDetailSoldier(s)}
                           className="p-2 text-blue-400 bg-blue-400/10 border border-blue-400/20 rounded-lg hover:bg-blue-400/30 transition"

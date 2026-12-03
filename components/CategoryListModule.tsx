@@ -11,7 +11,8 @@ import {
   Eye,
   Edit,
   Plus,
-  Trash2, ChevronDown,
+  Trash2,
+  ChevronDown,
 } from "lucide-react";
 import {
   BarChart,
@@ -367,25 +368,25 @@ export const CategoryListModule = ({
         {/* Tabs — Full width chia đôi đều trên mobile, tự co gọn từ sm trở lên */}
         <div className="flex w-full sm:w-auto self-start xl:self-auto bg-white/5 p-1 rounded-xl shrink-0 border border-white/10">
           <button
-              type="button"
-              onClick={() => setActiveTab("list")}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
-                  activeTab === "list"
-                      ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                      : "text-white/60 hover:text-white border border-transparent"
-              }`}
+            type="button"
+            onClick={() => setActiveTab("list")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
+              activeTab === "list"
+                ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                : "text-white/60 hover:text-white border border-transparent"
+            }`}
           >
             <Users size={16} className="shrink-0" />
             <span>Danh sách</span>
           </button>
           <button
-              type="button"
-              onClick={() => setActiveTab("stats")}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
-                  activeTab === "stats"
-                      ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                      : "text-white/60 hover:text-white border border-transparent"
-              }`}
+            type="button"
+            onClick={() => setActiveTab("stats")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
+              activeTab === "stats"
+                ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                : "text-white/60 hover:text-white border border-transparent"
+            }`}
           >
             <PieChart size={16} className="shrink-0" />
             <span>Thống kê chi tiết</span>
@@ -398,11 +399,11 @@ export const CategoryListModule = ({
           <div className="flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 sm:px-4 py-2.5 shadow-inner focus-within:border-yellow-400/50 transition-all w-full md:flex-1 md:min-w-[200px]">
             <Search className="text-white/70 mr-2 shrink-0" size={18} />
             <input
-                type="text"
-                placeholder="Tìm tên, chức vụ, số hiệu..."
-                className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+              type="text"
+              placeholder="Tìm tên, chức vụ, số hiệu..."
+              className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
 
@@ -410,47 +411,47 @@ export const CategoryListModule = ({
           <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full md:w-auto shrink-0">
             <div className="relative min-w-0 sm:w-[160px] lg:w-[150px]">
               <select
-                  value={filterUnit}
-                  onChange={(e) => setFilterUnit(e.target.value)}
-                  className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
+                value={filterUnit}
+                onChange={(e) => setFilterUnit(e.target.value)}
+                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
               >
                 <option value="ALL" className="bg-zinc-900 text-white">
                   Đơn vị: Tất cả
                 </option>
                 {unitFilterOptions.map((opt) => (
-                    <option
-                        key={opt.value}
-                        value={opt.value}
-                        className="bg-zinc-900 text-white"
-                    >
-                      {opt.label}
-                    </option>
+                  <option
+                    key={opt.value}
+                    value={opt.value}
+                    className="bg-zinc-900 text-white"
+                  >
+                    {opt.label}
+                  </option>
                 ))}
               </select>
               <ChevronDown
-                  size={14}
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
+                size={14}
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
               />
             </div>
 
             <div className="relative min-w-0 sm:w-[150px] lg:w-[140px]">
               <select
-                  value={filterRank}
-                  onChange={(e) => setFilterRank(e.target.value)}
-                  className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
+                value={filterRank}
+                onChange={(e) => setFilterRank(e.target.value)}
+                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
               >
                 <option value="ALL" className="bg-zinc-900 text-white">
                   Cấp bậc: Tất cả
                 </option>
                 {availableRanks.map((r: any) => (
-                    <option key={r} value={r} className="bg-zinc-900 text-white">
-                      {r}
-                    </option>
+                  <option key={r} value={r} className="bg-zinc-900 text-white">
+                    {r}
+                  </option>
                 ))}
               </select>
               <ChevronDown
-                  size={14}
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
+                size={14}
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
               />
             </div>
           </div>
@@ -458,30 +459,30 @@ export const CategoryListModule = ({
           {/* Nút chức năng — Dàn đều trên mobile, thu gọn thành icon trên lg, hiện chữ lại ở 2xl */}
           <div className="flex items-center gap-2 w-full lg:w-auto shrink-0 justify-end">
             {canEdit && (
-                <button
-                    type="button"
-                    onClick={handleAddSoldier}
-                    className="flex-1 lg:flex-none bg-yellow-400 hover:bg-yellow-500 text-black px-3 sm:px-3.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                    title="Thêm mới quân nhân"
-                >
-                  <Plus size={16} className="shrink-0" />
-                  <span className="lg:hidden 2xl:inline">Thêm mới</span>
-                </button>
+              <button
+                type="button"
+                onClick={handleAddSoldier}
+                className="flex-1 lg:flex-none bg-yellow-400 hover:bg-yellow-500 text-black px-3 sm:px-3.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                title="Thêm mới quân nhân"
+              >
+                <Plus size={16} className="shrink-0" />
+                <span className="lg:hidden 2xl:inline">Thêm mới</span>
+              </button>
             )}
             <button
-                type="button"
-                onClick={handleExportExcel}
-                className="flex-1 lg:flex-none bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
-                title="Xuất Excel"
+              type="button"
+              onClick={handleExportExcel}
+              className="flex-1 lg:flex-none bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/50 text-green-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+              title="Xuất Excel"
             >
               <FileSpreadsheet size={16} className="shrink-0" />
               <span className="lg:hidden">Xuất Excel</span>
             </button>
             <button
-                type="button"
-                onClick={handleExportWord}
-                className="flex-1 lg:flex-none bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
-                title="Xuất Word"
+              type="button"
+              onClick={handleExportWord}
+              className="flex-1 lg:flex-none bg-white/5 hover:bg-blue-500/10 border border-white/10 hover:border-blue-400/50 text-blue-400 px-3 sm:px-3.5 lg:p-2.5 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+              title="Xuất Word"
             >
               <FileText size={16} className="shrink-0" />
               <span className="lg:hidden">Xuất Word</span>
@@ -550,7 +551,7 @@ export const CategoryListModule = ({
                         </div>
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setDetailSoldier(s)}
                             className="p-2 text-blue-400 bg-blue-400/10 border border-blue-400/20 rounded-lg hover:bg-blue-400/30 transition"

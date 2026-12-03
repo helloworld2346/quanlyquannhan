@@ -505,7 +505,7 @@ const UnitManagement = ({ onUnitsChanged }: UnitManagementProps) => {
                 {unit.isActive ? "Hoạt động" : "Ngừng hoạt động"}
               </span>
 
-              <div className="flex items-center gap-1 opacity-100 sm:opacity-60 sm:group-hover:opacity-100 transition">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
                   title="Thêm đơn vị trực thuộc"
@@ -517,7 +517,6 @@ const UnitManagement = ({ onUnitsChanged }: UnitManagementProps) => {
                 >
                   <Plus size={17} />
                 </button>
-
                 <button
                   type="button"
                   title="Chỉnh sửa"
@@ -529,7 +528,6 @@ const UnitManagement = ({ onUnitsChanged }: UnitManagementProps) => {
                 >
                   <Edit size={16} />
                 </button>
-
                 <button
                   type="button"
                   title="Xóa đơn vị"

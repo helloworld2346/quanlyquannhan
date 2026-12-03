@@ -8,6 +8,7 @@ export interface ElectronAPI {
   getNetworkConfig: () => Promise<{
     mode: "HOST" | "CLIENT";
     serverUrl?: string;
+    hostPort?: number;
   } | null>;
   setNetworkConfig: (config: any) => Promise<any>;
   testConnection: (serverUrl: string) => Promise<any>;

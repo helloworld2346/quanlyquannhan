@@ -42,7 +42,6 @@ const GRID = (
   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
 );
 
-// Card chỉ số tổ chức
 const OrgStatCard = ({
   label,
   sub,
@@ -66,12 +65,28 @@ const OrgStatCard = ({
       <span className="text-white/40">{icon}</span>
     </div>
     {isEditing ? (
-      <input
-        type="number"
-        value={value}
-        onChange={(e) => onChange(Math.max(0, parseInt(e.target.value) || 0))}
-        className="text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 w-full outline-none focus:border-yellow-400"
-      />
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => onChange(Math.max(0, value - 1))}
+          className="shrink-0 w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-red-500/30 border border-white/20 hover:border-red-400/50 rounded-xl text-white font-black text-lg transition-all active:scale-90"
+        >
+          −
+        </button>
+        <input
+          type="number"
+          value={value}
+          onChange={(e) => onChange(Math.max(0, parseInt(e.target.value) || 0))}
+          className="flex-1 min-w-0 text-center text-4xl font-black text-yellow-400 bg-white/10 border border-white/20 rounded-xl px-3 py-1 outline-none focus:border-yellow-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        />
+        <button
+          type="button"
+          onClick={() => onChange(value + 1)}
+          className="shrink-0 w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-green-500/30 border border-white/20 hover:border-green-400/50 rounded-xl text-white font-black text-lg transition-all active:scale-90"
+        >
+          +
+        </button>
+      </div>
     ) : (
       <p className="text-4xl font-black text-yellow-400 drop-shadow-sm">
         {value}
@@ -81,7 +96,6 @@ const OrgStatCard = ({
   </div>
 );
 
-// Card cơ cấu đảng viên
 const MemberStatCard = ({
   label,
   value,
@@ -98,7 +112,7 @@ const MemberStatCard = ({
   <div
     className={`backdrop-blur-md p-6 rounded-3xl shadow-lg text-center flex flex-col justify-center items-center ${
       highlight
-        ? "border border-red-500/30 bg-red-500/5"
+        ? "bg-yellow-400/10 border border-yellow-400/40 shadow-[0_0_20px_rgba(250,204,21,0.15)]"
         : "bg-white/10 border border-white/10"
     }`}
   >
@@ -108,7 +122,7 @@ const MemberStatCard = ({
     </p>
     <p
       className={`font-black ${
-        highlight ? "text-4xl text-white" : "text-3xl text-yellow-400"
+        highlight ? "text-4xl text-yellow-400" : "text-3xl text-yellow-400"
       }`}
     >
       {value}
@@ -358,7 +372,7 @@ export const PartyStatisticsModule = ({
           onChange={setDbBoPhan}
         />
         <OrgStatCard
-          label="Tổng số chi bộ trực thuộc đảng bộ cơ sở"
+          label="Tổng số chi bộ trực thuộc ĐBCS"
           sub="Các chi bộ cơ sở trực thuộc"
           value={cbTrucThuoc}
           icon={<Layers size={18} />}
@@ -430,37 +444,6 @@ export const PartyStatisticsModule = ({
           </ResponsiveContainer>
         </ChartCard>
 
-            <div className="overflow-y-auto max-h-[250px] custom-scrollbar space-y-3">
-              {stats.list30.length > 0 ? (
-                stats.list30.map((s) => (
-                  <div
-                    key={s.id}
-                    className="bg-white/5 border border-white/10 p-4 rounded-2xl flex justify-between items-center hover:bg-white/10 transition-colors"
-                  >
-                    <div>
-                      <p className="text-sm font-black text-white uppercase">
-                        {s.fullname_birth}
-                      </p>
-                      <p className="text-[10px] text-gray-400 font-bold mt-0.5">
-                        Đơn vị: {s.unit} | Cấp bậc: {s.rank}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-yellow-400 font-black">
-                        Ngày vào Đảng: {s.party_date}
-                      </p>
-                      <p className="text-[9px] text-gray-500 font-bold mt-0.5">
-                        Số thẻ: {s.party_card_number || "Chưa cấp"}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center text-[15D8B3] italic py-10">
-                  Không có Đảng viên nào đến hạn 30 năm tuổi Đảng trong năm nay.
-                </div>
-              )}
-            </div>
         <ChartCard
           title="Số Đảng viên kết nạp theo năm"
           icon={<TrendingUp size={18} />}
