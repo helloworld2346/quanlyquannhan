@@ -26,7 +26,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import { Unit } from "@/src/type/units";
+import { Unit } from "../src/type/units";
 
 interface PartyStatisticsModuleProps {
   soldiers: Soldier[];

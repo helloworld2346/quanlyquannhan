@@ -21,9 +21,10 @@ import {
 import { saveAs } from "file-saver";
 import {
   isUnitMatch,
-  buildUnitFilterOptions,
+  buildFlatUnits,
   flattenUnitNames,
 } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 // --- ROW ĐÁNH GIÁ ĐẢNG VIÊN (CÁ NHÂN) CÓ CHỐNG GIẬT LAG ---
 const PartyEvaluationRow = React.memo(({ sol, currentEval, onUpdate }: any) => {
@@ -193,9 +194,9 @@ export const PartyEvaluationModule = ({
       ),
     [soldiers, unitTree],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
 
   // TỰ ĐỘNG GOM DANH SÁCH CHI BỘ DỰA VÀO TRƯỜNG "party_activity_place"
@@ -650,18 +651,14 @@ export const PartyEvaluationModule = ({
           {/* ẨN BỘ LỌC NẾU ĐANG ĐÁNH GIÁ TẬP THỂ */}
           {evalMode === "individual" && (
             <>
-              <select
+              <UnitTreeSelect
+                units={flatUnits}
                 value={filterUnit}
-                onChange={(e) => setFilterUnit(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px]"
-              >
-                <option value="ALL">Đơn vị: Tất cả</option>
-                {unitFilterOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setFilterUnit}
+                allowAll
+                allLabel="Đơn vị: Tất cả"
+                className="w-full sm:w-[220px]"
+              />
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}

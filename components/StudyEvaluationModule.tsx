@@ -27,9 +27,10 @@ import {
 import { saveAs } from "file-saver";
 import {
   isUnitMatch,
-  buildUnitFilterOptions,
+  buildFlatUnits,
   flattenUnitNames,
 } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const StudyEvaluationRow = ({
   sol,
@@ -281,9 +282,9 @@ export const StudyEvaluationModule = ({
       ),
     [soldiers, unitTree],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
@@ -719,18 +720,14 @@ export const StudyEvaluationModule = ({
               className="w-full bg-transparent text-white text-xs font-bold outline-none "
             />
           </div>
-          <select
+          <UnitTreeSelect
+            units={flatUnits}
             value={filterUnit}
-            onChange={(e) => setFilterUnit(e.target.value)}
-            className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px]"
-          >
-            <option value="ALL">Đơn vị: Tất cả</option>
-            {unitFilterOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            onChange={setFilterUnit}
+            allowAll
+            allLabel="Đơn vị: Tất cả"
+            className="w-full sm:w-[220px]"
+          />
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}

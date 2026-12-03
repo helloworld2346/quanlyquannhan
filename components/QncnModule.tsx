@@ -47,9 +47,10 @@ import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import {
   isUnitMatch,
-  buildUnitFilterOptions,
+  buildFlatUnits,
   flattenUnitNames,
 } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const QncnEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
   const classification = currentEval?.classification || QncnClassification.TOT;
@@ -139,9 +140,9 @@ export const QncnModule = ({
       ),
     [qncnList, unitTree],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
@@ -747,21 +748,17 @@ export const QncnModule = ({
         </div>
 
         <div className="flex flex-wrap gap-2 w-full xl:w-auto flex-1 justify-end">
-          <select
+          <UnitTreeSelect
+            units={flatUnits}
             value={filterUnit}
-            onChange={(e) => {
-              setFilterUnit(e.target.value);
+            onChange={(value) => {
+              setFilterUnit(value);
               setSelectedCategory(null);
             }}
-            className="px-5 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate max-w-[200px] shadow-inner"
-          >
-            <option value="ALL">Đơn vị: Tất cả</option>
-            {unitFilterOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            allowAll
+            allLabel="Đơn vị: Tất cả"
+            className="w-full sm:w-[220px]"
+          />
 
           {activeTab === "eval" && (
             <div className="flex-1 flex items-center bg-white/10 border border-white/20 rounded-xl px-4 py-3 shadow-inner focus-within:border-yellow-400/50 transition-colors min-w-[150px]">

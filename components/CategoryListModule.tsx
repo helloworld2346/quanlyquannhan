@@ -42,7 +42,8 @@ import {
 import { saveAs } from "file-saver";
 import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import { isUnitMatch, buildFlatUnits } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const FIELD_MAP: Record<string, keyof Soldier> = {
   "Họ tên khai sinh": "fullname_birth",
@@ -157,9 +158,9 @@ export const CategoryListModule = ({
       ),
     [categorySoldiers],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
 
   const filteredSoldiers = useMemo(() => {
@@ -410,24 +411,14 @@ export const CategoryListModule = ({
           {/* Cụm 2 Select Lọc — Chia đôi 50/50 trên mobile, cố định chiều rộng trên lg+ */}
           <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full md:w-auto shrink-0">
             <div className="relative min-w-0 sm:w-[160px] lg:w-[150px]">
-              <select
+              <UnitTreeSelect
+                units={flatUnits}
                 value={filterUnit}
-                onChange={(e) => setFilterUnit(e.target.value)}
-                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate"
-              >
-                <option value="ALL" className="bg-zinc-900 text-white">
-                  Đơn vị: Tất cả
-                </option>
-                {unitFilterOptions.map((opt) => (
-                  <option
-                    key={opt.value}
-                    value={opt.value}
-                    className="bg-zinc-900 text-white"
-                  >
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setFilterUnit}
+                allowAll
+                allLabel="Đơn vị: Tất cả"
+                className="w-full sm:w-[220px]"
+              />
               <ChevronDown
                 size={14}
                 className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"

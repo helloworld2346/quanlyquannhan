@@ -7,7 +7,8 @@ import {
   EvalPeriodType,
 } from "../types";
 import { Calendar } from "lucide-react";
-import { flattenUnitNames } from "../unitHelper";
+import { buildFlatUnits, flattenUnitNames } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -30,6 +31,10 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
         ]),
       ),
     [soldiers, unitTree],
+  );
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
@@ -124,20 +129,14 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
       <div className="bg-white/10 backdrop-blur-md p-10 rounded-[3rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] transition-all relative z-20">
         {/* BỘ LỌC ĐƠN VỊ & ĐỐI TƯỢNG */}
         <div className="flex flex-wrap gap-4 mb-8 justify-end">
-          <select
+          <UnitTreeSelect
+            units={flatUnits}
             value={filterUnit}
-            onChange={(e) => setFilterUnit(e.target.value)}
-            className="px-5 py-3 rounded-xl border border-white/20 bg-white/10 text-yellow-400 font-bold text-xs outline-none shadow-inner cursor-pointer hover:bg-black/60 transition-colors appearance-none"
-          >
-            <option value="ALL" className="bg-gray-900 text-white">
-              Đơn vị: Tất cả
-            </option>
-            {availableUnits.map((u: any) => (
-              <option key={u} value={u} className="bg-gray-900 text-white">
-                {u}
-              </option>
-            ))}
-          </select>
+            onChange={setFilterUnit}
+            allowAll
+            allLabel="Đơn vị: Tất cả"
+            className="w-full sm:w-[220px]"
+          />
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}

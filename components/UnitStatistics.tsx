@@ -11,9 +11,10 @@ import {
 } from "lucide-react";
 import {
   isUnitMatch,
-  buildUnitFilterOptions,
+  buildFlatUnits,
   flattenUnitNames,
 } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 import {
   BarChart,
@@ -31,7 +32,7 @@ import {
   RadialBar,
   PolarAngleAxis,
 } from "recharts";
-import { Unit } from "@/src/type/units";
+import { Unit } from "../src/type/units";
 
 // ===== Shared styles =====
 const TOOLTIP_STYLE = {
@@ -72,9 +73,9 @@ export const UnitStatistics = ({
       ),
     [soldiers, unitTree],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
 
   const filtered = useMemo(
@@ -248,18 +249,14 @@ export const UnitStatistics = ({
         </div>
 
         <div className="flex gap-3">
-          <select
+          <UnitTreeSelect
+            units={flatUnits}
             value={filterUnit}
-            onChange={(e) => setFilterUnit(e.target.value)}
-            className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 font-bold text-xs outline-none shadow-inner cursor-pointer appearance-none"
-          >
-            <option value="ALL">Đơn vị: Tất cả</option>
-            {unitFilterOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            onChange={setFilterUnit}
+            allowAll
+            allLabel="Đơn vị: Tất cả"
+            className="w-full sm:w-[220px]"
+          />
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}

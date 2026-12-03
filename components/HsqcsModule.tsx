@@ -34,9 +34,10 @@ import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import {
   isUnitMatch,
-  buildUnitFilterOptions,
+  buildFlatUnits,
   flattenUnitNames,
 } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 // --- ROW ĐÁNH GIÁ CÁ NHÂN ---
 const HsqcsEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
@@ -187,9 +188,9 @@ export const HsqcsModule = ({
       ),
     [unionList, unitTree],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
 
   // DANH SÁCH CHI ĐOÀN DÙNG CHO CẢ LỌC VÀ ĐÁNH GIÁ TẬP THỂ
@@ -750,21 +751,17 @@ export const HsqcsModule = ({
           {/* ẨN BỘ LỌC ĐƠN VỊ VÀ ĐỐI TƯỢNG NẾU ĐANG Ở MÀN HÌNH ĐÁNH GIÁ TẬP THỂ */}
           {(activeTab === "stats" || evalMode === "individual") && (
             <>
-              <select
+              <UnitTreeSelect
+                units={flatUnits}
                 value={filterUnit}
-                onChange={(e) => {
-                  setFilterUnit(e.target.value);
+                onChange={(value) => {
+                  setFilterUnit(value);
                   setSelectedCategory(null);
                 }}
-                className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-[10px] font-bold outline-none cursor-pointer appearance-none truncate max-w-[150px] shadow-inner uppercase tracking-wider"
-              >
-                <option value="ALL">Đơn vị: Tất cả</option>
-                {unitFilterOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                allowAll
+                allLabel="Đơn vị: Tất cả"
+                className="w-full sm:w-[220px]"
+              />
               <select
                 value={filterCategory}
                 onChange={(e) => {

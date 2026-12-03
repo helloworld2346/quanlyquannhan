@@ -29,7 +29,8 @@ import { saveAs } from "file-saver";
 import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import { PartyProfileAdditionModule } from "./PartyProfileAdditionModule";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import { isUnitMatch, buildFlatUnits } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const FIELD_MAP: Record<string, keyof Soldier> = {
   "Họ tên khai sinh": "fullname_birth",
@@ -127,12 +128,16 @@ export const PartyMemberModule = ({
 
   const allUnits = useMemo(
     () =>
-      Array.from(new Set(soldiers.map((s: Soldier) => s.unit).filter(Boolean))),
+      Array.from(
+        new Set<string>(
+          soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ),
+      ),
     [soldiers],
   );
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(allUnits),
-    [allUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, allUnits),
+    [unitTree, allUnits],
   );
 
   // --- MỚI: LẤY DANH SÁCH CHI BỘ HIỆN CÓ ---
@@ -591,27 +596,14 @@ export const PartyMemberModule = ({
               </div>
 
               {/* Lọc đơn vị */}
-              <select
+              <UnitTreeSelect
+                units={flatUnits}
                 value={filterUnit}
-                onChange={(e) => setFilterUnit(e.target.value)}
-                className="
-          w-full min-w-0 px-3 py-3 rounded-xl
-          border border-white/20
-          bg-[#102746]/90 text-yellow-300
-          text-xs font-bold outline-none
-          cursor-pointer
-          hover:border-cyan-400/50
-          focus:border-cyan-400
-          transition-all
-        "
-              >
-                <option value="ALL">Đơn vị: Tất cả</option>
-                {unitFilterOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setFilterUnit}
+                allowAll
+                allLabel="Đơn vị: Tất cả"
+                className="w-full sm:w-[220px]"
+              />
 
               {/* Lọc chi bộ */}
               <select

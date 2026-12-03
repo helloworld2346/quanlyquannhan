@@ -233,3 +233,57 @@ export function flattenUnitNames(unitTree: any[]): string[] {
   walk(null, new Set());
   return result;
 }
+
+export function buildFlatUnits(
+  unitTree: any[] | undefined,
+  fallbackNames: string[] = [],
+): {
+  id: string;
+  name: string;
+  depth: number;
+  hasChildren: boolean;
+  ancestors: string[];
+}[] {
+  if (!unitTree?.length) {
+    return fallbackNames.map((name, i) => ({
+      id: `flat-${i}`,
+      name,
+      depth: 0,
+      hasChildren: false,
+      ancestors: [],
+    }));
+  }
+
+  const result: {
+    id: string;
+    name: string;
+    depth: number;
+    hasChildren: boolean;
+    ancestors: string[];
+  }[] = [];
+  const childrenOf = (parentId: string | null) =>
+    unitTree.filter(
+      (unit: any) => unit.parentId === parentId && unit.isActive !== false,
+    );
+  const walk = (
+    parentId: string | null,
+    depth: number,
+    ancestors: string[],
+    visited: Set<string>,
+  ) => {
+    childrenOf(parentId).forEach((unit: any) => {
+      if (visited.has(unit.id)) return;
+      visited.add(unit.id);
+      result.push({
+        id: unit.id,
+        name: unit.name,
+        depth,
+        hasChildren: childrenOf(unit.id).length > 0,
+        ancestors,
+      });
+      walk(unit.id, depth + 1, [...ancestors, unit.id], visited);
+    });
+  };
+  walk(null, 0, [], new Set());
+  return result;
+}

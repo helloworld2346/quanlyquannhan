@@ -11,7 +11,8 @@ import {
   Search,
 } from "lucide-react";
 import * as XLSX from "xlsx";
-import { flattenUnitNames } from "../unitHelper";
+import { buildFlatUnits, flattenUnitNames } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 export const DailyCheckModule = ({
   soldiers,
@@ -39,6 +40,10 @@ export const DailyCheckModule = ({
         ]),
       ),
     [soldiers, unitTree],
+  );
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
@@ -226,18 +231,14 @@ export const DailyCheckModule = ({
           onChange={(e) => setSearchTerm(e.target.value)}
           className="flex-1 px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white outline-none font-bold text-sm focus:border-yellow-400/50 transition-colors shadow-inner "
         />
-        <select
+        <UnitTreeSelect
+          units={flatUnits}
           value={filterUnit}
-          onChange={(e) => setFilterUnit(e.target.value)}
-          className="px-4 py-3 rounded-xl border border-white/20 bg-black/60 text-yellow-400 outline-none font-bold text-sm cursor-pointer appearance-none shadow-inner"
-        >
-          <option value="ALL">Tất cả đơn vị</option>
-          {availableUnits.map((u: any) => (
-            <option key={u} value={u}>
-              {u}
-            </option>
-          ))}
-        </select>
+          onChange={setFilterUnit}
+          allowAll
+          allLabel="Tất cả đơn vị"
+          className="w-full sm:w-[220px]"
+        />
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}

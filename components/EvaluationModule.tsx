@@ -54,7 +54,8 @@ import { saveAs } from "file-saver";
 import { FLAG_LABELS } from "../constants";
 import mammoth from "mammoth";
 import { Dashboard } from "./Dashboard";
-import { flattenUnitNames } from "../unitHelper";
+import { buildFlatUnits, flattenUnitNames } from "../unitHelper";
+import { UnitTreeSelect } from "./UnitTreeSelect";
 
 const REASON_GROUPS: Record<string, string> = {
   group1: "Nhóm 1: Nhận thức và chấp hành quan điểm đường lối của Đảng...",
@@ -1260,6 +1261,10 @@ export const EvaluationModule = ({
       ),
     [soldiers, unitTree],
   );
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
+  );
   const yearOptions = useMemo(
     () => Array.from({ length: 11 }, (_, i) => 2026 + i),
     [],
@@ -1823,30 +1828,14 @@ export const EvaluationModule = ({
             </div>
 
             <div className="grid grid-cols-2 md:flex gap-2.5 sm:gap-3 shrink-0">
-              <div className="relative min-w-0 md:w-[190px]">
-                <select
-                  value={filterUnit}
-                  onChange={(e) => setFilterUnit(e.target.value)}
-                  className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
-                >
-                  <option value="ALL" className="bg-zinc-900 text-white">
-                    Đơn vị: Tất cả
-                  </option>
-                  {availableUnits.map((u: any) => (
-                    <option
-                      key={u}
-                      value={u}
-                      className="bg-zinc-900 text-white"
-                    >
-                      {u}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  size={14}
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
-                />
-              </div>
+              <UnitTreeSelect
+                units={flatUnits}
+                value={filterUnit}
+                onChange={setFilterUnit}
+                allowAll
+                allLabel="Đơn vị: Tất cả"
+                className="w-full md:w-[190px]"
+              />
 
               <div className="relative min-w-0 md:w-[190px]">
                 <select
@@ -1927,7 +1916,11 @@ export const EvaluationModule = ({
 
       {activeSubTab === "dashboard" ? (
         <div className="pt-2 animate-in fade-in duration-500">
-          <Dashboard soldiers={soldiers} evaluations={evaluations} />
+          <Dashboard
+            soldiers={soldiers}
+            evaluations={evaluations}
+            unitTree={unitTree}
+          />
         </div>
       ) : activeSubTab === "compare" ? (
         <CompareSubTab

@@ -6,6 +6,7 @@ export interface FlatUnit {
   name: string;
   depth: number;
   hasChildren: boolean;
+  ancestors?: string[];
 }
 
 export const UnitTreeSelect = ({
@@ -51,8 +52,7 @@ export const UnitTreeSelect = ({
     () =>
       units.filter((u) => {
         if (u.depth === 0) return true;
-        // chỉ hiện khi mọi tổ tiên đều expanded — cần parentId trong FlatUnit
-        return (u as any).ancestors?.every((a: string) => expanded.has(a));
+        return u.ancestors?.every((ancestor) => expanded.has(ancestor));
       }),
     [units, expanded],
   );

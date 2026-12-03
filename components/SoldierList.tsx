@@ -16,7 +16,7 @@ import {
 import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import * as XLSX from "xlsx";
-import { isUnitMatch, buildUnitFilterOptions } from "../unitHelper";
+import { isUnitMatch, buildFlatUnits } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
 
 // BẢNG MAP DỮ LIỆU ĐỂ XUẤT VÀ NHẬP EXCEL CHÍNH XÁC
@@ -109,46 +109,22 @@ export const SoldierList = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const availableUnits = useMemo(
-    () => Array.from(new Set(soldiers.map((s: any) => s.unit).filter(Boolean))),
+    () =>
+      Array.from(
+        new Set<string>(
+          soldiers.map((s: Soldier) => s.unit).filter(Boolean),
+        ),
+      ),
     [soldiers],
   );
 
   // Đơn vị cho modal: ưu tiên cây admin, fallback tên từ soldiers
   const modalUnits = unitTree.length > 0 ? unitTree : availableUnits;
 
-  const unitFilterOptions = useMemo(
-    () => buildUnitFilterOptions(availableUnits),
-    [availableUnits],
+  const flatUnits = useMemo(
+    () => buildFlatUnits(unitTree, availableUnits),
+    [unitTree, availableUnits],
   );
-
-  // Sau dòng 118 (unitFilterOptions), thêm:
-  const flatUnits = useMemo(() => {
-    if (!unitTree?.length) return [];
-    const result: any[] = [];
-    const childrenOf = (pid: string | null) =>
-      unitTree.filter((u: any) => u.parentId === pid && u.isActive !== false);
-    const walk = (
-      pid: string | null,
-      depth: number,
-      ancestors: string[],
-      visited: Set<string>,
-    ) => {
-      childrenOf(pid).forEach((u: any) => {
-        if (visited.has(u.id)) return;
-        visited.add(u.id);
-        result.push({
-          id: u.id,
-          name: u.name,
-          depth,
-          hasChildren: childrenOf(u.id).length > 0,
-          ancestors,
-        });
-        walk(u.id, depth + 1, [...ancestors, u.id], visited);
-      });
-    };
-    walk(null, 0, [], new Set());
-    return result;
-  }, [unitTree]);
 
   const filteredSoldiers = useMemo(() => {
     return soldiers.filter((s: Soldier) => {
