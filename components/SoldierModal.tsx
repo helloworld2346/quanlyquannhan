@@ -1769,985 +1769,967 @@ export const SoldierModal = ({
 
         {/* --- CÁC SUB-MODAL THÊM MỚI QUÁ TRÌNH (Đặt ngoài form chính để tránh lỗi form lồng nhau) --- */}
         {showAddReward && (
-            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
-
-                {/* Header giống modal cha: vạch vàng + tiêu đề vàng + nút X tròn */}
-                <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
-                  <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
-                    <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
-                    <Award size={17} className="shrink-0" />
-                    <span>Thêm mới quá trình khen thưởng</span>
-                  </h4>
-                  <button
-                      type="button"
-                      onClick={() => setShowAddReward(false)}
-                      className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95"
-                      title="Đóng"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* Form nội dung với ô nhập kính mờ trắng/10 giống modal cha */}
-                <form
-                    id="reward-form"
-                    onSubmit={handleAddReward}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
+              {/* Header giống modal cha: vạch vàng + tiêu đề vàng + nút X tròn */}
+              <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
+                <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
+                  <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
+                  <Award size={17} className="shrink-0" />
+                  <span>Thêm mới quá trình khen thưởng</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setShowAddReward(false)}
+                  className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95"
+                  title="Đóng"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Năm *
-                      </label>
-                      <input
-                          type="number"
-                          required
-                          value={newReward.year}
-                          onChange={(e) =>
-                              setNewReward({
-                                ...newReward,
-                                year: Number(e.target.value),
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
+                  <X size={16} />
+                </button>
+              </div>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Số quyết định
-                      </label>
-                      <input
-                          type="text"
-                          value={newReward.decision_number}
-                          onChange={(e) =>
-                              setNewReward({
-                                ...newReward,
-                                decision_number: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                          placeholder="VD: 12/QĐ-BTL..."
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Hình thức (CQ)
-                      </label>
-                      <input
-                          type="text"
-                          value={newReward.type_cq}
-                          onChange={(e) =>
-                              setNewReward({ ...newReward, type_cq: e.target.value })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Cấp khen thưởng (CQ)
-                      </label>
-                      <input
-                          type="text"
-                          value={newReward.level_cq}
-                          onChange={(e) =>
-                              setNewReward({
-                                ...newReward,
-                                level_cq: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Hình thức (Đảng)
-                      </label>
-                      <input
-                          type="text"
-                          value={newReward.type_party}
-                          onChange={(e) =>
-                              setNewReward({
-                                ...newReward,
-                                type_party: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Cấp khen thưởng (Đảng)
-                      </label>
-                      <input
-                          type="text"
-                          value={newReward.level_party}
-                          onChange={(e) =>
-                              setNewReward({
-                                ...newReward,
-                                level_party: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
+              {/* Form nội dung với ô nhập kính mờ trắng/10 giống modal cha */}
+              <form
+                id="reward-form"
+                onSubmit={handleAddReward}
+                className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Năm *
+                    </label>
+                    <YearInput
+                      required
+                      value={newReward.year}
+                      onChange={(v) => setNewReward({ ...newReward, year: v })}
+                    />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Nội dung
+                      Số quyết định
                     </label>
-                    <textarea
-                        rows={3}
-                        value={newReward.content}
-                        onChange={(e) =>
-                            setNewReward({ ...newReward, content: e.target.value })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 min-h-[72px] font-semibold shadow-inner resize-y transition-all"
-                        placeholder="Nhập nội dung khen thưởng..."
+                    <input
+                      type="text"
+                      value={newReward.decision_number}
+                      onChange={(e) =>
+                        setNewReward({
+                          ...newReward,
+                          decision_number: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                      placeholder="VD: 12/QĐ-BTL..."
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Hình thức (CQ)
+                    </label>
+                    <input
+                      type="text"
+                      value={newReward.type_cq}
+                      onChange={(e) =>
+                        setNewReward({ ...newReward, type_cq: e.target.value })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
                     />
                   </div>
 
-                  {/* Đính kèm ảnh bằng khen / giấy khen hoặc file PDF */}
-                  <div className="space-y-1.5 pt-1">
-                    <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
-                      <span>Hình ảnh giấy khen / Bằng khen / File PDF</span>
-                      {newReward.file_name && (
-                          <span className="text-emerald-400 text-[10px] font-bold">
-                ✓ Đã đính kèm
-              </span>
-                      )}
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Cấp khen thưởng (CQ)
+                    </label>
+                    <input
+                      type="text"
+                      value={newReward.level_cq}
+                      onChange={(e) =>
+                        setNewReward({
+                          ...newReward,
+                          level_cq: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Hình thức (Đảng)
+                    </label>
+                    <input
+                      type="text"
+                      value={newReward.type_party}
+                      onChange={(e) =>
+                        setNewReward({
+                          ...newReward,
+                          type_party: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Cấp khen thưởng (Đảng)
+                    </label>
+                    <input
+                      type="text"
+                      value={newReward.level_party}
+                      onChange={(e) =>
+                        setNewReward({
+                          ...newReward,
+                          level_party: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Nội dung
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={newReward.content}
+                    onChange={(e) =>
+                      setNewReward({ ...newReward, content: e.target.value })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 min-h-[72px] font-semibold shadow-inner resize-y transition-all"
+                    placeholder="Nhập nội dung khen thưởng..."
+                  />
+                </div>
+
+                {/* Đính kèm ảnh bằng khen / giấy khen hoặc file PDF */}
+                <div className="space-y-1.5 pt-1">
+                  <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
+                    <span>Hình ảnh giấy khen / Bằng khen / File PDF</span>
+                    {newReward.file_name && (
+                      <span className="text-emerald-400 text-[10px] font-bold">
+                        ✓ Đã đính kèm
+                      </span>
+                    )}
+                  </label>
+
+                  <div className="flex items-center gap-2 min-w-0">
+                    <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
+                      <Paperclip size={14} className="shrink-0" />
+                      <span className="truncate text-[11px]">
+                        {newReward.file_name
+                          ? newReward.file_name
+                          : "Chọn ảnh hoặc file PDF..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf,.pdf"
+                        onChange={(e) => handleAttachmentChange(e, "reward")}
+                        className="hidden"
+                      />
                     </label>
 
-                    <div className="flex items-center gap-2 min-w-0">
-                      <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
-                        <Paperclip size={14} className="shrink-0" />
-                        <span className="truncate text-[11px]">
-                {newReward.file_name
-                    ? newReward.file_name
-                    : "Chọn ảnh hoặc file PDF..."}
-              </span>
-                        <input
-                            type="file"
-                            accept="image/*,application/pdf,.pdf"
-                            onChange={(e) => handleAttachmentChange(e, "reward")}
-                            className="hidden"
-                        />
-                      </label>
-
-                      {newReward.file_attachment && (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setPreviewAttachment({
-                                      url: newReward.file_attachment,
-                                      name: newReward.file_name,
-                                      type: newReward.file_type,
-                                    })
-                                }
-                                className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
-                                title="Xem trước file"
-                            >
-                              <Eye size={15} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setNewReward((prev: any) => ({
-                                      ...prev,
-                                      file_attachment: "",
-                                      file_name: "",
-                                      file_type: "",
-                                    }))
-                                }
-                                className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
-                                title="Xóa đính kèm"
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </div>
-                      )}
-                    </div>
+                    {newReward.file_attachment && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewAttachment({
+                              url: newReward.file_attachment,
+                              name: newReward.file_name,
+                              type: newReward.file_type,
+                            })
+                          }
+                          className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
+                          title="Xem trước file"
+                        >
+                          <Eye size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewReward((prev: any) => ({
+                              ...prev,
+                              file_attachment: "",
+                              file_name: "",
+                              file_type: "",
+                            }))
+                          }
+                          className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
+                          title="Xóa đính kèm"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
                   </div>
-                </form>
-
-                {/* Footer giống modal cha */}
-                <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
-                  <button
-                      type="button"
-                      onClick={() => setShowAddReward(false)}
-                      className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                      type="submit"
-                      form="reward-form"
-                      className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
-                  >
-                    Lưu
-                  </button>
                 </div>
+              </form>
+
+              {/* Footer giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAddReward(false)}
+                  className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  form="reward-form"
+                  className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
+                >
+                  Lưu
+                </button>
               </div>
             </div>
+          </div>
         )}
 
         {showAddInfo && (
-            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/60 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-gradient-to-b from-[#0d284d]/95 via-[#091d3a]/95 to-[#061429]/95 backdrop-blur-2xl border border-white/25 ring-1 ring-yellow-400/20 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.85),0_0_30px_rgba(56,189,248,0.12)] overflow-hidden flex flex-col max-h-[88vh]">
-
-                {/* Header đồng bộ với modal cha */}
-                <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
-                  <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-widest flex items-center gap-2.5 drop-shadow">
-                    <span className="w-1 h-4 bg-yellow-400 rounded-full shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
-                    <FileText size={16} className="shrink-0" />
-                    <span>Thêm mới thông tin</span>
-                  </h4>
-                  <button
-                      type="button"
-                      onClick={() => setShowAddInfo(false)}
-                      className="p-1.5 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all"
-                      title="Đóng"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* Nội dung Form */}
-                <form
-                    id="info-form"
-                    onSubmit={handleAddInfo}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/60 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-gradient-to-b from-[#0d284d]/95 via-[#091d3a]/95 to-[#061429]/95 backdrop-blur-2xl border border-white/25 ring-1 ring-yellow-400/20 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.85),0_0_30px_rgba(56,189,248,0.12)] overflow-hidden flex flex-col max-h-[88vh]">
+              {/* Header đồng bộ với modal cha */}
+              <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
+                <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-widest flex items-center gap-2.5 drop-shadow">
+                  <span className="w-1 h-4 bg-yellow-400 rounded-full shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
+                  <FileText size={16} className="shrink-0" />
+                  <span>Thêm mới thông tin</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setShowAddInfo(false)}
+                  className="p-1.5 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all"
+                  title="Đóng"
                 >
-                  <div className="space-y-1.5">
-                    <label className="block text-[10px] text-yellow-400 font-black uppercase tracking-widest">
-                      Nội dung thông tin
-                    </label>
-                    <textarea
-                        required
-                        rows={4}
-                        value={newInfo.content}
-                        onChange={(e) =>
-                            setNewInfo({ ...newInfo, content: e.target.value })
-                        }
-                        className="w-full border border-white/20 bg-black/35 focus:bg-black/45 text-white rounded-xl px-4 py-3 outline-none focus:border-yellow-400/80 focus:ring-2 focus:ring-yellow-400/20 font-semibold text-xs sm:text-sm placeholder-white/40 resize-y transition-all shadow-inner"
-                        placeholder="Nhập nội dung thông tin bổ sung..."
-                    />
-                  </div>
+                  <X size={16} />
+                </button>
+              </div>
 
-                  <div className="space-y-1.5 pt-1">
-                    <label className="text-[10px] text-yellow-400 font-black uppercase tracking-widest flex items-center justify-between gap-2">
-                      <span>File đính kèm (ảnh / PDF)</span>
-                      {newInfo.file_name && (
-                          <span className="text-emerald-400 text-[10px] font-bold normal-case">
-                ✓ Đã đính kèm
-              </span>
-                      )}
-                    </label>
-
-                    <div className="flex items-center gap-2 min-w-0">
-                      <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-3 bg-black/25 hover:bg-yellow-400/10 border border-dashed border-yellow-400/45 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-400 hover:text-yellow-300 font-bold uppercase">
-                        <Paperclip size={15} className="shrink-0" />
-                        <span className="truncate text-[11px]">
-                {newInfo.file_name
-                    ? newInfo.file_name
-                    : "Chọn ảnh hoặc file PDF..."}
-              </span>
-                        <input
-                            type="file"
-                            accept="image/*,application/pdf,.pdf"
-                            onChange={handleInfoAttachmentChange}
-                            className="hidden"
-                        />
-                      </label>
-
-                      {newInfo.file_attachment && (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setPreviewAttachment({
-                                      url: newInfo.file_attachment,
-                                      name: newInfo.file_name,
-                                      type: newInfo.file_type,
-                                    })
-                                }
-                                className="p-3 bg-yellow-400/15 text-yellow-400 border border-yellow-400/35 rounded-xl hover:bg-yellow-400/25 transition-all active:scale-95"
-                                title="Xem trước file"
-                            >
-                              <Eye size={15} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setNewInfo((prev: any) => ({
-                                      ...prev,
-                                      file_attachment: "",
-                                      file_name: "",
-                                      file_type: "",
-                                    }))
-                                }
-                                className="p-3 bg-red-500/15 text-red-400 border border-red-500/35 rounded-xl hover:bg-red-500/25 transition-all active:scale-95"
-                                title="Xóa đính kèm"
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </div>
-                      )}
-                    </div>
-                  </div>
-                </form>
-
-                {/* Footer đồng bộ nút Hủy & Lưu */}
-                <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-white/15 bg-white/[0.04] flex justify-end gap-2.5 shrink-0">
-                  <button
-                      type="button"
-                      onClick={() => setShowAddInfo(false)}
-                      className="px-5 py-2.5 bg-white/5 hover:bg-white/15 border border-white/20 text-white/85 rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                      type="submit"
-                      form="info-form"
-                      className="px-6 py-2.5 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
-                  >
-                    Lưu
-                  </button>
+              {/* Nội dung Form */}
+              <form
+                id="info-form"
+                onSubmit={handleAddInfo}
+                className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+              >
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-black uppercase tracking-widest">
+                    Nội dung thông tin
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={newInfo.content}
+                    onChange={(e) =>
+                      setNewInfo({ ...newInfo, content: e.target.value })
+                    }
+                    className="w-full border border-white/20 bg-black/35 focus:bg-black/45 text-white rounded-xl px-4 py-3 outline-none focus:border-yellow-400/80 focus:ring-2 focus:ring-yellow-400/20 font-semibold text-xs sm:text-sm placeholder-white/40 resize-y transition-all shadow-inner"
+                    placeholder="Nhập nội dung thông tin bổ sung..."
+                  />
                 </div>
+
+                <div className="space-y-1.5 pt-1">
+                  <label className="text-[10px] text-yellow-400 font-black uppercase tracking-widest flex items-center justify-between gap-2">
+                    <span>File đính kèm (ảnh / PDF)</span>
+                    {newInfo.file_name && (
+                      <span className="text-emerald-400 text-[10px] font-bold normal-case">
+                        ✓ Đã đính kèm
+                      </span>
+                    )}
+                  </label>
+
+                  <div className="flex items-center gap-2 min-w-0">
+                    <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-3 bg-black/25 hover:bg-yellow-400/10 border border-dashed border-yellow-400/45 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-400 hover:text-yellow-300 font-bold uppercase">
+                      <Paperclip size={15} className="shrink-0" />
+                      <span className="truncate text-[11px]">
+                        {newInfo.file_name
+                          ? newInfo.file_name
+                          : "Chọn ảnh hoặc file PDF..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf,.pdf"
+                        onChange={handleInfoAttachmentChange}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {newInfo.file_attachment && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewAttachment({
+                              url: newInfo.file_attachment,
+                              name: newInfo.file_name,
+                              type: newInfo.file_type,
+                            })
+                          }
+                          className="p-3 bg-yellow-400/15 text-yellow-400 border border-yellow-400/35 rounded-xl hover:bg-yellow-400/25 transition-all active:scale-95"
+                          title="Xem trước file"
+                        >
+                          <Eye size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewInfo((prev: any) => ({
+                              ...prev,
+                              file_attachment: "",
+                              file_name: "",
+                              file_type: "",
+                            }))
+                          }
+                          className="p-3 bg-red-500/15 text-red-400 border border-red-500/35 rounded-xl hover:bg-red-500/25 transition-all active:scale-95"
+                          title="Xóa đính kèm"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer đồng bộ nút Hủy & Lưu */}
+              <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-white/15 bg-white/[0.04] flex justify-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAddInfo(false)}
+                  className="px-5 py-2.5 bg-white/5 hover:bg-white/15 border border-white/20 text-white/85 rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  form="info-form"
+                  className="px-6 py-2.5 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
+                >
+                  Lưu
+                </button>
               </div>
             </div>
+          </div>
         )}
 
         {showAddDiscipline && (
-            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
-
-                {/* Header giống modal cha */}
-                <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
-                  <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
-                    <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
-                    <ShieldAlert size={17} className="shrink-0" />
-                    <span>Thêm mới quá trình kỷ luật</span>
-                  </h4>
-                  <button
-                      type="button"
-                      onClick={() => setShowAddDiscipline(false)}
-                      className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95"
-                      title="Đóng"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* Body — scroll được */}
-                <form
-                    id="discipline-form"
-                    onSubmit={handleAddDiscipline}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
+              {/* Header giống modal cha */}
+              <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
+                <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
+                  <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
+                  <ShieldAlert size={17} className="shrink-0" />
+                  <span>Thêm mới quá trình kỷ luật</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setShowAddDiscipline(false)}
+                  className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95"
+                  title="Đóng"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Năm *
-                      </label>
-                      <input
-                          type="number"
-                          required
-                          value={newDiscipline.year}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                year: Number(e.target.value),
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
+                  <X size={16} />
+                </button>
+              </div>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Số quyết định
-                      </label>
-                      <input
-                          type="text"
-                          value={newDiscipline.decision_number}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                decision_number: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                          placeholder="VD: 54/QĐ-KL..."
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Hình thức (CQ)
-                      </label>
-                      <input
-                          type="text"
-                          value={newDiscipline.type_cq}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                type_cq: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Cấp kỷ luật (CQ)
-                      </label>
-                      <input
-                          type="text"
-                          value={newDiscipline.level_cq}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                level_cq: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Hình thức (Đảng)
-                      </label>
-                      <input
-                          type="text"
-                          value={newDiscipline.type_party}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                type_party: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Cấp kỷ luật (Đảng)
-                      </label>
-                      <input
-                          type="text"
-                          value={newDiscipline.level_party}
-                          onChange={(e) =>
-                              setNewDiscipline({
-                                ...newDiscipline,
-                                level_party: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-                  </div>
-
+              {/* Body — scroll được */}
+              <form
+                id="discipline-form"
+                onSubmit={handleAddDiscipline}
+                className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1.5">
                     <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Nội dung vi phạm
+                      Năm *
                     </label>
-                    <input
-                        type="text"
-                        value={newDiscipline.violation_content}
-                        onChange={(e) =>
-                            setNewDiscipline({
-                              ...newDiscipline,
-                              violation_content: e.target.value,
-                            })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                    <YearInput
+                      required
+                      value={newDiscipline.year}
+                      onChange={(v) =>
+                        setNewDiscipline({ ...newDiscipline, year: v })
+                      }
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Ghi chú
+                      Số quyết định
                     </label>
                     <input
-                        type="text"
-                        value={newDiscipline.note}
-                        onChange={(e) =>
-                            setNewDiscipline({
-                              ...newDiscipline,
-                              note: e.target.value,
-                            })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                      type="text"
+                      value={newDiscipline.decision_number}
+                      onChange={(e) =>
+                        setNewDiscipline({
+                          ...newDiscipline,
+                          decision_number: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                      placeholder="VD: 54/QĐ-KL..."
                     />
                   </div>
-
-                  {/* Đính kèm quyết định kỷ luật (Ảnh hoặc PDF) */}
-                  <div className="space-y-1.5 pt-1">
-                    <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
-                      <span>Hình ảnh quyết định / Văn bản kỷ luật / File PDF</span>
-                      {newDiscipline.file_name && (
-                          <span className="text-emerald-400 text-[10px] font-bold">
-                ✓ Đã đính kèm
-              </span>
-                      )}
-                    </label>
-
-                    <div className="flex items-center gap-2 min-w-0">
-                      <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-red-500/15 border border-dashed border-red-400/50 hover:border-red-400 rounded-xl cursor-pointer transition-all text-red-300 font-bold uppercase">
-                        <Paperclip size={14} className="shrink-0" />
-                        <span className="truncate text-[11px]">
-                {newDiscipline.file_name
-                    ? newDiscipline.file_name
-                    : "Chọn ảnh hoặc file PDF..."}
-              </span>
-                        <input
-                            type="file"
-                            accept="image/*,application/pdf,.pdf"
-                            onChange={(e) => handleAttachmentChange(e, "discipline")}
-                            className="hidden"
-                        />
-                      </label>
-
-                      {newDiscipline.file_attachment && (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setPreviewAttachment({
-                                      url: newDiscipline.file_attachment,
-                                      name: newDiscipline.file_name,
-                                      type: newDiscipline.file_type,
-                                    })
-                                }
-                                className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
-                                title="Xem trước file"
-                            >
-                              <Eye size={15} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setNewDiscipline((prev: any) => ({
-                                      ...prev,
-                                      file_attachment: "",
-                                      file_name: "",
-                                      file_type: "",
-                                    }))
-                                }
-                                className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
-                                title="Xóa đính kèm"
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </div>
-                      )}
-                    </div>
-                  </div>
-                </form>
-
-                {/* Footer giống modal cha */}
-                <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
-                  <button
-                      type="button"
-                      onClick={() => setShowAddDiscipline(false)}
-                      className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                      type="submit"
-                      form="discipline-form"
-                      className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
-                  >
-                    Lưu
-                  </button>
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Hình thức (CQ)
+                    </label>
+                    <input
+                      type="text"
+                      value={newDiscipline.type_cq}
+                      onChange={(e) =>
+                        setNewDiscipline({
+                          ...newDiscipline,
+                          type_cq: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Cấp kỷ luật (CQ)
+                    </label>
+                    <input
+                      type="text"
+                      value={newDiscipline.level_cq}
+                      onChange={(e) =>
+                        setNewDiscipline({
+                          ...newDiscipline,
+                          level_cq: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Hình thức (Đảng)
+                    </label>
+                    <input
+                      type="text"
+                      value={newDiscipline.type_party}
+                      onChange={(e) =>
+                        setNewDiscipline({
+                          ...newDiscipline,
+                          type_party: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Cấp kỷ luật (Đảng)
+                    </label>
+                    <input
+                      type="text"
+                      value={newDiscipline.level_party}
+                      onChange={(e) =>
+                        setNewDiscipline({
+                          ...newDiscipline,
+                          level_party: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Nội dung vi phạm
+                  </label>
+                  <input
+                    type="text"
+                    value={newDiscipline.violation_content}
+                    onChange={(e) =>
+                      setNewDiscipline({
+                        ...newDiscipline,
+                        violation_content: e.target.value,
+                      })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Ghi chú
+                  </label>
+                  <input
+                    type="text"
+                    value={newDiscipline.note}
+                    onChange={(e) =>
+                      setNewDiscipline({
+                        ...newDiscipline,
+                        note: e.target.value,
+                      })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                  />
+                </div>
+
+                {/* Đính kèm quyết định kỷ luật (Ảnh hoặc PDF) */}
+                <div className="space-y-1.5 pt-1">
+                  <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
+                    <span>
+                      Hình ảnh quyết định / Văn bản kỷ luật / File PDF
+                    </span>
+                    {newDiscipline.file_name && (
+                      <span className="text-emerald-400 text-[10px] font-bold">
+                        ✓ Đã đính kèm
+                      </span>
+                    )}
+                  </label>
+
+                  <div className="flex items-center gap-2 min-w-0">
+                    <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-red-500/15 border border-dashed border-red-400/50 hover:border-red-400 rounded-xl cursor-pointer transition-all text-red-300 font-bold uppercase">
+                      <Paperclip size={14} className="shrink-0" />
+                      <span className="truncate text-[11px]">
+                        {newDiscipline.file_name
+                          ? newDiscipline.file_name
+                          : "Chọn ảnh hoặc file PDF..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf,.pdf"
+                        onChange={(e) =>
+                          handleAttachmentChange(e, "discipline")
+                        }
+                        className="hidden"
+                      />
+                    </label>
+
+                    {newDiscipline.file_attachment && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewAttachment({
+                              url: newDiscipline.file_attachment,
+                              name: newDiscipline.file_name,
+                              type: newDiscipline.file_type,
+                            })
+                          }
+                          className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
+                          title="Xem trước file"
+                        >
+                          <Eye size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewDiscipline((prev: any) => ({
+                              ...prev,
+                              file_attachment: "",
+                              file_name: "",
+                              file_type: "",
+                            }))
+                          }
+                          className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
+                          title="Xóa đính kèm"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAddDiscipline(false)}
+                  className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  form="discipline-form"
+                  className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
+                >
+                  Lưu
+                </button>
               </div>
             </div>
+          </div>
         )}
 
         {showAddTraining && (
-            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-md backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
-
-                {/* Header giống modal cha */}
-                <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
-                  <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
-                    <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
-                    <span>Thêm mới quá trình đào tạo</span>
-                  </h4>
-                  <button
-                      type="button"
-                      onClick={() => setShowAddTraining(false)}
-                      className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95 shrink-0"
-                      title="Đóng"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* Body — scroll được trên màn hình nhỏ */}
-                <form
-                    id="training-form"
-                    onSubmit={handleAddTraining}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-md backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
+              {/* Header giống modal cha */}
+              <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
+                <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
+                  <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
+                  <span>Thêm mới quá trình đào tạo</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setShowAddTraining(false)}
+                  className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95 shrink-0"
+                  title="Đóng"
                 >
-                  <div className="space-y-1.5">
-                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Tên trường *
-                    </label>
-                    <input
-                        type="text"
-                        required
-                        value={newTraining.school_name}
-                        onChange={(e) =>
-                            setNewTraining({
-                              ...newTraining,
-                              school_name: e.target.value,
-                            })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                    />
-                  </div>
+                  <X size={16} />
+                </button>
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Cấp học
-                      </label>
-                      <input
-                          type="text"
-                          value={newTraining.degree_level}
-                          onChange={(e) =>
-                              setNewTraining({
-                                ...newTraining,
-                                degree_level: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Thời gian học
-                      </label>
-                      <input
-                          type="text"
-                          value={newTraining.duration}
-                          onChange={(e) =>
-                              setNewTraining({
-                                ...newTraining,
-                                duration: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                          placeholder="VD: 2020-2024..."
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Ngành học
-                    </label>
-                    <input
-                        type="text"
-                        value={newTraining.major}
-                        onChange={(e) =>
-                            setNewTraining({ ...newTraining, major: e.target.value })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                    />
-                  </div>
-
-                  {/* Đính kèm văn bằng / chứng chỉ (Ảnh hoặc PDF) */}
-                  <div className="space-y-1.5 pt-1">
-                    <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
-                      <span>Văn bằng / Chứng chỉ / File PDF</span>
-                      {newTraining.file_name && (
-                          <span className="text-emerald-400 text-[10px] font-bold">
-                ✓ Đã đính kèm
-              </span>
-                      )}
-                    </label>
-
-                    <div className="flex items-center gap-2 min-w-0">
-                      <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
-                        <Paperclip size={14} className="shrink-0" />
-                        <span className="truncate text-[11px]">
-                {newTraining.file_name
-                    ? newTraining.file_name
-                    : "Chọn ảnh hoặc file PDF..."}
-              </span>
-                        <input
-                            type="file"
-                            accept="image/*,application/pdf,.pdf"
-                            onChange={(e) => handleAttachmentChange(e, "training")}
-                            className="hidden"
-                        />
-                      </label>
-
-                      {newTraining.file_attachment && (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setPreviewAttachment({
-                                      url: newTraining.file_attachment,
-                                      name: newTraining.file_name,
-                                      type: newTraining.file_type,
-                                    })
-                                }
-                                className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
-                                title="Xem trước file"
-                            >
-                              <Eye size={15} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setNewTraining((prev: any) => ({
-                                      ...prev,
-                                      file_attachment: "",
-                                      file_name: "",
-                                      file_type: "",
-                                    }))
-                                }
-                                className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
-                                title="Xóa đính kèm"
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </div>
-                      )}
-                    </div>
-                  </div>
-                </form>
-
-                {/* Footer giống modal cha */}
-                <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
-                  <button
-                      type="button"
-                      onClick={() => setShowAddTraining(false)}
-                      className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                      type="submit"
-                      form="training-form"
-                      className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
-                  >
-                    Lưu
-                  </button>
+              {/* Body — scroll được trên màn hình nhỏ */}
+              <form
+                id="training-form"
+                onSubmit={handleAddTraining}
+                className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+              >
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Tên trường *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newTraining.school_name}
+                    onChange={(e) =>
+                      setNewTraining({
+                        ...newTraining,
+                        school_name: e.target.value,
+                      })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                  />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Cấp học
+                    </label>
+                    <input
+                      type="text"
+                      value={newTraining.degree_level}
+                      onChange={(e) =>
+                        setNewTraining({
+                          ...newTraining,
+                          degree_level: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      Thời gian học
+                    </label>
+                    <input
+                      type="text"
+                      value={newTraining.duration}
+                      onChange={(e) =>
+                        setNewTraining({
+                          ...newTraining,
+                          duration: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                      placeholder="VD: 2020-2024..."
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Ngành học
+                  </label>
+                  <input
+                    type="text"
+                    value={newTraining.major}
+                    onChange={(e) =>
+                      setNewTraining({ ...newTraining, major: e.target.value })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                  />
+                </div>
+
+                {/* Đính kèm văn bằng / chứng chỉ (Ảnh hoặc PDF) */}
+                <div className="space-y-1.5 pt-1">
+                  <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
+                    <span>Văn bằng / Chứng chỉ / File PDF</span>
+                    {newTraining.file_name && (
+                      <span className="text-emerald-400 text-[10px] font-bold">
+                        ✓ Đã đính kèm
+                      </span>
+                    )}
+                  </label>
+
+                  <div className="flex items-center gap-2 min-w-0">
+                    <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
+                      <Paperclip size={14} className="shrink-0" />
+                      <span className="truncate text-[11px]">
+                        {newTraining.file_name
+                          ? newTraining.file_name
+                          : "Chọn ảnh hoặc file PDF..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf,.pdf"
+                        onChange={(e) => handleAttachmentChange(e, "training")}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {newTraining.file_attachment && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewAttachment({
+                              url: newTraining.file_attachment,
+                              name: newTraining.file_name,
+                              type: newTraining.file_type,
+                            })
+                          }
+                          className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
+                          title="Xem trước file"
+                        >
+                          <Eye size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewTraining((prev: any) => ({
+                              ...prev,
+                              file_attachment: "",
+                              file_name: "",
+                              file_type: "",
+                            }))
+                          }
+                          className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
+                          title="Xóa đính kèm"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAddTraining(false)}
+                  className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  form="training-form"
+                  className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
+                >
+                  Lưu
+                </button>
               </div>
             </div>
+          </div>
         )}
 
         {showAddPartyHistory && (
-            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
-
-                {/* Header giống modal cha */}
-                <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
-                  <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
-                    <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
-                    <span>Thêm quá trình sinh hoạt Đảng thường niên</span>
-                  </h4>
-                  <button
-                      type="button"
-                      onClick={() => setShowAddPartyHistory(false)}
-                      className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95 shrink-0"
-                      title="Đóng"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* Body — scroll được trên màn hình nhỏ */}
-                <form
-                    id="party-history-form"
-                    onSubmit={handleAddPartyHistory}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col max-h-[88vh]">
+              {/* Header giống modal cha */}
+              <div className="flex justify-between items-center px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] shrink-0">
+                <h4 className="text-yellow-400 font-black uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2.5 drop-shadow">
+                  <span className="w-1 h-5 bg-yellow-400 rounded-full shrink-0" />
+                  <span>Thêm quá trình sinh hoạt Đảng thường niên</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setShowAddPartyHistory(false)}
+                  className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all active:scale-95 shrink-0"
+                  title="Đóng"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Năm sinh hoạt *
-                      </label>
-                      <input
-                          type="number"
-                          required
-                          value={newPartyHistory.year}
-                          onChange={(e) =>
-                              setNewPartyHistory({
-                                ...newPartyHistory,
-                                year: Number(e.target.value),
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                      />
-                    </div>
+                  <X size={16} />
+                </button>
+              </div>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                        Chi bộ / Đơn vị sinh hoạt *
-                      </label>
-                      <input
-                          type="text"
-                          required
-                          value={newPartyHistory.branch}
-                          onChange={(e) =>
-                              setNewPartyHistory({
-                                ...newPartyHistory,
-                                branch: e.target.value,
-                              })
-                          }
-                          className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                          placeholder="VD: Chi bộ 1..."
-                      />
-                    </div>
-                  </div>
-
+              {/* Body — scroll được trên màn hình nhỏ */}
+              <form
+                id="party-history-form"
+                onSubmit={handleAddPartyHistory}
+                className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4 text-xs"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1.5">
                     <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Chức vụ (Đảng / Chính quyền)
+                      Năm sinh hoạt *
                     </label>
-                    <input
-                        type="text"
-                        value={newPartyHistory.position}
-                        onChange={(e) =>
-                            setNewPartyHistory({
-                              ...newPartyHistory,
-                              position: e.target.value,
-                            })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
-                        placeholder="VD: Bí thư Chi bộ..."
+                    <YearInput
+                      required
+                      value={newPartyHistory.year}
+                      onChange={(v) =>
+                        setNewPartyHistory({ ...newPartyHistory, year: v })
+                      }
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
-                      Ghi chú thêm
+                      Chi bộ / Đơn vị sinh hoạt *
                     </label>
                     <input
-                        type="text"
-                        value={newPartyHistory.note}
-                        onChange={(e) =>
-                            setNewPartyHistory({
-                              ...newPartyHistory,
-                              note: e.target.value,
-                            })
-                        }
-                        className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                      type="text"
+                      required
+                      value={newPartyHistory.branch}
+                      onChange={(e) =>
+                        setNewPartyHistory({
+                          ...newPartyHistory,
+                          branch: e.target.value,
+                        })
+                      }
+                      className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                      placeholder="VD: Chi bộ 1..."
                     />
                   </div>
-
-                  {/* Đính kèm quyết định / minh chứng (Ảnh hoặc PDF) */}
-                  <div className="space-y-1.5 pt-1">
-                    <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
-                      <span>Quyết định / Minh chứng / File PDF</span>
-                      {newPartyHistory.file_name && (
-                          <span className="text-emerald-400 text-[10px] font-bold">
-                ✓ Đã đính kèm
-              </span>
-                      )}
-                    </label>
-
-                    <div className="flex items-center gap-2 min-w-0">
-                      <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
-                        <Paperclip size={14} className="shrink-0" />
-                        <span className="truncate text-[11px]">
-                {newPartyHistory.file_name
-                    ? newPartyHistory.file_name
-                    : "Chọn ảnh hoặc file PDF..."}
-              </span>
-                        <input
-                            type="file"
-                            accept="image/*,application/pdf,.pdf"
-                            onChange={(e) => handleAttachmentChange(e, "party")}
-                            className="hidden"
-                        />
-                      </label>
-
-                      {newPartyHistory.file_attachment && (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setPreviewAttachment({
-                                      url: newPartyHistory.file_attachment,
-                                      name: newPartyHistory.file_name,
-                                      type: newPartyHistory.file_type,
-                                    })
-                                }
-                                className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
-                                title="Xem trước file"
-                            >
-                              <Eye size={15} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setNewPartyHistory((prev: any) => ({
-                                      ...prev,
-                                      file_attachment: "",
-                                      file_name: "",
-                                      file_type: "",
-                                    }))
-                                }
-                                className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
-                                title="Xóa đính kèm"
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </div>
-                      )}
-                    </div>
-                  </div>
-                </form>
-
-                {/* Footer giống modal cha */}
-                <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
-                  <button
-                      type="button"
-                      onClick={() => setShowAddPartyHistory(false)}
-                      className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                      type="submit"
-                      form="party-history-form"
-                      className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
-                  >
-                    Lưu
-                  </button>
                 </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Chức vụ (Đảng / Chính quyền)
+                  </label>
+                  <input
+                    type="text"
+                    value={newPartyHistory.position}
+                    onChange={(e) =>
+                      setNewPartyHistory({
+                        ...newPartyHistory,
+                        position: e.target.value,
+                      })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all"
+                    placeholder="VD: Bí thư Chi bộ..."
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    Ghi chú thêm
+                  </label>
+                  <input
+                    type="text"
+                    value={newPartyHistory.note}
+                    onChange={(e) =>
+                      setNewPartyHistory({
+                        ...newPartyHistory,
+                        note: e.target.value,
+                      })
+                    }
+                    className="w-full border border-white/20 bg-white/10 focus:bg-white/15 text-white placeholder-white/50 rounded-xl px-4 py-2.5 outline-none focus:border-yellow-400/80 font-semibold shadow-inner transition-all"
+                  />
+                </div>
+
+                {/* Đính kèm quyết định / minh chứng (Ảnh hoặc PDF) */}
+                <div className="space-y-1.5 pt-1">
+                  <label className="text-[10px] text-yellow-400 font-extrabold uppercase tracking-wider flex items-center justify-between gap-2">
+                    <span>Quyết định / Minh chứng / File PDF</span>
+                    {newPartyHistory.file_name && (
+                      <span className="text-emerald-400 text-[10px] font-bold">
+                        ✓ Đã đính kèm
+                      </span>
+                    )}
+                  </label>
+
+                  <div className="flex items-center gap-2 min-w-0">
+                    <label className="flex-1 min-w-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-yellow-400/15 border border-dashed border-yellow-400/50 hover:border-yellow-400 rounded-xl cursor-pointer transition-all text-yellow-300 font-bold uppercase">
+                      <Paperclip size={14} className="shrink-0" />
+                      <span className="truncate text-[11px]">
+                        {newPartyHistory.file_name
+                          ? newPartyHistory.file_name
+                          : "Chọn ảnh hoặc file PDF..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf,.pdf"
+                        onChange={(e) => handleAttachmentChange(e, "party")}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {newPartyHistory.file_attachment && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewAttachment({
+                              url: newPartyHistory.file_attachment,
+                              name: newPartyHistory.file_name,
+                              type: newPartyHistory.file_type,
+                            })
+                          }
+                          className="p-2.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 rounded-xl hover:bg-yellow-400/30 transition-all active:scale-95"
+                          title="Xem trước file"
+                        >
+                          <Eye size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewPartyHistory((prev: any) => ({
+                              ...prev,
+                              file_attachment: "",
+                              file_name: "",
+                              file_type: "",
+                            }))
+                          }
+                          className="p-2.5 bg-red-500/20 text-red-300 border border-red-500/40 rounded-xl hover:bg-red-500/30 transition-all active:scale-95"
+                          title="Xóa đính kèm"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAddPartyHistory(false)}
+                  className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-[11px] tracking-wider uppercase font-bold transition-all active:scale-95"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  form="party-history-form"
+                  className="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-[11px] tracking-wider uppercase font-black shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all active:scale-95"
+                >
+                  Lưu
+                </button>
               </div>
             </div>
+          </div>
         )}
 
         {/* MODAL XEM TRƯỚC TÀI LIỆU MINH CHỨNG (ẢNH HOẶC FILE PDF) */}
@@ -2855,7 +2837,7 @@ const InputBox = ({
             onBlur={() => setTimeout(() => setIsOpen(false), 250)}
             required={required}
             placeholder={placeholder}
-            className=""
+            className="w-full border border-white/20 bg-white/10 text-white rounded-2xl px-5 py-4 pr-11 text-sm font-bold outline-none focus:border-yellow-400 shadow-inner transition-all placeholder-white/40"
           />
           <button
             type="button"
@@ -2932,3 +2914,37 @@ const ManualDateInput = ({ label, value, onChange, required = false }: any) => {
     </div>
   );
 };
+
+const YearInput = ({
+  value,
+  onChange,
+  required = false,
+}: {
+  value: number | "";
+  onChange: (v: number) => void;
+  required?: boolean;
+}) => (
+  <div className="flex items-center gap-1.5">
+    <button
+      type="button"
+      onClick={() => onChange((Number(value) || 0) - 1)}
+      className="w-9 h-9 shrink-0 rounded-lg bg-white/10 border border-white/20 text-white/70 hover:bg-red-500/30 hover:text-red-300 hover:border-red-400/50 font-black text-base transition-all active:scale-90"
+    >
+      −
+    </button>
+    <input
+      type="number"
+      required={required}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className="flex-1 min-w-0 text-center border border-white/20 bg-white/10 focus:bg-white/15 text-white rounded-xl px-3 py-2.5 outline-none focus:border-yellow-400/80 font-bold shadow-inner transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+    />
+    <button
+      type="button"
+      onClick={() => onChange((Number(value) || 0) + 1)}
+      className="w-9 h-9 shrink-0 rounded-lg bg-white/10 border border-white/20 text-white/70 hover:bg-green-500/30 hover:text-green-300 hover:border-green-400/50 font-black text-base transition-all active:scale-90"
+    >
+      +
+    </button>
+  </div>
+);
