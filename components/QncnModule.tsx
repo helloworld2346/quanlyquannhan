@@ -331,7 +331,7 @@ export const QncnModule = ({
     () =>
       [
         { name: "Quản lý / Chỉ huy", value: stats.quanLy, color: "#facc15" },
-        { name: "Tham mưu Quân sự", value: stats.quanSu, color: "#fb923c" },
+        { name: "Tham mưu Quân sự", value: stats.quanSu, color: "#ef4444" },
         { name: "Công tác Chính trị", value: stats.chinhTri, color: "#22c55e" },
         { name: "Hậu cần - Kỹ thuật", value: stats.hcKt, color: "#a855f7" },
         { name: "Chuyên ngành khác", value: stats.khac, color: "#f97316" },

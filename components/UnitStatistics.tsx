@@ -280,8 +280,8 @@ export const UnitStatistics = ({
           title="TỔNG QUÂN SỐ"
           value={stats.total}
           icon={<Users size={32} />}
-          color="text-blue-400"
-          bg="bg-blue-500/10 border-blue-500/30"
+          color="text-pink-400"
+          bg="bg-pink-400/10 border-pink-400/30"
           sub="Đồng chí"
         />
         <StatBigCard
