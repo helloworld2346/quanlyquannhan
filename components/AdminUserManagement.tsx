@@ -407,7 +407,7 @@ export const AdminUserManagement = ({
       {/* THANH CÔNG CỤ TÌM KIẾM, LỌC VÀ THỐNG KÊ TÀI KHOẢN */}
       <div className="space-y-4">
         {/* HEADER QUẢN LÝ TÀI KHOẢN */}
-        <div className="relative z-20 flex flex-col 2xl:flex-row justify-between items-stretch 2xl:items-center gap-4 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+        <div className="relative z-20 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
           {/* Tiêu đề */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <div className="p-2.5 sm:p-3 bg-yellow-400/20 border border-yellow-400/50 rounded-xl text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)] shrink-0">
@@ -423,62 +423,62 @@ export const AdminUserManagement = ({
             </div>
           </div>
 
-          {/* Cụm nút chức năng: 2x2 trên mobile/tablet, dàn ngang trên desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-stretch sm:items-center gap-2.5 w-full 2xl:w-auto shrink-0">
-            {/* Nút Thêm tài khoản con (ưu tiên nổi bật) */}
+          {/* Cụm nút chức năng: luôn xếp 2 hàng × 2 nút từ sm trở lên */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full lg:w-auto shrink-0">
+            {/* Hàng 1 - Nút 1: Thêm tài khoản con */}
             <button
-              type="button"
-              onClick={() => {
-                setNewFullName("");
-                setNewRank("");
-                setNewPosition("");
-                setNewUnit("");
-                setNewUsername("");
-                setNewPassword("");
-                setNewUnitAccess(["ALL"]);
-                setNewCanEdit(true);
-                setNewAddError("");
-                setShowAddUserModal(true);
-              }}
-              className="px-4 py-2.5 sm:py-3 bg-yellow-400 hover:bg-yellow-300 text-black border border-yellow-400 font-black rounded-xl sm:rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-              title="Tạo trực tiếp tài khoản cấp dưới (tài khoản con) và phê duyệt sử dụng ngay"
+                type="button"
+                onClick={() => {
+                  setNewFullName("");
+                  setNewRank("");
+                  setNewPosition("");
+                  setNewUnit("");
+                  setNewUsername("");
+                  setNewPassword("");
+                  setNewUnitAccess(["ALL"]);
+                  setNewCanEdit(true);
+                  setNewAddError("");
+                  setShowAddUserModal(true);
+                }}
+                className="w-full px-4 py-2.5 sm:py-3 bg-yellow-400 hover:bg-yellow-300 text-black border border-yellow-400 font-black rounded-xl sm:rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                title="Tạo trực tiếp tài khoản cấp dưới (tài khoản con) và phê duyệt sử dụng ngay"
             >
               <UserPlus size={16} className="shrink-0" />
               <span>+ Thêm tài khoản con</span>
             </button>
 
-            {/* Nút Làm mới */}
+            {/* Hàng 1 - Nút 2: Làm mới */}
             <button
-              type="button"
-              onClick={fetchUsers}
-              disabled={isRefreshing}
-              className="px-4 py-2.5 sm:py-3 bg-white/5 hover:bg-white/10 text-white border border-white/20 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-sm disabled:opacity-60"
-              title="Đồng bộ nạp lại danh sách tài khoản mới nhất từ Máy chủ / CSDL SQLite"
+                type="button"
+                onClick={fetchUsers}
+                disabled={isRefreshing}
+                className="w-full px-4 py-2.5 sm:py-3 bg-white/5 hover:bg-white/10 text-white border border-white/20 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap backdrop-blur-md transition-all active:scale-95 shadow-sm disabled:opacity-60"
+                title="Đồng bộ nạp lại danh sách tài khoản mới nhất từ Máy chủ / CSDL SQLite"
             >
               <RefreshCw
-                size={15}
-                className={`shrink-0 text-yellow-400 ${isRefreshing ? "animate-spin" : ""}`}
+                  size={15}
+                  className={`shrink-0 text-yellow-400 ${isRefreshing ? "animate-spin" : ""}`}
               />
               <span>{isRefreshing ? "Đang đồng bộ..." : "Làm mới"}</span>
             </button>
 
-            {/* Nút Liên kết & Sao lưu CSDL ổ cứng */}
+            {/* Hàng 2 - Nút 3: Liên kết & Sao lưu CSDL ổ cứng */}
             <button
-              type="button"
-              onClick={() => setShowBackupModal(true)}
-              className="px-4 py-2.5 sm:py-3 bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-400 border border-yellow-400/50 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.2)]"
-              title="Đưa CSDL ra file ngoài ổ cứng máy tính để lưu trữ lâu dài hoặc liên kết nạp dữ liệu"
+                type="button"
+                onClick={() => setShowBackupModal(true)}
+                className="w-full px-4 py-2.5 sm:py-3 bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-400 border border-yellow-400/50 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap backdrop-blur-md transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.2)]"
+                title="Đưa CSDL ra file ngoài ổ cứng máy tính để lưu trữ lâu dài hoặc liên kết nạp dữ liệu"
             >
               <HardDrive size={16} className="shrink-0" />
               <span>Liên kết & Sao lưu CSDL Ổ cứng</span>
             </button>
 
-            {/* Nút Xóa dữ liệu mẫu */}
+            {/* Hàng 2 - Nút 4: Xóa dữ liệu mẫu */}
             <button
-              type="button"
-              onClick={handleClearAllDemoData}
-              className="px-4 py-2.5 sm:py-3 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/40 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md transition-all active:scale-95 shadow-lg"
-              title="Xóa sạch toàn bộ dữ liệu mẫu trong máy để chuẩn bị gửi cho đơn vị khác cài đặt"
+                type="button"
+                onClick={handleClearAllDemoData}
+                className="w-full px-4 py-2.5 sm:py-3 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/40 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap backdrop-blur-md transition-all active:scale-95 shadow-lg"
+                title="Xóa sạch toàn bộ dữ liệu mẫu trong máy để chuẩn bị gửi cho đơn vị khác cài đặt"
             >
               <RotateCcw size={16} className="shrink-0" />
               <span>Xóa sạch dữ liệu mẫu</span>
@@ -1112,172 +1112,193 @@ export const AdminUserManagement = ({
 
       {/* MODAL THÊM TÀI KHOẢN CẤP DƯỚI (TÀI KHOẢN CON) */}
       {showAddUserModal && (
-        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans animate-in fade-in duration-300">
-          <div className="bg-zinc-900 border border-yellow-500/40 rounded-[2.5rem] w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(250,204,21,0.2)]">
-            {/* Header */}
-            <div className="p-6 border-b border-white/10 flex justify-between items-center bg-white/5">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-yellow-400/20 text-yellow-400 rounded-xl border border-yellow-400/40 shadow-inner">
-                  <UserPlus size={22} />
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-yellow-400 uppercase tracking-tight">
-                    THÊM TÀI KHOẢN CẤP DƯỚI (TÀI KHOẢN CON)
-                  </h3>
-                  <p className="text-xs font-bold text-white mt-0.5">
-                    Tài khoản do Admin trực tiếp khởi tạo sẽ tự động được phê
-                    duyệt ngay
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowAddUserModal(false)}
-                className="p-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:text-white rounded-full transition-all"
-              >
-                <X size={18} />
-              </button>
-            </div>
+          <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-3 sm:p-4 font-sans animate-in fade-in duration-300">
+            <div className="w-full max-w-xl max-h-[90vh] rounded-2xl sm:rounded-[2rem] bg-[#0d274b]/80 backdrop-blur-2xl backdrop-saturate-150 border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] overflow-hidden flex flex-col">
 
-            {/* Form Body */}
-            <form
-              onSubmit={handleAddChildAccount}
-              className="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar text-xs"
-            >
-              {newAddError && (
-                <div className="p-3 bg-red-900/60 border border-red-500/60 rounded-xl text-yellow-300 font-bold text-center animate-shake">
-                  {newAddError}
-                </div>
-              )}
-
-              <div className="grid grid-cols-2 gap-3.5">
-                <div className="col-span-2">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Họ và tên quân nhân / Cán bộ *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: Nguyễn Văn A"
-                    value={newFullName}
-                    onChange={(e) => setNewFullName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
-                  />
+              {/* Header giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-b border-white/15 bg-white/[0.06] flex justify-between items-center gap-3 shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-1 h-7 bg-yellow-400 rounded-full shrink-0" />
+                  <div className="p-2.5 bg-yellow-400/20 text-yellow-400 rounded-xl border border-yellow-400/40 shadow-[0_0_15px_rgba(250,204,21,0.2)] shrink-0">
+                    <UserPlus size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-black text-yellow-400 uppercase tracking-tight leading-tight drop-shadow">
+                      THÊM TÀI KHOẢN CẤP DƯỚI (TÀI KHOẢN CON)
+                    </h3>
+                    <p className="text-[11px] sm:text-xs font-bold text-white/80 mt-0.5">
+                      Tài khoản do Admin trực tiếp khởi tạo sẽ tự động được phê duyệt ngay
+                    </p>
+                  </div>
                 </div>
 
-                <div className="col-span-1">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Cấp bậc *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: Đại úy, Thượng úy..."
-                    value={newRank}
-                    onChange={(e) => setNewRank(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
-                  />
-                </div>
-
-                <div className="col-span-1">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Chức vụ *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: Trợ lý cán bộ, ĐĐT..."
-                    value={newPosition}
-                    onChange={(e) => setNewPosition(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-[10px] text-white font-bold tracking-widest uppercase">
-                    Tên Đơn vị đang công tác *
-                  </label>
-                  <UnitTreeSelect
-                    units={flatUnits}
-                    value={newUnit}
-                    onChange={setNewUnit}
-                    variant="filter"
-                  />
-                </div>
-
-                <div className="col-span-2 border-t border-white/10 pt-3">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Tên đăng nhập hệ thống (Username) *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: cbt_banchinhtri hoặc nguyen_van_a"
-                    value={newUsername}
-                    onChange={(e) => setNewUsername(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
-                  />
-                </div>
-
-                <div className="col-span-2">
-                  <label className="block text-white font-bold mb-1.5 uppercase tracking-wider text-[11px]">
-                    Mật khẩu đăng nhập *
-                  </label>
-                  <input
-                    type="password"
-                    placeholder="Nhập mật khẩu cho tài khoản..."
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-yellow-400 outline-none text-white font-bold"
-                  />
-                </div>
-              </div>
-
-              {/* Phân quyền đơn vị quản lý ban đầu */}
-              <div className="border-t border-white/10 pt-4">
-                <label className="block text-white font-bold mb-2 uppercase tracking-wider text-[11px]">
-                  Quyền xem đơn vị trong hồ sơ quân nhân:
-                </label>
-                <div className="flex items-center gap-4">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-yellow-400">
-                    <input
-                      type="radio"
-                      name="newUnitAccessMode"
-                      checked={newUnitAccess.includes("ALL")}
-                      onChange={() => setNewUnitAccess(["ALL"])}
-                      className="accent-yellow-400 w-4 h-4"
-                    />
-                    Toàn đơn vị (Xem tất cả)
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-white">
-                    <input
-                      type="radio"
-                      name="newUnitAccessMode"
-                      checked={!newUnitAccess.includes("ALL")}
-                      onChange={() =>
-                        setNewUnitAccess(newUnit ? [newUnit] : [])
-                      }
-                      className="accent-yellow-400 w-4 h-4"
-                    />
-                    Chỉ đơn vị công tác ({newUnit || "Đơn vị nhập ở trên"})
-                  </label>
-                </div>
-              </div>
-
-              {/* Footer Buttons */}
-              <div className="border-t border-white/10 pt-4 flex justify-end gap-3">
                 <button
-                  type="button"
-                  onClick={() => setShowAddUserModal(false)}
-                  className="px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white font-black uppercase tracking-wider rounded-xl transition"
+                    type="button"
+                    onClick={() => setShowAddUserModal(false)}
+                    className="p-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white/80 hover:text-white rounded-full transition-all active:scale-95 shrink-0"
+                    title="Đóng"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Form Body — scroll được */}
+              <form
+                  id="add-user-form"
+                  onSubmit={handleAddChildAccount}
+                  className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-4 custom-scrollbar text-xs"
+              >
+                {newAddError && (
+                    <div className="p-3 bg-red-500/20 border border-red-400/50 rounded-xl text-red-200 font-bold text-center animate-shake">
+                      {newAddError}
+                    </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="sm:col-span-2 space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Họ và tên quân nhân / Cán bộ *
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="Ví dụ: Nguyễn Văn A"
+                        value={newFullName}
+                        onChange={(e) => setNewFullName(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/10 focus:bg-white/15 border border-white/20 focus:border-yellow-400/80 outline-none text-white placeholder-white/50 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Cấp bậc *
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="Ví dụ: Đại úy, Thượng úy..."
+                        value={newRank}
+                        onChange={(e) => setNewRank(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/10 focus:bg-white/15 border border-white/20 focus:border-yellow-400/80 outline-none text-white placeholder-white/50 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Chức vụ *
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="Ví dụ: Trợ lý cán bộ, ĐĐT..."
+                        value={newPosition}
+                        onChange={(e) => setNewPosition(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/10 focus:bg-white/15 border border-white/20 focus:border-yellow-400/80 outline-none text-white placeholder-white/50 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  {/* Kéo full 2 cột thay vì bị kẹt 1 cột như bản cũ */}
+                  <div className="sm:col-span-2 space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Tên Đơn vị đang công tác *
+                    </label>
+                    <UnitTreeSelect
+                        units={flatUnits}
+                        value={newUnit}
+                        onChange={setNewUnit}
+                        variant="filter"
+                        className="w-full"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 border-t border-white/15 pt-3.5 space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Tên đăng nhập hệ thống (Username) *
+                    </label>
+                    <input
+                        type="text"
+                        placeholder="Ví dụ: cbt_banchinhtri hoặc nguyen_van_a"
+                        value={newUsername}
+                        onChange={(e) => setNewUsername(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/10 focus:bg-white/15 border border-white/20 focus:border-yellow-400/80 outline-none text-white placeholder-white/50 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 space-y-1.5">
+                    <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                      Mật khẩu đăng nhập *
+                    </label>
+                    <input
+                        type="password"
+                        placeholder="Nhập mật khẩu cho tài khoản..."
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/10 focus:bg-white/15 border border-white/20 focus:border-yellow-400/80 outline-none text-white placeholder-white/50 font-bold shadow-inner transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Phân quyền đơn vị quản lý ban đầu */}
+                <div className="border-t border-white/15 pt-4 space-y-2.5">
+                  <label className="block text-yellow-400 font-extrabold uppercase tracking-wider text-[10px]">
+                    Quyền xem đơn vị trong hồ sơ quân nhân:
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label
+                        className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
+                            newUnitAccess.includes("ALL")
+                                ? "bg-yellow-400/15 border-yellow-400/50 text-yellow-300"
+                                : "bg-white/[0.06] border-white/15 text-white/80 hover:bg-white/10"
+                        }`}
+                    >
+                      <input
+                          type="radio"
+                          name="newUnitAccessMode"
+                          checked={newUnitAccess.includes("ALL")}
+                          onChange={() => setNewUnitAccess(["ALL"])}
+                          className="accent-yellow-400 w-4 h-4 shrink-0"
+                      />
+                      <span>Toàn đơn vị (Xem tất cả)</span>
+                    </label>
+
+                    <label
+                        className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
+                            !newUnitAccess.includes("ALL")
+                                ? "bg-yellow-400/15 border-yellow-400/50 text-yellow-300"
+                                : "bg-white/[0.06] border-white/15 text-white/80 hover:bg-white/10"
+                        }`}
+                    >
+                      <input
+                          type="radio"
+                          name="newUnitAccessMode"
+                          checked={!newUnitAccess.includes("ALL")}
+                          onChange={() => setNewUnitAccess(newUnit ? [newUnit] : [])}
+                          className="accent-yellow-400 w-4 h-4 shrink-0"
+                      />
+                      <span className="truncate">
+                Chỉ đơn vị ({newUnit || "Đơn vị chọn ở trên"})
+              </span>
+                    </label>
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer cố định giống modal cha */}
+              <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/[0.05] flex justify-end gap-2.5 shrink-0">
+                <button
+                    type="button"
+                    onClick={() => setShowAddUserModal(false)}
+                    className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all active:scale-95"
                 >
                   Hủy bỏ
                 </button>
                 <button
-                  type="submit"
-                  className="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider rounded-xl transition shadow-[0_0_15px_rgba(250,204,21,0.3)] active:scale-95"
+                    type="submit"
+                    form="add-user-form"
+                    className="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-[0_0_18px_rgba(250,204,21,0.35)] active:scale-95"
                 >
                   Tạo tài khoản ngay
                 </button>
               </div>
-            </form>
+            </div>
           </div>
-        </div>
       )}
 
       {/* MODAL LIÊN KẾT & SAO LƯU CƠ SỞ DỮ LIỆU NGOÀI Ổ CỨNG (YÊU CẦU 7) */}
