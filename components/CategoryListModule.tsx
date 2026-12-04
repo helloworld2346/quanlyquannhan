@@ -374,25 +374,25 @@ export const CategoryListModule = ({
           {/* Tabs */}
           <div className="flex w-full sm:w-auto self-start lg:self-auto h-11 bg-white/5 p-1 rounded-xl shrink-0 border border-white/10">
             <button
-                type="button"
-                onClick={() => setActiveTab("list")}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
-                    activeTab === "list"
-                        ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                        : "text-white/65 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveTab("list")}
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
+                activeTab === "list"
+                  ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                  : "text-white/65 hover:text-white border border-transparent"
+              }`}
             >
               <Users size={16} className="shrink-0" />
               <span>Danh sách</span>
             </button>
             <button
-                type="button"
-                onClick={() => setActiveTab("stats")}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
-                    activeTab === "stats"
-                        ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-                        : "text-white/65 hover:text-white border border-transparent"
-                }`}
+              type="button"
+              onClick={() => setActiveTab("stats")}
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase whitespace-nowrap transition-all ${
+                activeTab === "stats"
+                  ? "bg-yellow-400/20 border border-yellow-400/50 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                  : "text-white/65 hover:text-white border border-transparent"
+              }`}
             >
               <PieChart size={16} className="shrink-0" />
               <span>Thống kê chi tiết</span>
@@ -405,45 +405,52 @@ export const CategoryListModule = ({
             <div className="flex-1 min-w-0 h-11 flex items-center bg-white/10 border border-white/20 rounded-xl px-3.5 shadow-inner focus-within:border-yellow-400/50 transition-colors">
               <Search className="text-white/70 mr-2 shrink-0" size={16} />
               <input
-                  type="text"
-                  placeholder="Tìm tên, chức vụ, số hiệu..."
-                  className="w-full bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                type="text"
+                placeholder="Tìm tên, chức vụ, số hiệu..."
+                className="w-full bg-transparent outline-none text-xs font-bold text-white placeholder-white/50 min-w-0"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
 
             {/* 2 Bộ lọc: 50/50 trên mobile, cố định gọn từ sm+ */}
             <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
-              <div className="min-w-0 sm:w-[165px]">
+              <div className="min-w-0 sm:w-[165px] ">
                 <UnitTreeSelect
-                    units={flatUnits}
-                    value={filterUnit}
-                    onChange={setFilterUnit}
-                    allowAll
-                    allLabel="Đơn vị: Tất cả"
-                    className="w-full h-11"
+                  units={flatUnits}
+                  value={filterUnit}
+                  onChange={setFilterUnit}
+                  allowAll
+                  allLabel="Đơn vị: Tất cả"
+                  className="w-full"
                 />
               </div>
 
               <div className="relative min-w-0 sm:w-[145px]">
                 <select
-                    value={filterRank}
-                    onChange={(e) => setFilterRank(e.target.value)}
-                    className="appearance-none w-full h-11 pl-3 pr-8 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-[11px] sm:text-xs font-bold outline-none cursor-pointer shadow-inner hover:border-yellow-400/50 focus:border-yellow-400 truncate transition-all"
+                  value={filterRank}
+                  onChange={(e) => setFilterRank(e.target.value)}
+                  className="appearance-none w-full h-11 pl-3 pr-8 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl text-yellow-400 text-[11px] sm:text-xs font-bold outline-none cursor-pointer shadow-inner hover:border-yellow-400/50 focus:border-yellow-400 truncate transition-all"
                 >
-                  <option value="ALL" className="bg-[#0d274b] text-yellow-400 font-bold">
+                  <option
+                    value="ALL"
+                    className="bg-[#0d274b] text-yellow-400 font-bold"
+                  >
                     Cấp bậc: Tất cả
                   </option>
                   {availableRanks.map((r: any) => (
-                      <option key={r} value={r} className="bg-[#0d274b] text-white">
-                        {r}
-                      </option>
+                    <option
+                      key={r}
+                      value={r}
+                      className="bg-[#0d274b] text-white"
+                    >
+                      {r}
+                    </option>
                   ))}
                 </select>
                 <ChevronDown
-                    size={14}
-                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
+                  size={14}
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/70"
                 />
               </div>
             </div>
@@ -453,32 +460,32 @@ export const CategoryListModule = ({
         {/* HÀNG 2 (DƯỚI): CÁC NÚT CHỨC NĂNG (HIỆN ĐỦ CHỮ, CĂN PHẢI TRÊN DESKTOP) */}
         <div className="flex items-center sm:justify-end gap-2 pt-2.5 border-t border-white/10">
           {canEdit && (
-              <button
-                  type="button"
-                  onClick={handleAddSoldier}
-                  title="Thêm mới quân nhân"
-                  className="flex-1 sm:flex-none h-10 sm:h-11 bg-yellow-400 hover:bg-yellow-300 text-black px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
-              >
-                <Plus size={16} className="shrink-0" />
-                <span>Thêm mới</span>
-              </button>
+            <button
+              type="button"
+              onClick={handleAddSoldier}
+              title="Thêm mới quân nhân"
+              className="flex-1 sm:flex-none h-10 sm:h-11 bg-yellow-400 hover:bg-yellow-300 text-black px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+            >
+              <Plus size={16} className="shrink-0" />
+              <span>Thêm mới</span>
+            </button>
           )}
 
           <button
-              type="button"
-              onClick={handleExportExcel}
-              title="Xuất Excel"
-              className="flex-1 sm:flex-none h-10 sm:h-11 bg-white/5 hover:bg-green-500/10 border border-white/15 hover:border-green-400/50 text-green-400 px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+            type="button"
+            onClick={handleExportExcel}
+            title="Xuất Excel"
+            className="flex-1 sm:flex-none h-10 sm:h-11 bg-white/5 hover:bg-green-500/10 border border-white/15 hover:border-green-400/50 text-green-400 px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(34,197,94,0.2)]"
           >
             <FileSpreadsheet size={16} className="shrink-0" />
             <span>Xuất Excel</span>
           </button>
 
           <button
-              type="button"
-              onClick={handleExportWord}
-              title="Xuất Word"
-              className="flex-1 sm:flex-none h-10 sm:h-11 bg-white/5 hover:bg-blue-500/10 border border-white/15 hover:border-blue-400/50 text-blue-400 px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+            type="button"
+            onClick={handleExportWord}
+            title="Xuất Word"
+            className="flex-1 sm:flex-none h-10 sm:h-11 bg-white/5 hover:bg-blue-500/10 border border-white/15 hover:border-blue-400/50 text-blue-400 px-3 sm:px-4 rounded-xl font-black text-[11px] sm:text-xs uppercase whitespace-nowrap flex items-center justify-center gap-1.5 backdrop-blur-md transition-all active:scale-95 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]"
           >
             <FileText size={16} className="shrink-0" />
             <span>Xuất Word</span>
@@ -775,7 +782,7 @@ export const CategoryListModule = ({
                     <Bar
                       dataKey="count"
                       name="Số lượng"
-                      fill="#3b82f6"
+                      fill="#fb923c"
                       radius={[6, 6, 0, 0]}
                     />
                   </BarChart>

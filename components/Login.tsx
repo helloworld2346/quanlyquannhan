@@ -431,8 +431,8 @@ export const Login = ({ onLogin }: any) => {
         className={`z-10 flex flex-col items-center w-full relative transition-all duration-300 ${authMode === "register" ? "max-w-xl" : "max-w-md"}`}
       >
         {/* TIÊU ĐỀ CHÍNH */}
-        <h1 className="text-xl md:text-3xl font-black uppercase text-center tracking-tight mb-6 text-yellow-400 drop-shadow-md leading-tight max-w-2xl px-2">
-          QUẢN LÝ QUÂN NHÂN VÀ TỔNG HỢP CHẤT LƯỢNG CHÍNH TRỊ
+        <h1 className="text-xl md:text-3xl font-black uppercase text-center tracking-tight mb-6 text-yellow-400 drop-shadow-md leading-tight max-w-2xl px-2 whitespace-nowrap">
+          QUẢN LÝ QUÂN NHÂN <br /> VÀ TỔNG HỢP CHẤT LƯỢNG CHÍNH TRỊ
         </h1>
 
         {/* FORM CONTAINER */}

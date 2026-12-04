@@ -11,7 +11,8 @@ import {
   UserX,
   LogOut,
   RotateCcw,
-  Upload, ChevronDown,
+  Upload,
+  ChevronDown,
 } from "lucide-react";
 import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
@@ -111,9 +112,7 @@ export const SoldierList = ({
   const availableUnits = useMemo(
     () =>
       Array.from(
-        new Set<string>(
-          soldiers.map((s: Soldier) => s.unit).filter(Boolean),
-        ),
+        new Set<string>(soldiers.map((s: Soldier) => s.unit).filter(Boolean)),
       ),
     [soldiers],
   );
@@ -385,22 +384,25 @@ export const SoldierList = ({
           />
           <div className="relative  flex-1 min-w-0 lg:flex-none lg:w-[165px] order-3">
             <select
-                value={filterCategory}
-                onChange={(e) => setFilterCategory(e.target.value)}
-                className="w-full pl-3 pr-8 py-2.5 rounded-xl border border-white/20 bg-[#0d274b]/90 backdrop-blur-2xl hover:bg-white/15 focus:border-yellow-400/60 backdrop-blur-md text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate transition-all"
+              value={filterCategory}
+              onChange={(e) => setFilterCategory(e.target.value)}
+              className="w-full pl-4 pr-8 py-3.5 rounded-xl border border-white/20 bg-[#0d274b]/90 hover:bg-white/15 focus:border-yellow-400/60 backdrop-blur-md text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none shadow-inner truncate transition-all"
             >
-              <option value="ALL" className=" bg-[#0d274b] text-yellow-400 font-bold">
+              <option
+                value="ALL"
+                className=" bg-[#0d274b] text-yellow-400 font-bold"
+              >
                 Đối tượng: Tất cả
               </option>
               {Object.values(SoldierCategory).map((c) => (
-                  <option key={c} value={c} className="bg-[#0d274b] text-white">
-                    {c}
-                  </option>
+                <option key={c} value={c} className="bg-[#0d274b] text-white">
+                  {c}
+                </option>
               ))}
             </select>
             <ChevronDown
-                size={14}
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/80"
+              size={14}
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-yellow-400/80"
             />
           </div>
 

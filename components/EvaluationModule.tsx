@@ -1630,11 +1630,11 @@ export const EvaluationModule = ({
   const modalData = getModalData();
 
   return (
-    <div className="space-y-6 relative animate-in fade-in duration-500 font-sans pb-10">
+    <div className="space-y-6 relative animate-in fade-in duration-500 font-sans pb-10 z-[9999]">
       {/* Nhớ import ChevronDown từ lucide-react nếu chưa có */}
       {/* import { Users, ShieldAlert, Calendar, LayoutDashboard, ChevronDown } from "lucide-react"; */}
 
-      <div className=" top-0 z-40 flex flex-col gap-3  backdrop-blur-xl p-3 sm:p-4 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_15px_30px_0_rgba(0,0,0,0.7)]">
+      <div className=" top-0 flex flex-col gap-3 z-40 backdrop-blur-xl p-3 sm:p-4 rounded-2xl sm:rounded-[2rem] border border-white/20 shadow-[0_15px_30px_0_rgba(0,0,0,0.7)]">
         {/* Hàng 1: Tabs (trái) + Bộ chọn kỳ đánh giá (phải) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Sub-tabs: 2x2 trên mobile, 1 hàng từ sm trở lên */}
@@ -1839,7 +1839,7 @@ export const EvaluationModule = ({
                 <select
                   value={filterCategory}
                   onChange={(e) => setFilterCategory(e.target.value)}
-                  className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
+                  className="w-full pl-4 pr-8 py-3.5 rounded-xl border border-white/20 bg-black/60 text-yellow-400 text-xs font-bold outline-none cursor-pointer appearance-none truncate"
                 >
                   <option value="ALL" className="bg-zinc-900 text-white">
                     Đối tượng: Tất cả
