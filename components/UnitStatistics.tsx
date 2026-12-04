@@ -9,11 +9,7 @@ import {
   BookOpen,
   Globe,
 } from "lucide-react";
-import {
-  isUnitMatch,
-  buildFlatUnits,
-  flattenUnitNames,
-} from "../unitHelper";
+import { isUnitMatch, buildFlatUnits, flattenUnitNames } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
 
 import {
@@ -33,6 +29,12 @@ import {
   PolarAngleAxis,
 } from "recharts";
 import { Unit } from "../src/type/units";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 // ===== Shared styles =====
 const TOOLTIP_STYLE = {
@@ -46,7 +48,7 @@ const GRID = (
 );
 const EDU_COLORS = [
   "#facc15",
-  "#3b82f6",
+  "#fb923c",
   "#22c55e",
   "#a855f7",
   "#f97316",
@@ -175,7 +177,7 @@ export const UnitStatistics = ({
         value: count(SoldierCategory.SY_QUAN),
         color: "#facc15",
       },
-      { name: "QNCN", value: count(SoldierCategory.QNCN), color: "#3b82f6" },
+      { name: "QNCN", value: count(SoldierCategory.QNCN), color: "#fb923c" },
       {
         name: "HSQ-CS",
         value: count(SoldierCategory.HSQ_CS),
@@ -278,8 +280,8 @@ export const UnitStatistics = ({
           title="TỔNG QUÂN SỐ"
           value={stats.total}
           icon={<Users size={32} />}
-          color="text-blue-400"
-          bg="bg-blue-500/10 border-blue-500/30"
+          color="text-pink-400"
+          bg="bg-pink-400/10 border-pink-400/30"
           sub="Đồng chí"
         />
         <StatBigCard
@@ -327,17 +329,17 @@ export const UnitStatistics = ({
                 tick={{ fill: "#fff", fontSize: 10 }}
               />
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                labelStyle={{ color: "#facc15" }}
-                itemStyle={{ color: "#fff" }}
-                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 wrapperStyle={{ fontSize: 11 }}
                 formatter={(v) => <span style={{ color: "#fff" }}>{v}</span>}
               />
               <Bar dataKey="sq" name="Sỹ quan" stackId="a" fill="#facc15" />
-              <Bar dataKey="qncn" name="QNCN" stackId="a" fill="#3b82f6" />
+              <Bar dataKey="qncn" name="QNCN" stackId="a" fill="#fb923c" />
               <Bar dataKey="hsqcs" name="HSQ-CS" stackId="a" fill="#22c55e" />
               <Bar
                 dataKey="other"
@@ -370,8 +372,10 @@ export const UnitStatistics = ({
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                itemStyle={{ color: "#fff" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 wrapperStyle={{ fontSize: 11 }}
@@ -406,12 +410,10 @@ export const UnitStatistics = ({
                 background={{ fill: "rgba(255,255,255,0.05)" }}
               />
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                itemStyle={{ color: "#fff" }}
-                formatter={(value: any, name: any, props: any) => [
-                  `${value} người (${props.payload.pct}%)`,
-                  props.payload.name,
-                ]}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 wrapperStyle={{ fontSize: 11 }}
@@ -444,8 +446,10 @@ export const UnitStatistics = ({
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                itemStyle={{ color: "#fff" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 wrapperStyle={{ fontSize: 11 }}
@@ -467,10 +471,10 @@ export const UnitStatistics = ({
                   allowDecimals={false}
                 />
                 <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "#facc15" }}
-                  itemStyle={{ color: "#fff" }}
-                  cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR}
                 />
                 <Bar
                   dataKey="count"

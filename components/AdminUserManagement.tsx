@@ -712,7 +712,7 @@ export const AdminUserManagement = ({
                                   .map((unitName: string) => (
                                     <span
                                       key={unitName}
-                                      className="px-2 py-0.5 bg-zinc-800 text-white border border-white/10 rounded text-[10px] font-bold truncate max-w-[120px]"
+                                      className="px-2 py-0.5 bg-zinc-800 text-white border border-white/10 rounded text-[12px] font-bold truncate max-w-[140px]"
                                     >
                                       {unitName}
                                     </span>

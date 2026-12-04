@@ -1,4 +1,19 @@
 import React, { useMemo, useState } from "react";
+
+import {
+  PieChart as RePieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
+
 import {
   Soldier,
   Evaluation,
@@ -9,6 +24,12 @@ import {
 import { Calendar } from "lucide-react";
 import { buildFlatUnits, flattenUnitNames } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -113,6 +134,38 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
     filterUnit,
     filterCategory,
   ]);
+
+  // Pie: cơ cấu phân loại
+  const pieData = useMemo(
+    () =>
+      [
+        { name: "Tốt", value: stats.tốt, color: "#22c55e" },
+        { name: "Khá", value: stats.khá, color: "#fb923c" },
+        { name: "Trung bình", value: stats.trungBình, color: "#facc15" },
+        { name: "Yếu", value: stats.yếu, color: "#ef4444" },
+      ].filter((d) => d.value > 0),
+    [stats],
+  );
+
+  // Bar: phân loại theo đơn vị
+  const unitChartData = useMemo(() => {
+    const map: Record<string, Record<string, number>> = {};
+    stats.filteredSoldiers.forEach((s: any) => {
+      const u = s.unit || "Chưa rõ";
+      const cls = stats.evalMap.get(String(s.id)) || Classification.TOT;
+      if (!map[u]) map[u] = { Tốt: 0, Khá: 0, "Trung bình": 0, Yếu: 0 };
+      const key =
+        cls === Classification.TOT
+          ? "Tốt"
+          : cls === Classification.KHA
+            ? "Khá"
+            : cls === Classification.TRUNG_BINH
+              ? "Trung bình"
+              : "Yếu";
+      map[u][key]++;
+    });
+    return Object.entries(map).map(([unit, v]) => ({ unit, ...v }));
+  }, [stats]);
 
   const listToDisplay = useMemo(() => {
     if (!selectedCategory) return [];
@@ -275,55 +328,98 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <StatCard
-            label="LOẠI TỐT"
-            value={stats.tốt}
-            active={selectedCategory === Classification.TOT}
-            onClick={() =>
-              setSelectedCategory(
-                selectedCategory === Classification.TOT
-                  ? null
-                  : Classification.TOT,
-              )
-            }
-          />
-          <StatCard
-            label="LOẠI KHÁ"
-            value={stats.khá}
-            active={selectedCategory === Classification.KHA}
-            onClick={() =>
-              setSelectedCategory(
-                selectedCategory === Classification.KHA
-                  ? null
-                  : Classification.KHA,
-              )
-            }
-          />
-          <StatCard
-            label="TRUNG BÌNH"
-            value={stats.trungBình}
-            active={selectedCategory === Classification.TRUNG_BINH}
-            onClick={() =>
-              setSelectedCategory(
-                selectedCategory === Classification.TRUNG_BINH
-                  ? null
-                  : Classification.TRUNG_BINH,
-              )
-            }
-          />
-          <StatCard
-            label="LOẠI YẾU"
-            value={stats.yếu}
-            active={selectedCategory === Classification.YEU}
-            onClick={() =>
-              setSelectedCategory(
-                selectedCategory === Classification.YEU
-                  ? null
-                  : Classification.YEU,
-              )
-            }
-          />
+        {/* BIỂU ĐỒ PHÂN LOẠI */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+          <div className="bg-white/5 p-6 rounded-[2rem] border border-white/10">
+            <h4 className="font-black text-yellow-400 uppercase text-xs tracking-widest mb-4">
+              Cơ cấu phân loại
+            </h4>
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <RePieChart>
+                  <Pie
+                    data={pieData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    innerRadius={55}
+                    paddingAngle={5}
+                    cornerRadius={8}
+                  >
+                    {pieData.map((e) => (
+                      <Cell key={e.name} fill={e.color} stroke="none" />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    cursor={CHART_CURSOR}
+                  />
+                  <Legend
+                    wrapperStyle={{ fontSize: 11 }}
+                    formatter={(v) => (
+                      <span style={{ color: "#fff" }}>{v}</span>
+                    )}
+                  />
+                </RePieChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="bg-white/5 p-6 rounded-[2rem] border border-white/10">
+            <h4 className="font-black text-yellow-400 uppercase text-xs tracking-widest mb-4">
+              Phân loại theo đơn vị
+            </h4>
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={unitChartData}
+                  layout="vertical"
+                  margin={{ left: 20, right: 20 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="rgba(255,255,255,0.1)"
+                  />
+                  <XAxis
+                    type="number"
+                    tick={{ fill: "#fff", fontSize: 11 }}
+                    allowDecimals={false}
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="unit"
+                    width={130}
+                    tick={{ fill: "#fff", fontSize: 11 }}
+                  />
+                  <Tooltip
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    cursor={CHART_CURSOR}
+                  />
+                  <Legend
+                    wrapperStyle={{ fontSize: 11 }}
+                    formatter={(v) => (
+                      <span style={{ color: "#fff" }}>{v}</span>
+                    )}
+                  />
+                  <Bar dataKey="Tốt" stackId="a" fill="#22c55e" />
+                  <Bar dataKey="Khá" stackId="a" fill="#fb923c" />
+                  <Bar dataKey="Trung bình" stackId="a" fill="#facc15" />
+                  <Bar
+                    dataKey="Yếu"
+                    stackId="a"
+                    fill="#ef4444"
+                    radius={[0, 6, 6, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
         </div>
       </div>
 

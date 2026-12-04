@@ -45,12 +45,14 @@ import {
 } from "docx";
 import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import {
-  isUnitMatch,
-  buildFlatUnits,
-  flattenUnitNames,
-} from "../unitHelper";
+import { isUnitMatch, buildFlatUnits, flattenUnitNames } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 const QncnEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
   const classification = currentEval?.classification || QncnClassification.TOT;
@@ -329,7 +331,7 @@ export const QncnModule = ({
     () =>
       [
         { name: "Quản lý / Chỉ huy", value: stats.quanLy, color: "#facc15" },
-        { name: "Tham mưu Quân sự", value: stats.quanSu, color: "#3b82f6" },
+        { name: "Tham mưu Quân sự", value: stats.quanSu, color: "#ef4444" },
         { name: "Công tác Chính trị", value: stats.chinhTri, color: "#22c55e" },
         { name: "Hậu cần - Kỹ thuật", value: stats.hcKt, color: "#a855f7" },
         { name: "Chuyên ngành khác", value: stats.khac, color: "#f97316" },
@@ -1106,15 +1108,10 @@ export const QncnModule = ({
                       allowDecimals={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
@@ -1155,15 +1152,10 @@ export const QncnModule = ({
                       tick={{ fill: "#fff", fontSize: 10 }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar dataKey="value" name="Số lượng" radius={[0, 6, 6, 0]}>
                       {indicatorChartData.map((entry) => (
@@ -1202,13 +1194,10 @@ export const QncnModule = ({
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      itemStyle={{ color: "#fff" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Legend
                       wrapperStyle={{ fontSize: 11 }}

@@ -27,6 +27,12 @@ import {
   CartesianGrid,
 } from "recharts";
 import { Unit } from "../src/type/units";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 interface PartyStatisticsModuleProps {
   soldiers: Soldier[];
@@ -230,7 +236,7 @@ export const PartyStatisticsModule = ({
   const pieData = useMemo(() => {
     const data = [
       { name: "Sỹ quan", value: stats.sq, color: "#facc15" },
-      { name: "QNCN", value: stats.qncn, color: "#3b82f6" },
+      { name: "QNCN", value: stats.qncn, color: "#fb923c" },
       { name: "HSQ-BS", value: stats.hsqcs, color: "#22c55e" },
       { name: "Khác", value: stats.other, color: "#a1a1aa" },
     ];
@@ -432,10 +438,10 @@ export const PartyStatisticsModule = ({
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                labelStyle={{ color: "#facc15" }}
-                itemStyle={{ color: "#fff" }}
-                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 formatter={(v) => (
@@ -459,10 +465,10 @@ export const PartyStatisticsModule = ({
                 allowDecimals={false}
               />
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                labelStyle={{ color: "#facc15" }}
-                itemStyle={{ color: "#fff" }}
-                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Bar
                 dataKey="count"
@@ -504,10 +510,10 @@ export const PartyStatisticsModule = ({
                 tick={{ fill: "#fff", fontSize: 10 }}
               />
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                labelStyle={{ color: "#facc15" }}
-                itemStyle={{ color: "#fff" }}
-                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Legend
                 formatter={(v) => (
@@ -515,7 +521,7 @@ export const PartyStatisticsModule = ({
                 )}
               />
               <Bar dataKey="sq" name="Sỹ quan" stackId="a" fill="#facc15" />
-              <Bar dataKey="qncn" name="QNCN" stackId="a" fill="#3b82f6" />
+              <Bar dataKey="qncn" name="QNCN" stackId="a" fill="#fb923c" />
               <Bar dataKey="hsqcs" name="HSQ-BS" stackId="a" fill="#22c55e" />
               <Bar
                 dataKey="other"
@@ -538,10 +544,10 @@ export const PartyStatisticsModule = ({
                 allowDecimals={false}
               />
               <Tooltip
-                contentStyle={TOOLTIP_STYLE}
-                labelStyle={{ color: "#facc15" }}
-                itemStyle={{ color: "#fff" }}
-                cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                contentStyle={CHART_TOOLTIP_STYLE}
+                itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                cursor={CHART_CURSOR}
               />
               <Bar
                 dataKey="count"
