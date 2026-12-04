@@ -44,6 +44,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 const FIELD_MAP: Record<string, keyof Soldier> = {
   "Họ tên khai sinh": "fullname_birth",
@@ -454,7 +460,7 @@ export const PartyMemberModule = ({
       .sort((a, b) => b.count - a.count);
   }, [filteredMembers]);
 
-  const PIE_COLORS = ["#ef4444", "#3b82f6", "#facc15", "#22c55e", "#a855f7"];
+  const PIE_COLORS = ["#ef4444", "#fb923c", "#facc15", "#22c55e", "#a855f7"];
 
   const handleExportExcel = () => {
     const data = filteredMembers.map((s: Soldier, index: number) => {
@@ -918,12 +924,10 @@ export const PartyMemberModule = ({
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                   </RePieChart>
@@ -959,12 +963,10 @@ export const PartyMemberModule = ({
                       tick={{ fill: "#fff", fontSize: 10, fontWeight: 700 }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
@@ -1005,17 +1007,15 @@ export const PartyMemberModule = ({
                       tick={{ fill: "#fff", fontSize: 10, fontWeight: 700 }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
                       name="Số Đảng viên"
-                      fill="#3b82f6"
+                      fill="#fb923c"
                       radius={[0, 6, 6, 0]}
                     />
                   </BarChart>

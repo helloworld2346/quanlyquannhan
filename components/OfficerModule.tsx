@@ -44,12 +44,14 @@ import {
 } from "docx";
 import { saveAs } from "file-saver";
 import { SoldierDetailModal } from "./SoldierDetailModal";
-import {
-  isUnitMatch,
-  buildFlatUnits,
-  flattenUnitNames,
-} from "../unitHelper";
+import { isUnitMatch, buildFlatUnits, flattenUnitNames } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 const OfficerEvaluationRow = ({ sol, currentEval, onUpdate }: any) => {
   const classification =
@@ -343,7 +345,7 @@ export const OfficerModule = ({
     () =>
       [
         { name: "CH cấp 1", value: stats.chCap1, color: "#facc15" },
-        { name: "CH cấp 2", value: stats.chCap2, color: "#3b82f6" },
+        { name: "CH cấp 2", value: stats.chCap2, color: "#fb923c" },
         { name: "CH cấp 3", value: stats.chCap3, color: "#22c55e" },
         { name: "CH cấp 4", value: stats.chCap4, color: "#a855f7" },
         { name: "CH cấp 5", value: stats.chCap5, color: "#f97316" },
@@ -1132,15 +1134,10 @@ export const OfficerModule = ({
                       allowDecimals={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
@@ -1181,15 +1178,10 @@ export const OfficerModule = ({
                       tick={{ fill: "#fff", fontSize: 10 }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar dataKey="value" name="Số lượng" radius={[0, 6, 6, 0]}>
                       {indicatorChartData.map((entry) => (
@@ -1228,13 +1220,10 @@ export const OfficerModule = ({
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      itemStyle={{ color: "#fff" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Legend
                       wrapperStyle={{ fontSize: 11 }}

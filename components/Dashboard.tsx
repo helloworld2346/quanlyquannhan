@@ -24,6 +24,12 @@ import {
 import { Calendar } from "lucide-react";
 import { buildFlatUnits, flattenUnitNames } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
   const [filterUnit, setFilterUnit] = useState("ALL");
@@ -134,7 +140,7 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
     () =>
       [
         { name: "Tốt", value: stats.tốt, color: "#22c55e" },
-        { name: "Khá", value: stats.khá, color: "#3b82f6" },
+        { name: "Khá", value: stats.khá, color: "#fb923c" },
         { name: "Trung bình", value: stats.trungBình, color: "#facc15" },
         { name: "Yếu", value: stats.yếu, color: "#ef4444" },
       ].filter((d) => d.value > 0),
@@ -347,13 +353,10 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#18181b",
-                      border: "1px solid rgba(255,255,255,0.2)",
-                      borderRadius: 12,
-                      fontSize: 12,
-                    }}
-                    itemStyle={{ color: "#fff" }}
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    cursor={CHART_CURSOR}
                   />
                   <Legend
                     wrapperStyle={{ fontSize: 11 }}
@@ -393,14 +396,10 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
                     tick={{ fill: "#fff", fontSize: 11 }}
                   />
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#18181b",
-                      border: "1px solid rgba(255,255,255,0.2)",
-                      borderRadius: 12,
-                      fontSize: 12,
-                    }}
-                    itemStyle={{ color: "#fff" }}
-                    cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    cursor={CHART_CURSOR}
                   />
                   <Legend
                     wrapperStyle={{ fontSize: 11 }}
@@ -409,7 +408,7 @@ export const Dashboard = ({ soldiers, evaluations, unitTree = [] }: any) => {
                     )}
                   />
                   <Bar dataKey="Tốt" stackId="a" fill="#22c55e" />
-                  <Bar dataKey="Khá" stackId="a" fill="#3b82f6" />
+                  <Bar dataKey="Khá" stackId="a" fill="#fb923c" />
                   <Bar dataKey="Trung bình" stackId="a" fill="#facc15" />
                   <Bar
                     dataKey="Yếu"

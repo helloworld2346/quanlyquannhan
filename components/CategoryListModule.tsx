@@ -44,6 +44,12 @@ import { SoldierModal } from "./SoldierModal";
 import { SoldierDetailModal } from "./SoldierDetailModal";
 import { isUnitMatch, buildFlatUnits } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  CHART_CURSOR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from "../chartTheme";
 
 const FIELD_MAP: Record<string, keyof Soldier> = {
   "Họ tên khai sinh": "fullname_birth",
@@ -277,7 +283,7 @@ export const CategoryListModule = ({
     const other = stats.total - stats.partyMembers - stats.unionMembers;
     return [
       { name: "Đảng viên", value: stats.partyMembers, color: "#ef4444" },
-      { name: "Đoàn viên", value: stats.unionMembers, color: "#3b82f6" },
+      { name: "Đoàn viên", value: stats.unionMembers, color: "#fb923c" },
       {
         name: "Chưa vào Đoàn/Đảng",
         value: Math.max(other, 0),
@@ -417,7 +423,6 @@ export const CategoryListModule = ({
                 allLabel="Đơn vị: Tất cả"
                 className="w-full sm:w-[150px]"
               />
-
             </div>
 
             <div className="relative min-w-0 sm:w-[150px] lg:w-[140px]">
@@ -656,13 +661,10 @@ export const CategoryListModule = ({
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      itemStyle={{ color: "#fff" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Legend
                       wrapperStyle={{ fontSize: 11 }}
@@ -705,15 +707,10 @@ export const CategoryListModule = ({
                       tick={{ fill: "#fff", fontSize: 11 }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
@@ -753,20 +750,15 @@ export const CategoryListModule = ({
                       allowDecimals={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "#facc15" }}
-                      itemStyle={{ color: "#fff" }}
-                      cursor={{ fill: "rgba(255,255,255,0.08)" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Bar
                       dataKey="count"
                       name="Số lượng"
-                      fill="#3b82f6"
+                      fill="#fb923c"
                       radius={[6, 6, 0, 0]}
                     />
                   </BarChart>
@@ -803,13 +795,10 @@ export const CategoryListModule = ({
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#18181b",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      itemStyle={{ color: "#fff" }}
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR}
                     />
                     <Legend
                       wrapperStyle={{ fontSize: 11 }}
