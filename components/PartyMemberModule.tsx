@@ -31,6 +31,19 @@ import { SoldierDetailModal } from "./SoldierDetailModal";
 import { PartyProfileAdditionModule } from "./PartyProfileAdditionModule";
 import { isUnitMatch, buildFlatUnits } from "../unitHelper";
 import { UnitTreeSelect } from "./UnitTreeSelect";
+import {
+  Bar,
+  BarChart,
+  PieChart as RePieChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 const FIELD_MAP: Record<string, keyof Soldier> = {
   "Họ tên khai sinh": "fullname_birth",
@@ -129,9 +142,7 @@ export const PartyMemberModule = ({
   const allUnits = useMemo(
     () =>
       Array.from(
-        new Set<string>(
-          soldiers.map((s: Soldier) => s.unit).filter(Boolean),
-        ),
+        new Set<string>(soldiers.map((s: Soldier) => s.unit).filter(Boolean)),
       ),
     [soldiers],
   );
@@ -409,6 +420,41 @@ export const PartyMemberModule = ({
       kyLuatDang,
     };
   }, [filteredMembers, soldiers, filterUnit, filterCategory]);
+
+  const categoryPieData = useMemo(
+    () =>
+      [
+        { name: "Sĩ quan", value: stats.siQuan },
+        { name: "QNCN", value: stats.qncn },
+        { name: "HSQ - CS", value: stats.hsqcs },
+        { name: "CNV/LĐHĐ", value: stats.cnv },
+      ].filter((d) => d.value > 0),
+    [stats],
+  );
+
+  const unitChartData = useMemo(() => {
+    const counts: Record<string, number> = {};
+    filteredMembers.forEach((s: Soldier) => {
+      const u = s.unit || "Chưa rõ";
+      counts[u] = (counts[u] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .map(([unit, count]) => ({ unit, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [filteredMembers]);
+
+  const cellChartData = useMemo(() => {
+    const counts: Record<string, number> = {};
+    filteredMembers.forEach((s: Soldier) => {
+      const c = s.party_activity_place || "Chưa rõ";
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .map(([cell, count]) => ({ cell, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [filteredMembers]);
+
+  const PIE_COLORS = ["#ef4444", "#3b82f6", "#facc15", "#22c55e", "#a855f7"];
 
   const handleExportExcel = () => {
     const data = filteredMembers.map((s: Soldier, index: number) => {
@@ -841,6 +887,139 @@ export const PartyMemberModule = ({
                 <span className="text-4xl font-black text-green-400 drop-shadow-md mt-6">
                   {stats.tyLeLanhDao}%
                 </span>
+              </div>
+            </div>
+          </div>
+
+          {/* BIỂU ĐỒ */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Pie cơ cấu đối tượng */}
+            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
+                CƠ CẤU ĐỐI TƯỢNG
+              </h4>
+              <div className="h-[280px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RePieChart>
+                    <Pie
+                      data={categoryPieData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={55}
+                      outerRadius={90}
+                      paddingAngle={3}
+                      label={{ fill: "#fff", fontSize: 11, fontWeight: 700 }}
+                    >
+                      {categoryPieData.map((_, i) => (
+                        <Cell
+                          key={i}
+                          fill={PIE_COLORS[i % PIE_COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                  </RePieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            {/* Bar theo đơn vị */}
+            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
+                ĐẢNG VIÊN THEO ĐƠN VỊ
+              </h4>
+              <div className="h-[280px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={unitChartData}
+                    layout="vertical"
+                    margin={{ left: 10, right: 20 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      type="number"
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="unit"
+                      width={140}
+                      tick={{ fill: "#fff", fontSize: 10, fontWeight: 700 }}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                    />
+                    <Bar
+                      dataKey="count"
+                      name="Số Đảng viên"
+                      fill="#facc15"
+                      radius={[0, 6, 6, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            {/* Bar theo chi bộ */}
+            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+              <h4 className="text-yellow-400 font-black uppercase tracking-widest text-sm mb-6">
+                ĐẢNG VIÊN THEO CHI BỘ
+              </h4>
+              <div className="h-[280px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={cellChartData}
+                    layout="vertical"
+                    margin={{ left: 10, right: 20 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.1)"
+                    />
+                    <XAxis
+                      type="number"
+                      tick={{ fill: "#fff", fontSize: 11 }}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="cell"
+                      width={140}
+                      tick={{ fill: "#fff", fontSize: 10, fontWeight: 700 }}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#18181b",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        borderRadius: 12,
+                        fontSize: 12,
+                      }}
+                    />
+                    <Bar
+                      dataKey="count"
+                      name="Số Đảng viên"
+                      fill="#3b82f6"
+                      radius={[0, 6, 6, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>
